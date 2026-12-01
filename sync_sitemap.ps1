@@ -40,7 +40,7 @@ $newXmlEntries = @()
 
 foreach ($file in $allHtmlFiles) {
     if ($exclude -contains $file) { continue }
-    if ($file -like "google*.html") { continue }
+    if ($file -match '^google[0-9a-f]{10,}\.html$') { continue }
     if ($file -match '^(?:temp|test).*\.html$') { continue }
     
     $urlLoc = "https://balamurugan.in/$file"
@@ -99,7 +99,7 @@ foreach ($sp in $htmlSitemaps) {
         
         foreach ($file in $allHtmlFiles) {
             if ($exclude -contains $file) { continue }
-            if ($file -like "google*.html") { continue }
+            if ($file -match '^google[0-9a-f]{10,}\.html$') { continue }
             if ($file -match '^(?:temp|test).*\.html$') { continue }
             if ($file -match 'index|about|services|contact|reviews|blog|sitemap') { continue }
             
