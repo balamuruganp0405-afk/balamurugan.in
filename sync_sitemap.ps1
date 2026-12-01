@@ -116,7 +116,7 @@ foreach ($sp in $htmlSitemaps) {
                 $newLi = "            <li><a href=""$file"">$title</a></li>`r`n"
                 $listStartPattern = '(?s)(<h2[^>]*>Blog Articles & Guides</h2>\s*<ul[^>]*>\r?\n)'
                 if ($sContent -match $listStartPattern) {
-                    $sContent = [regex]::Replace($sContent, $listStartPattern, "${1}$newLi", 1)
+                    $sContent = [regex]::Replace($sContent, $listStartPattern, ('${1}' + $newLi), 1)
                     $modified = $true
                     Write-Output "Added $file to $(Split-Path $sp -Leaf)"
                 }
