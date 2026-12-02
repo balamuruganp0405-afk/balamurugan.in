@@ -85,19 +85,57 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================== */
   const burger = document.querySelector('.burger');
   const navMenu = document.querySelector('.nav-menu');
-  const mobileLinks = document.querySelectorAll('.nav-link');
 
   if (burger && navMenu) {
-    burger.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-      burger.classList.toggle('toggle');
+    if (!navMenu.id) navMenu.id = 'primary-navigation';
+    burger.setAttribute('aria-controls', navMenu.id);
+    burger.setAttribute('aria-expanded', 'false');
+
+    // Provide a mobile CTA button inside the drawer when desktop CTA is hidden
+    if (document.querySelector('.nav-btn-desktop') && !navMenu.querySelector('.mobile-nav-cta-item')) {
+      const ctaLi = document.createElement('li');
+      ctaLi.className = 'mobile-nav-cta-item';
+      const ctaLink = document.createElement('a');
+      ctaLink.href = 'contact.html';
+      ctaLink.className = 'btn btn-primary';
+      ctaLink.textContent = 'Free Consultation';
+      ctaLi.appendChild(ctaLink);
+      navMenu.appendChild(ctaLi);
+    }
+
+    const setMenuOpen = (open) => {
+      navMenu.classList.toggle('open', open);
+      burger.classList.toggle('toggle', open);
+      document.body.classList.toggle('nav-open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    burger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(!navMenu.classList.contains('open'));
     });
 
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        burger.classList.remove('toggle');
-      });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navMenu.classList.contains('open') && !navMenu.contains(e.target) && !burger.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+        setMenuOpen(false);
+        burger.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 991 && navMenu.classList.contains('open')) {
+        setMenuOpen(false);
+      }
     });
   }
 
@@ -441,6 +479,13 @@ document.addEventListener('DOMContentLoaded', () => {
           item.classList.add('active');
           answer.style.maxHeight = answer.scrollHeight + 'px';
         }
+      });
+    });
+
+    // Keep open FAQ answer height synced across viewport/orientation changes
+    window.addEventListener('resize', () => {
+      document.querySelectorAll('.faq-item.active .faq-answer').forEach(ans => {
+        ans.style.maxHeight = ans.scrollHeight + 'px';
       });
     });
   }

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.5">
   <link rel="icon" type="image/png" href="logo.png">
   <style>
     .thankyou-box {
@@ -67,6 +67,22 @@
     }
     .next-steps li {
       margin-bottom: 0.5rem;
+    }
+    @media (max-width: 576px) {
+      .thankyou-box {
+        margin: 1.5rem auto;
+        padding: 2rem 1.25rem;
+      }
+      .thankyou-box h1 {
+        font-size: 1.65rem;
+      }
+      .thankyou-box p {
+        font-size: 1rem;
+        margin-bottom: 1.75rem;
+      }
+      .thankyou-box .btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -230,6 +246,6 @@
     </a>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=2.5"></script>
 </body>
 </html>

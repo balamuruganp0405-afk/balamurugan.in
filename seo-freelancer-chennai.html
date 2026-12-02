@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2.4">
+  <link rel="stylesheet" href="style.css?v=2.5">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preload" as="image" href="Balamurugan.P.png">
   <script type="application/ld+json">
@@ -308,7 +308,7 @@
     /* Custom Industry SEO Cards styling */
     .industry-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 2.5rem;
       margin-top: 3.5rem;
     }
@@ -498,7 +498,7 @@
     
     .showcase-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 2.5rem;
       margin-top: 2rem;
     }
@@ -672,7 +672,27 @@
       flex-shrink: 0;
     }
     
+    @media (max-width: 1024px) {
+      .service-timeline-grid,
+      .eeat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+      .services-detail-grid {
+        gap: 2.5rem;
+      }
+      .service-detail-card {
+        padding: 2.25rem;
+        gap: 2rem;
+      }
+    }
     @media (max-width: 768px) {
+      .service-deliverables-grid,
+      .service-timeline-grid,
+      .eeat-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
       .showcase-filter-bar {
         gap: 0.5rem;
         margin-bottom: 2.5rem;
@@ -680,14 +700,67 @@
       .showcase-filter-btn {
         padding: 0.5rem 1rem;
         font-size: 0.8rem;
+        min-height: 44px;
       }
       .showcase-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;
-        padding: 0 0.5rem;
+        padding: 0;
       }
       .showcase-card {
-        padding: 2.5rem 2rem;
+        padding: 2rem 1.5rem;
+      }
+    }
+    @media (max-width: 576px) {
+      .services-detail-grid {
+        gap: 1.75rem;
+        margin-top: 2rem;
+      }
+      .service-detail-card {
+        padding: 1.5rem 1.25rem;
+        gap: 1.5rem;
+      }
+      .service-detail-info h2 {
+        font-size: 1.45rem;
+      }
+      .service-result-badge {
+        padding: 1.35rem;
+      }
+      .service-result-badge h3 {
+        font-size: 2rem;
+      }
+      .eeat-trust-box {
+        padding: 1.75rem 1.25rem;
+        margin-top: 3rem;
+      }
+      .service-hero-grid {
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+      .service-hero-grid .hero-title {
+        font-size: 1.75rem !important;
+      }
+      .service-hero-btns {
+        flex-direction: column;
+        width: 100%;
+      }
+      .service-hero-btns .btn {
+        width: 100%;
+      }
+      .local-timeline-item {
+        padding: 1.35rem 1.15rem;
+      }
+      .industry-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0;
+        gap: 1.25rem;
+      }
+      .industry-card,
+      .showcase-card {
+        padding: 1.5rem 1.25rem;
+      }
+      .showcase-metric {
+        font-size: 2.15rem;
       }
     }
   </style>
@@ -810,7 +883,7 @@
             </p>
           </div>
 
-          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem;">
             <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem;">
               <h3 style="font-size: 1.25rem; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
                 <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--primary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1243,7 +1316,7 @@
             <p style="color: var(--text-muted); max-width: 650px; margin: 0 auto;">How we optimize search visibility across Chennai's unique commercial zones to capture buyers at the right moment.</p>
           </div>
 
-          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+          <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 2rem;">
             <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem;">
               <h3 style="font-size: 1.25rem; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
                 <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--primary);"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -1285,7 +1358,7 @@
           </div>
 
           <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 3.5rem;">
-            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem;">
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 2.5rem;">
               <div>
                 <h4 style="font-size: 1.15rem; color: var(--primary); margin-bottom: 0.75rem;">1. Clear Crawl Architecture</h4>
                 <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">
@@ -1475,6 +1548,6 @@
     </a>
   </div>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=2.5"></script>
 </body>
 </html>
