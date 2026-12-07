@@ -1622,7 +1622,8 @@ ul {
 }
 
 .blog-img-box {
-  height: 220px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -1632,8 +1633,8 @@ ul {
 }
 
 .blog-img-box img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   transition: var(--transition-slow);
 }
@@ -1679,6 +1680,7 @@ ul {
 
 .pagination {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
   margin-top: 4rem;
@@ -2407,7 +2409,8 @@ ul {
     margin: 1.5rem 0;
   }
   .article-cover-box {
-    height: 200px;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -2567,7 +2570,8 @@ ul {
   border-radius: var(--radius-lg);
   overflow: hidden;
   margin-bottom: 2.5rem;
-  height: 450px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
 }
@@ -2870,7 +2874,7 @@ ul {
   margin: 0.25rem 0 0.6rem 0.75rem !important;
   border-left: 2px solid rgba(59, 130, 246, 0.25) !important;
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)) !important;
   gap: 0.35rem 0.75rem !important;
 }
 
@@ -3221,6 +3225,14 @@ mark, .highlight-text {
   font-size: 0.95rem;
 }
 
+/* Avoid double outer card padding/border when .sidebar-widget wraps .sidebar-cta */
+.sidebar-widget:has(> .sidebar-cta) {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
 @media (max-width: 1024px) {
   .blog-inner-container {
     grid-template-columns: minmax(0, 1fr);
@@ -3237,6 +3249,7 @@ mark, .highlight-text {
   }
 
   .sidebar-widget:last-child:nth-child(odd),
+  .sidebar-widget:has(> .sidebar-cta),
   .keyword-guide-layout .sidebar-cta,
   .sidebar-cta:last-child {
     grid-column: 1 / -1;
@@ -3248,6 +3261,18 @@ mark, .highlight-text {
     padding: 2rem 1.35rem;
   }
 
+  .article-header h1 {
+    font-size: 2rem;
+  }
+
+  .article-cover-box {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
   .sidebar-wrap,
   .keyword-guide-layout .sidebar-wrap {
     grid-template-columns: minmax(0, 1fr);
@@ -3255,23 +3280,17 @@ mark, .highlight-text {
   }
 
   .sidebar-widget:last-child:nth-child(odd),
+  .sidebar-widget:has(> .sidebar-cta),
   .keyword-guide-layout .sidebar-cta,
   .sidebar-cta:last-child {
     grid-column: auto;
-  }
-  
-  .article-header h1 {
-    font-size: 2rem;
-  }
-  
-  .article-cover-box {
-    height: 300px;
   }
 }
 
 /* Responsive Table Wrapper */
 .table-responsive,
-.article-table-wrap {
+.article-table-wrap,
+.table-container {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
@@ -3282,29 +3301,70 @@ mark, .highlight-text {
 }
 
 .table-responsive table,
-.article-table-wrap table {
+.article-table-wrap table,
+.table-container table {
   width: 100%;
   margin: 0;
   border: none;
 }
 
 .table-responsive th,
-.article-table-wrap th {
+.article-table-wrap th,
+.table-container th {
   white-space: nowrap;
 }
 
 .table-responsive th,
 .table-responsive td,
 .article-table-wrap th,
-.article-table-wrap td {
+.article-table-wrap td,
+.table-container th,
+.table-container td {
   min-width: 130px;
 }
 
 .table-responsive th:first-child,
 .table-responsive td:first-child,
 .article-table-wrap th:first-child,
-.article-table-wrap td:first-child {
+.article-table-wrap td:first-child,
+.table-container th:first-child,
+.table-container td:first-child {
   min-width: 100px;
+}
+
+@media (max-width: 640px) {
+  .table-responsive,
+  .article-table-wrap,
+  .table-container {
+    margin: 1.5rem 0;
+  }
+
+  .table-responsive th,
+  .article-table-wrap th,
+  .table-container th {
+    white-space: normal;
+  }
+
+  .table-responsive th,
+  .table-responsive td,
+  .article-table-wrap th,
+  .article-table-wrap td,
+  .table-container th,
+  .table-container td {
+    min-width: 96px;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .table-responsive th:first-child,
+  .table-responsive td:first-child,
+  .article-table-wrap th:first-child,
+  .article-table-wrap td:first-child,
+  .table-container th:first-child,
+  .table-container td:first-child {
+    min-width: 76px;
+  }
 }
 
 /* ==========================================
@@ -3878,7 +3938,7 @@ mark, .highlight-text {
 /* Expertise Grid */
 .expertise-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 2rem;
   margin-top: 3rem;
 }
@@ -3966,7 +4026,7 @@ mark, .highlight-text {
 /* Tools Grid with actual icons */
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
   gap: 1.5rem;
   margin-top: 3rem;
 }
@@ -3989,7 +4049,7 @@ mark, .highlight-text {
 
 @media (max-width: 576px) {
   .tools-grid {
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
     gap: 1rem;
     margin-top: 2rem;
   }
@@ -4544,9 +4604,192 @@ main svg {
   transform: translateX(2px) !important;
 }
 
+/* ==========================================
+   MOBILE & TABLET POLISH (ALL DEVICES)
+   ========================================== */
+@media (max-width: 1024px) {
+  .hero-grid {
+    gap: 2.5rem;
+  }
+
+  .service-card,
+  .process-card,
+  .cert-card {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero {
+    min-height: auto;
+    padding-bottom: 3.5rem;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-img-box {
+    aspect-ratio: 16 / 9;
+  }
+
+  .featured-img-box img {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .featured-info-box {
+    padding: 2rem 1.5rem;
+  }
+
+  .featured-title {
+    font-size: 1.55rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .floating-sphere {
+    opacity: 0.35;
+    filter: blur(26px);
+    transform: scale(0.65);
+  }
+
+  .quote-card {
+    padding: 2.25rem 1.5rem;
+  }
+
+  .quote-card blockquote {
+    font-size: 1.2rem;
+  }
+
+  .blog-search-box {
+    width: 100%;
+  }
+
+  [style*="border: 2px dashed var(--primary)"] {
+    padding: 2rem 1.5rem !important;
+    min-height: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-mission-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .top-bar {
+    height: 32px;
+    font-size: 0.78rem;
+  }
+
+  .navbar {
+    top: 32px;
+    height: 64px;
+  }
+
+  .navbar.scrolled {
+    top: 32px;
+    height: 60px;
+  }
+
+  .nav-menu {
+    top: 96px;
+    height: calc(100vh - 96px);
+    height: calc(100dvh - 96px);
+  }
+
+  .navbar.scrolled .nav-menu {
+    top: 92px;
+    height: calc(100vh - 92px);
+    height: calc(100dvh - 92px);
+  }
+
+  .hero,
+  .page-header,
+  main.section[style*="padding-top"] {
+    padding-top: 116px !important;
+  }
+
+  .service-card,
+  .process-card,
+  .cert-card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .about-portrait-img {
+    height: 310px;
+  }
+
+  .about-portrait-badge {
+    bottom: 1.25rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .quote-card {
+    padding: 1.75rem 1.15rem;
+  }
+
+  .quote-card blockquote {
+    font-size: 1.05rem;
+  }
+
+  .quote-icon {
+    font-size: 4rem;
+    left: 1rem;
+  }
+
+  .blog-content {
+    padding: 1.25rem;
+  }
+
+  .blog-controls .portfolio-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .blog-controls .filter-btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pagination {
+    margin-top: 2.5rem;
+    gap: 0.4rem;
+  }
+
+  .page-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 0.9rem;
+  }
+
+  [style*="border: 2px dashed var(--primary)"] {
+    padding: 1.5rem 1.15rem !important;
+    min-height: auto !important;
+  }
+}
+
 .related-guides-grid {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)) !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
   gap: 1.25rem !important;
 }
 

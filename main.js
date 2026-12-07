@@ -281,6 +281,26 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================
      9. PORTFOLIO TABS FILTER (HOME PAGE)
      ========================================== */
+  function toggleFilterCard(card, show, hideTransform) {
+    if (card._filterTimer) {
+      clearTimeout(card._filterTimer);
+      card._filterTimer = null;
+    }
+    if (show) {
+      card.style.display = 'flex';
+      card._filterTimer = setTimeout(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0) scale(1)';
+      }, 30);
+    } else {
+      card.style.opacity = '0';
+      card.style.transform = hideTransform;
+      card._filterTimer = setTimeout(() => {
+        card.style.display = 'none';
+      }, 300);
+    }
+  }
+
   const filterBtns = document.querySelectorAll('.filter-btn');
   const portfolioCards = document.querySelectorAll('.portfolio-card');
 
@@ -295,20 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         portfolioCards.forEach(card => {
           const category = card.getAttribute('data-category');
-          
-          if (filter === 'all' || category === filter) {
-            card.style.display = 'flex';
-            setTimeout(() => {
-              card.style.opacity = '1';
-              card.style.transform = 'scale(1)';
-            }, 50);
-          } else {
-            card.style.opacity = '0';
-            card.style.transform = 'scale(0.8)';
-            setTimeout(() => {
-              card.style.display = 'none';
-            }, 300);
-          }
+          toggleFilterCard(card, filter === 'all' || category === filter, 'scale(0.8)');
         });
       });
     });
@@ -351,19 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const matchesCategory = currentCategory === 'all' || category === currentCategory;
         const matchesSearch = title.includes(searchQuery) || desc.includes(searchQuery);
 
-        if (matchesCategory && matchesSearch) {
-          card.style.display = 'flex';
-          setTimeout(() => {
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0) scale(1)';
-          }, 50);
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(20px) scale(0.95)';
-          setTimeout(() => {
-            card.style.display = 'none';
-          }, 300);
-        }
+        toggleFilterCard(card, matchesCategory && matchesSearch, 'translateY(20px) scale(0.95)');
       });
     }
 
