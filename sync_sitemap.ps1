@@ -1,9 +1,10 @@
 <#
 .SYNOPSIS
-    Automatically synchronizes sitemap.xml and HTML sitemaps with all website pages.
+    Automatically synchronizes sitemap.xml (with image extensions) and HTML sitemaps.
 .DESCRIPTION
-    Scans E:\Baala\Balamurugan for HTML pages, detects new additions, and automatically
-    adds them to sitemap.xml, sitemap.html, and html-sitemap.html.
+    Scans E:\Baala\Balamurugan for public HTML pages, preserves existing metadata
+    and image entries, and appends newly created pages with Google Image Sitemap
+    entries to sitemap.xml, sitemap.html, and html-sitemap.html.
 #>
 
 $repoRoot = $PSScriptRoot
@@ -19,9 +20,14 @@ if (-not (Test-Path $sitemapXmlPath)) {
 }
 
 $today = (Get-Date).ToString("yyyy-MM-dd")
-$xmlContent = [System.IO.File]::ReadAllText($sitemapXmlPath)
+$xmlContent = [System.IO.File]::ReadAllText($sitemapXmlPath, [System.Text.Encoding]::UTF8)
 
-# Excluded non-public / system / testing files
+# Ensure Google Image Sitemap namespace is present
+if ($xmlContent -notmatch 'xmlns:image=') {
+    $xmlContent = $xmlContent -replace '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0\.9">', "<urlset xmlns=`"http://www.sitemaps.org/schemas/sitemap/0.9`"`r`n        xmlns:image=`"http://www.google.com/schemas/sitemap-image/1.1`">"
+}
+
+# Excluded non-public / disallowed / noindex / duplicate / verification / 301-redirect files
 $exclude = @(
     '404.html',
     'admin.html',
@@ -29,10 +35,52 @@ $exclude = @(
     'fff.html',
     'google5e19f42fae31a89a.html',
     'google8d32901e60c424f0.html',
-    'menu.html',
+    'html-sitemap.html',
     'thank-you.html',
     'index.html'          # Handled as root /
 )
+
+function Get-ArticleImageXmlLines {
+    param([string]$FileName, [string]$HtmlText, [string]$RootPath)
+
+    $slice = $HtmlText
+    $asideIdx = $slice.IndexOf('<aside')
+    if ($asideIdx -gt 0) { $slice = $slice.Substring(0, $asideIdx) }
+
+    if ($FileName -notin @('index.html', 'about.html', 'seo-freelancer-chennai.html', 'menu.html', 'blog.html')) {
+        $relIdx = $slice.IndexOf('class="related-guides-box"')
+        $authIdx = $slice.IndexOf('class="author-box"')
+        $cutCandidates = @($relIdx, $authIdx) | Where-Object { $_ -gt 0 }
+        if ($cutCandidates.Count -gt 0) {
+            $cutIdx = ($cutCandidates | Measure-Object -Minimum).Minimum
+            $slice = $slice.Substring(0, $cutIdx)
+        }
+    }
+
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]'
+    $imgLines = New-Object System.Text.StringBuilder
+    $matches = [regex]::Matches($slice, '<img[^>]+>')
+    foreach ($m in $matches) {
+        $tag = $m.Value
+        $src = if ($tag -match 'src="([^"]+)"') { $matches[1].Trim() } else { "" }
+        if ([string]::IsNullOrEmpty($src) -or $src -match '^(https?:|data:)') { continue }
+        if ($src -eq 'Balamurugan.P.png' -and $FileName -notin @('index.html', 'about.html', 'seo-freelancer-chennai.html')) {
+            continue
+        }
+        if ($src -match '^portfolio') { continue }
+        $localPath = Join-Path $RootPath ($src -replace '/', '\')
+        if (-not (Test-Path $localPath)) { continue }
+
+        $encodedPath = ($src.Split('/') | ForEach-Object { [System.Uri]::EscapeDataString($_) }) -join '/'
+        $fullImgUrl = [System.Security.SecurityElement]::Escape("https://balamurugan.in/$encodedPath")
+        if ($seen.Add($fullImgUrl)) {
+            [void]$imgLines.AppendLine("    <image:image>")
+            [void]$imgLines.AppendLine("      <image:loc>$fullImgUrl</image:loc>")
+            [void]$imgLines.AppendLine("    </image:image>")
+        }
+    }
+    return $imgLines.ToString().TrimEnd()
+}
 
 $allHtmlFiles = Get-ChildItem -Path $repoRoot -Filter "*.html" | Select-Object -ExpandProperty Name
 $addedToXml = 0
@@ -42,36 +90,44 @@ foreach ($file in $allHtmlFiles) {
     if ($exclude -contains $file) { continue }
     if ($file -match '^google[0-9a-f]{10,}\.html$') { continue }
     if ($file -match '^(?:temp|test).*\.html$') { continue }
-    
+
+    $filePath = Join-Path $repoRoot $file
+    $fText = [System.IO.File]::ReadAllText($filePath, [System.Text.Encoding]::UTF8)
+    if ($fText -match '<meta[^>]+name=["'']robots["''][^>]*noindex') { continue }
+
     $urlLoc = "https://balamurugan.in/$file"
     if ($xmlContent -notmatch [regex]::Escape($urlLoc)) {
-        # Determine priority and changefreq based on page type
         $priority = "0.8"
         $changefreq = "monthly"
-        
+
         if ($file -match 'services\.html') {
             $priority = "0.8"
             $changefreq = "monthly"
-        } elseif ($file -match 'about\.html|contact\.html|reviews\.html') {
+        } elseif ($file -match 'about\.html|contact\.html|reviews\.html|menu\.html') {
             $priority = "0.7"
             $changefreq = "monthly"
         } elseif ($file -match 'blog\.html') {
             $priority = "0.9"
             $changefreq = "daily"
-        } elseif ($file -match 'sitemap\.html|html-sitemap\.html') {
+        } elseif ($file -match 'sitemap\.html') {
             $priority = "0.8"
             $changefreq = "weekly"
         }
 
-        $entry = @"
-  <url>
-    <loc>$urlLoc</loc>
-    <lastmod>$today</lastmod>
-    <changefreq>$changefreq</changefreq>
-    <priority>$priority</priority>
-  </url>
-"@
-        $newXmlEntries += $entry
+        $imgBlock = Get-ArticleImageXmlLines -FileName $file -HtmlText $fText -RootPath $repoRoot
+        $entryLines = @(
+            "  <url>",
+            "    <loc>$urlLoc</loc>",
+            "    <lastmod>$today</lastmod>",
+            "    <changefreq>$changefreq</changefreq>",
+            "    <priority>$priority</priority>"
+        )
+        if (-not [string]::IsNullOrWhiteSpace($imgBlock)) {
+            $entryLines += $imgBlock
+        }
+        $entryLines += "  </url>"
+
+        $newXmlEntries += ($entryLines -join "`r`n")
         $addedToXml++
         Write-Output "Auto-detected new page for sitemap.xml: $file"
     }
@@ -94,25 +150,25 @@ if ($addedToXml -gt 0) {
 $htmlSitemaps = @($sitemapHtmlPath, $htmlSitemapPath)
 foreach ($sp in $htmlSitemaps) {
     if (Test-Path $sp) {
-        $sContent = [System.IO.File]::ReadAllText($sp)
+        $sContent = [System.IO.File]::ReadAllText($sp, [System.Text.Encoding]::UTF8)
         $modified = $false
-        
+
         foreach ($file in $allHtmlFiles) {
             if ($exclude -contains $file) { continue }
             if ($file -match '^google[0-9a-f]{10,}\.html$') { continue }
             if ($file -match '^(?:temp|test).*\.html$') { continue }
-            if ($file -match 'index|about|services|contact|reviews|blog|sitemap') { continue }
-            
+            if ($file -match 'index|about|services|contact|reviews|blog|sitemap|menu') { continue }
+
             if ($sContent -notmatch [regex]::Escape("href=""$file""")) {
                 $filePath = Join-Path $repoRoot $file
-                $fText = [System.IO.File]::ReadAllText($filePath)
+                $fText = [System.IO.File]::ReadAllText($filePath, [System.Text.Encoding]::UTF8)
                 $title = $file
                 if ($fText -match '<title>(.*?)(?:\|.*)?</title>') {
                     $title = $matches[1].Trim()
                 } elseif ($fText -match '<h1>(.*?)</h1>') {
                     $title = $matches[1].Trim() -replace '<[^>]+>', ''
                 }
-                
+
                 $newLi = "            <li><a href=""$file"">$title</a></li>`r`n"
                 $listStartPattern = '(?s)(<h2[^>]*>Blog Articles & Guides</h2>\s*<ul[^>]*>\r?\n)'
                 if ($sContent -match $listStartPattern) {
@@ -122,7 +178,7 @@ foreach ($sp in $htmlSitemaps) {
                 }
             }
         }
-        
+
         if ($modified) {
             $utf8NoBom = New-Object System.Text.UTF8Encoding $false
             [System.IO.File]::WriteAllText($sp, $sContent, $utf8NoBom)

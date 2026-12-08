@@ -4903,6 +4903,113 @@ main svg {
   color: var(--text-main, #f8fafc);
 }
 
+/* ==========================================
+   ALL-DEVICE POLISH: ANCHORS, SITEMAPS & SERVICE PAGES
+   ========================================== */
+html {
+  scroll-padding-top: 120px;
+}
+
+.article-content a,
+.article-content code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.article-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .footer-links[style*="column-count"] {
+    column-count: 1 !important;
+    column-gap: 0 !important;
+  }
+
+  .section [style*="padding: 5rem 0"] {
+    padding: 3.25rem 0 !important;
+  }
+
+  .section [style*="padding: 4rem 3rem"],
+  .section [style*="padding: 4rem 2rem"] {
+    padding: 2.5rem 1.5rem !important;
+    margin-bottom: 3rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  html {
+    scroll-padding-top: 106px;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .section [style*="padding: 5rem 0"] {
+    padding: 2.5rem 0 !important;
+  }
+
+  .section [style*="padding: 4rem 3rem"],
+  .section [style*="padding: 4rem 2rem"],
+  .section [style*="padding: 3.5rem 2.5rem"],
+  .section [style*="padding: 3.5rem;"] {
+    padding: 1.65rem 1.15rem !important;
+  }
+
+  .service-deliverables-grid > div[style*="padding: 2.5rem"],
+  .article-content div[style*="padding: 2.5rem"],
+  .section [style*="grid-template-columns: repeat(auto-fit"] > div[style*="padding: 2rem"] {
+    padding: 1.4rem 1.15rem !important;
+  }
+
+  .service-hero-grid [style*="font-size: 2.5rem"],
+  .service-hero-grid [style*="font-size: 2.6rem"] {
+    font-size: 1.75rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .section h2[style*="font-size: 2.25rem"],
+  .section h2[style*="font-size: 2rem"],
+  .section h2.section-title[style*="font-size: 2rem"] {
+    font-size: 1.45rem !important;
+  }
+
+  .service-result-badge [style*="font-size: 3.5rem"] {
+    font-size: 2.25rem !important;
+  }
+}
+
+@media (max-width: 375px) {
+  .container {
+    padding: 0 0.85rem;
+  }
+
+  .article-wrap {
+    padding: 1.5rem 1rem;
+  }
+
+  .btn {
+    padding: 0.7rem 1.15rem;
+    font-size: 0.92rem;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding-top: 112px !important;
+    padding-bottom: 2.5rem;
+  }
+
+  .nav-menu {
+    overflow-y: auto;
+    padding: 1rem 0 2rem;
+  }
+}
+
 /* Enhanced Multi-Device Overflow Guard */
 html, body {
   overflow-x: hidden !important;
