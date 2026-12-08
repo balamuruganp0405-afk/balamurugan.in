@@ -37,23 +37,43 @@
   <link rel="stylesheet" href="style.css?v=2.7">
   <link rel="icon" type="image/png" href="logo.png">
 
-  <!-- JSON-LD Breadcrumb -->
+  <!-- JSON-LD CollectionPage & Breadcrumb -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://balamurugan.in/"
+        "@type": "CollectionPage",
+        "@id": "https://balamurugan.in/blog.html#collection",
+        "url": "https://balamurugan.in/blog.html",
+        "name": "Digital Marketing, SEO & Performance Growth Blog | Balamurugan P",
+        "description": "Actionable guides on SEO strategies, technical SEO checklists, Google Ads, Meta Ads, analytics tracking, and high-converting web design.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://balamurugan.in/#website"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Balamurugan P",
+          "url": "https://balamurugan.in/"
+        }
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Blog",
-        "item": "https://balamurugan.in/blog.html"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://balamurugan.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://balamurugan.in/blog.html"
+          }
+        ]
       }
     ]
   }
@@ -1403,7 +1423,51 @@
         </div>
       </div>
 
-    </div>
+      <!-- Featured Topic Hubs & Services Directory -->
+      <section class="reveal" style="margin-top: 4rem; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.25rem;" aria-label="Featured Topic Hubs and Core Services">
+        <h2 style="font-size: 1.5rem; margin-bottom: 0.75rem;">Explore Core Services &amp; Curated Topic Hubs</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 0.96rem;">Browse specialized execution services or dive straight into foundational checklists and playbooks by channel.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.75rem;">
+          <div>
+            <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 0.75rem;">Consulting &amp; Core Services</h3>
+            <ul style="list-style: none; padding: 0; margin: 0; line-height: 2; font-size: 0.92rem;">
+              <li><a href="services.html" class="inline-link">All Digital Marketing Services</a></li>
+              <li><a href="seo-services.html" class="inline-link">SEO Consulting &amp; Growth</a></li>
+              <li><a href="seo-freelancer-chennai.html" class="inline-link">SEO Freelancer in Chennai</a></li>
+              <li><a href="google-ads-services.html" class="inline-link">Google Ads &amp; PPC Services</a></li>
+              <li><a href="meta-ads-services.html" class="inline-link">Meta Ads &amp; Paid Social</a></li>
+              <li><a href="web-design-services.html" class="inline-link">Conversion Web Design</a></li>
+              <li><a href="about.html" class="inline-link">About Balamurugan P</a> &bull; <a href="reviews.html" class="inline-link">Client Reviews</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 0.75rem;">SEO Audits, Technical &amp; On-Page</h3>
+            <ul style="list-style: none; padding: 0; margin: 0; line-height: 2; font-size: 0.92rem;">
+              <li><a href="seo-strategies.html" class="inline-link">10 SEO Strategies That Work in 2026</a></li>
+              <li><a href="technical-seo-checklist.html" class="inline-link">Technical SEO Checklist</a></li>
+              <li><a href="seo-audit-checklist.html" class="inline-link">Complete SEO Audit Checklist</a></li>
+              <li><a href="on-page-seo-checklist.html" class="inline-link">On-Page SEO Checklist</a></li>
+              <li><a href="internal-linking-strategies.html" class="inline-link">Internal Linking Strategies</a></li>
+              <li><a href="image-seo-optimization-tips.html" class="inline-link">Image SEO Optimization Tips</a></li>
+              <li><a href="25-keyword-research-strategies.html" class="inline-link">25 Keyword Research Strategies</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 0.75rem;">Authority, Tracking, Ads &amp; UX</h3>
+            <ul style="list-style: none; padding: 0; margin: 0; line-height: 2; font-size: 0.92rem;">
+              <li><a href="eeat-strategies-google-rankings.html" class="inline-link">E-E-A-T Strategies for Google</a></li>
+              <li><a href="google-search-console-tips.html" class="inline-link">Google Search Console Tips</a></li>
+              <li><a href="google-discover-optimization-tips.html" class="inline-link">Google Discover Optimization Tips</a></li>
+              <li><a href="google-ads-setup-guide.html" class="inline-link">Google Ads Setup Guide</a></li>
+              <li><a href="google-tag-manager-tips.html" class="inline-link">Google Tag Manager Tracking Tips</a></li>
+              <li><a href="conversion-rate-optimization-tips.html" class="inline-link">Conversion Rate Optimization Tips</a></li>
+              <li><a href="web-features.html" class="inline-link">Modern Web Design Features</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+</div>
   </main>
 
     <!-- ==========================================
