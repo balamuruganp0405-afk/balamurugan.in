@@ -36,23 +36,42 @@
     "@context":  "https://schema.org",
     "@graph":  [
                    {
-                       "@type":  "Article",
+                       "@type":  "BlogPosting",
                        "@id":  "https://balamurugan.in/schema-markup-strategies.html#article",
                        "headline":  "25 Schema Markup Strategies to Improve SEO Rankings in 2026",
                        "description":  "Learn 25 Schema Markup strategies to improve SEO rankings in 2026. Discover how structured data helps search engines understand your website, improve rich results, and increase organic visibility.",
-                       "image":  "https://balamurugan.in/blog_schema-markup-strategies.png",
+                       "articleSection":  "SEO",
+                       "inLanguage":  "en",
+                       "isAccessibleForFree":  true,
+                       "wordCount":  3021,
+                       "image":  {
+                                     "@type":  "ImageObject",
+                                     "url":  "https://balamurugan.in/blog_schema-markup-strategies.png",
+                                     "width":  1024,
+                                     "height":  576
+                                 },
                        "datePublished":  "2026-07-12T10:00:00+05:30",
                        "dateModified":  "2026-12-08T13:11:43+05:30",
                        "author":  {
                                       "@type":  "Person",
+                                      "@id":  "https://balamurugan.in/#person",
                                       "name":  "Balamurugan P",
-                                      "url":  "https://balamurugan.in/"
+                                      "url":  "https://balamurugan.in/about.html",
+                                      "jobTitle":  "Digital Marketing Consultant \u0026 SEO Specialist",
+                                      "sameAs":  [
+                                                     "https://www.linkedin.com/in/bala-murugan-p/"
+                                                 ]
                                   },
                        "publisher":  {
                                          "@type":  "Person",
+                                         "@id":  "https://balamurugan.in/#person",
                                          "name":  "Balamurugan P",
-                                         "url":  "https://balamurugan.in/"
+                                         "url":  "https://balamurugan.in/",
+                                         "image":  "https://balamurugan.in/Balamurugan.P.png"
                                      },
+                       "isPartOf":  {
+                                        "@id":  "https://balamurugan.in/#website"
+                                    },
                        "mainEntityOfPage":  {
                                                 "@type":  "WebPage",
                                                 "@id":  "https://balamurugan.in/schema-markup-strategies.html"
@@ -80,6 +99,60 @@
                                                    "item":  "https://balamurugan.in/schema-markup-strategies.html"
                                                }
                                            ]
+                   },
+                   {
+                       "@type":  "FAQPage",
+                       "@id":  "https://balamurugan.in/schema-markup-strategies.html#faq",
+                       "mainEntity":  [
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "1. What is Schema Markup?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Schema Markup is a type of structured data that helps search engines better understand the content on your website. It provides additional context about your pages, making them eligible for enhanced search features such as rich results, FAQs, breadcrumbs, product information, and review ratings."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "2. Does Schema Markup improve Google rankings?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Schema Markup is not a direct Google ranking factor. However, it helps search engines understand your content more effectively, improves eligibility for rich results, and can increase click-through rates (CTR). These benefits can contribute to stronger overall SEO performance."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "3. Which Schema format does Google recommend?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Google recommends using JSON-LD (JavaScript Object Notation for Linked Data) because it is easier to implement, maintain, and validate than other formats like Microdata or RDFa. JSON-LD also keeps your HTML cleaner and is Google\u0027s preferred structured data format."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "4. Which websites should use Schema Markup?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Almost every website can benefit from Schema Markup, including business websites, local businesses, eCommerce stores, blogs, news websites, educational websites, healthcare websites, real estate websites, service-based businesses, and portfolios."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "5. How can I check whether my Schema Markup is working?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "After implementing structured data, you should validate it using Google\u0027s testing tools and monitor its performance in Google Search Console. Regular testing helps identify errors, missing properties, invalid data, and rich result eligibility."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "6. How often should I update Schema Markup?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Schema should be reviewed whenever you publish new content, update products/services, change business information, modify pricing, redesign your website, add new pages, or update existing content. Keeping structured data aligned with your website ensures search engines always receive accurate information."
+                                                                 }
+                                          }
+                                      ]
                    }
                ]
 }

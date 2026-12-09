@@ -27,23 +27,42 @@
     "@context":  "https://schema.org",
     "@graph":  [
                    {
-                       "@type":  "Article",
+                       "@type":  "BlogPosting",
                        "@id":  "https://balamurugan.in/technical-seo-audit.html#article",
                        "headline":  "How to Perform a Technical SEO Audit: A Complete Checklist",
                        "description":  "Optimize your website\u0027s crawlability, crawling budgets, XML sitemaps, canonical links, schema markup, and speed with our complete Technical SEO checklist.",
-                       "image":  "https://balamurugan.in/blog_technical_seo_audit.jpg",
+                       "articleSection":  "SEO",
+                       "inLanguage":  "en",
+                       "isAccessibleForFree":  true,
+                       "wordCount":  1044,
+                       "image":  {
+                                     "@type":  "ImageObject",
+                                     "url":  "https://balamurugan.in/blog_technical_seo_audit.jpg",
+                                     "width":  1024,
+                                     "height":  1024
+                                 },
                        "datePublished":  "2026-06-28T10:00:00+05:30",
                        "dateModified":  "2026-12-08T13:11:43+05:30",
                        "author":  {
                                       "@type":  "Person",
+                                      "@id":  "https://balamurugan.in/#person",
                                       "name":  "Balamurugan P",
-                                      "url":  "https://balamurugan.in/"
+                                      "url":  "https://balamurugan.in/about.html",
+                                      "jobTitle":  "Digital Marketing Consultant \u0026 SEO Specialist",
+                                      "sameAs":  [
+                                                     "https://www.linkedin.com/in/bala-murugan-p/"
+                                                 ]
                                   },
                        "publisher":  {
                                          "@type":  "Person",
+                                         "@id":  "https://balamurugan.in/#person",
                                          "name":  "Balamurugan P",
-                                         "url":  "https://balamurugan.in/"
+                                         "url":  "https://balamurugan.in/",
+                                         "image":  "https://balamurugan.in/Balamurugan.P.png"
                                      },
+                       "isPartOf":  {
+                                        "@id":  "https://balamurugan.in/#website"
+                                    },
                        "mainEntityOfPage":  {
                                                 "@type":  "WebPage",
                                                 "@id":  "https://balamurugan.in/technical-seo-audit.html"
@@ -71,6 +90,36 @@
                                                    "item":  "https://balamurugan.in/technical-seo-audit.html"
                                                }
                                            ]
+                   },
+                   {
+                       "@type":  "FAQPage",
+                       "@id":  "https://balamurugan.in/technical-seo-audit.html#faq",
+                       "mainEntity":  [
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "What is the difference between On-Page SEO and Technical SEO?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "On-Page SEO optimizes user-visible content (like titles, content copies, and header tags), whereas Technical SEO focuses on the backend structure (such as site speed, indexing controls, secure connections, and code hierarchy) to help search engines crawl and index pages efficiently."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "How often should I run a Technical SEO audit?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "For standard blogs or small sites, a bi-annual checkup is sufficient. For large e-commerce platforms or directories with frequent page changes, you should run monthly or quarterly audits to catch crawl errors and redirect loops early."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "Does SSL (HTTPS) affect search engine rankings?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Yes. Secure connections (HTTPS) are a confirmed ranking signal. Google prioritizes secure websites over standard HTTP targets, and browsers will flag insecure sites, hurting user conversions and engagement metrics."
+                                                                 }
+                                          }
+                                      ]
                    }
                ]
 }

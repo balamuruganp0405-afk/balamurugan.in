@@ -128,11 +128,17 @@
     "@context":  "https://schema.org",
     "@graph":  [
                    {
-                       "@type":  "WebPage",
+                       "@type":  "CollectionPage",
                        "@id":  "https://balamurugan.in/reviews.html#webpage",
                        "url":  "https://balamurugan.in/reviews.html",
                        "name":  "Client Success Reviews \u0026 Testimonials | Balamurugan P",
-                       "description":  "Read authentic reviews and testimonials from business owners, engineers, and bloggers about Balamurugan P.\u0027s SEO audits and PPC results."
+                       "description":  "Read authentic reviews and testimonials from business owners, engineers, and bloggers about Balamurugan P.\u0027s SEO audits and PPC results.",
+                       "about":  {
+                                     "@id":  "https://balamurugan.in/#business"
+                                 },
+                       "isPartOf":  {
+                                        "@id":  "https://balamurugan.in/#website"
+                                    }
                    },
                    {
                        "@type":  "BreadcrumbList",

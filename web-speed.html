@@ -27,23 +27,42 @@
     "@context":  "https://schema.org",
     "@graph":  [
                    {
-                       "@type":  "Article",
+                       "@type":  "BlogPosting",
                        "@id":  "https://balamurugan.in/web-speed.html#article",
                        "headline":  "How Website Speed Affects SEO and Conversions",
                        "description":  "Website speed is critical for SEO performance and conversions. Learn how to optimize Core Web Vitals, compress files, and reduce bounces.",
-                       "image":  "https://balamurugan.in/blog_web_speed.jpg",
+                       "articleSection":  "Web Design",
+                       "inLanguage":  "en",
+                       "isAccessibleForFree":  true,
+                       "wordCount":  866,
+                       "image":  {
+                                     "@type":  "ImageObject",
+                                     "url":  "https://balamurugan.in/blog_web_speed.jpg",
+                                     "width":  1024,
+                                     "height":  682
+                                 },
                        "datePublished":  "2026-06-16T10:00:00+05:30",
                        "dateModified":  "2026-12-08T13:11:43+05:30",
                        "author":  {
                                       "@type":  "Person",
+                                      "@id":  "https://balamurugan.in/#person",
                                       "name":  "Balamurugan P",
-                                      "url":  "https://balamurugan.in/"
+                                      "url":  "https://balamurugan.in/about.html",
+                                      "jobTitle":  "Digital Marketing Consultant \u0026 SEO Specialist",
+                                      "sameAs":  [
+                                                     "https://www.linkedin.com/in/bala-murugan-p/"
+                                                 ]
                                   },
                        "publisher":  {
                                          "@type":  "Person",
+                                         "@id":  "https://balamurugan.in/#person",
                                          "name":  "Balamurugan P",
-                                         "url":  "https://balamurugan.in/"
+                                         "url":  "https://balamurugan.in/",
+                                         "image":  "https://balamurugan.in/Balamurugan.P.png"
                                      },
+                       "isPartOf":  {
+                                        "@id":  "https://balamurugan.in/#website"
+                                    },
                        "mainEntityOfPage":  {
                                                 "@type":  "WebPage",
                                                 "@id":  "https://balamurugan.in/web-speed.html"
@@ -71,6 +90,36 @@
                                                    "item":  "https://balamurugan.in/web-speed.html"
                                                }
                                            ]
+                   },
+                   {
+                       "@type":  "FAQPage",
+                       "@id":  "https://balamurugan.in/web-speed.html#faq",
+                       "mainEntity":  [
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "How does page speed impact my search rankings?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Google uses Core Web Vitals to measure page performance. Slow page loads increase user bounce rates, which negatively impacts organic rankings."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "What are Core Web Vitals?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Three metrics: Largest Contentful Paint (load speed), Cumulative Layout Shift (visual stability), and Interaction to Next Paint (responsiveness)."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "How do I speed up my website?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Compress images, host videos externally, leverage browser caching, minify CSS and JS files, and use a fast Content Delivery Network (CDN)."
+                                                                 }
+                                          }
+                                      ]
                    }
                ]
 }
