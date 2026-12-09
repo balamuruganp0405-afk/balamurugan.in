@@ -1310,14 +1310,65 @@ ul {
 }
 
 .footer-bottom {
-  padding-top: 30px;
-  border-top: 1px solid #1E293B;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.9rem 1.75rem;
   font-size: 0.9rem;
+  color: #94A3B8;
+}
+
+.footer-bottom p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: #94A3B8;
+}
+
+.footer-credit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-full);
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  color: #93C5FD;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.footer-credit-link svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.footer-credit-link:hover {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.22);
+}
+
+.footer-credit-link:hover svg {
+  transform: translate(1px, -1px);
 }
 
 /* ==========================================
@@ -2394,6 +2445,7 @@ ul {
     text-align: center;
     justify-content: center;
     gap: 0.75rem;
+    padding-bottom: 0.75rem;
   }
 
   .article-content ul, .article-content ol {
@@ -4922,6 +4974,16 @@ html {
   -webkit-overflow-scrolling: touch;
 }
 
+@media (max-width: 991px) {
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    gap: 0.85rem;
+    padding-top: 1.5rem;
+  }
+}
+
 @media (max-width: 768px) {
   .footer-links[style*="column-count"] {
     column-count: 1 !important;
@@ -4983,6 +5045,15 @@ html {
 }
 
 @media (max-width: 375px) {
+  .footer-bottom {
+    font-size: 0.84rem;
+    gap: 0.7rem;
+  }
+
+  .footer-credit {
+    font-size: 0.82rem;
+  }
+
   .container {
     padding: 0 0.85rem;
   }
