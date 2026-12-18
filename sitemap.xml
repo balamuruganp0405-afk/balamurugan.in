@@ -117,7 +117,7 @@
   </url>
   <url>
     <loc>https://balamurugan.in/25-keyword-research-strategies.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -920,6 +920,15 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://balamurugan.in/blog_google-search-console-guide.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/seo-competitor-analysis.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/SEO%20Competitor%20Analysis.png</image:loc>
     </image:image>
   </url>
 </urlset>

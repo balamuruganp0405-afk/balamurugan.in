@@ -26,6 +26,73 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   /* ==========================================
+     BLOG ARTICLE SIDEBAR
+     ========================================== */
+  const blogArticleHeader = document.querySelector('.article-header');
+  const blogSidebar = document.querySelector('.sidebar-wrap');
+
+  if (blogArticleHeader && blogSidebar) {
+    blogSidebar.innerHTML = `
+      <div class="sidebar-widget sidebar-ad-widget">
+        <ins class="adsbygoogle"
+          style="display:block"
+          data-ad-client="ca-pub-3745046282057564"
+          data-ad-slot="9995922432"
+          data-ad-format="auto"
+          data-full-width-responsive="true"></ins>
+      </div>
+      <div class="sidebar-widget">
+        <div class="sidebar-author">
+          <img src="Balamurugan.P.png" alt="Balamurugan P, digital marketing consultant and SEO specialist" class="sidebar-author-img" width="120" height="120">
+          <h3><a href="about.html">Balamurugan P</a></h3>
+          <div class="sidebar-author-role">Digital Marketing Consultant</div>
+          <p>Helping businesses grow search visibility, generate qualified leads, and improve website performance.</p>
+        </div>
+      </div>
+      <div class="sidebar-widget sidebar-cta">
+        <h4 class="sidebar-widget-title">Free Website Audit</h4>
+        <p>Get a free comprehensive SEO &amp; performance audit for your website. Identify tracking issues, speed bottlenecks, and ranking opportunities.</p>
+        <a href="contact.html" class="btn btn-primary sidebar-cta-button">Request Your Free Audit</a>
+      </div>
+      <div class="sidebar-widget">
+        <h4 class="sidebar-widget-title">Our Services</h4>
+        <ul class="sidebar-services-list">
+          <li><a href="seo-services.html">Search Engine Optimization (SEO)</a></li>
+          <li><a href="seo-freelancer-chennai.html">SEO Freelancer in Chennai</a></li>
+          <li><a href="google-ads-services.html">Google Ads / PPC Management</a></li>
+          <li><a href="meta-ads-services.html">Meta Ads Campaigns</a></li>
+          <li><a href="web-design-services.html">Website Design &amp; Development</a></li>
+          <li><a href="services.html">View All Services</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <h4 class="sidebar-widget-title">Recent Blogs</h4>
+        <ol class="sidebar-recent-list">
+          <li><a class="sidebar-recent-link" href="seo-competitor-analysis.html"><img class="sidebar-recent-thumb" src="SEO Competitor Analysis.png" alt="" width="68" height="54" loading="lazy" decoding="async"><span>SEO Competitor Analysis in 2027: How to Analyze Competitors and Outrank Them on Google</span></a></li>
+          <li><a class="sidebar-recent-link" href="google-search-console-guide.html"><img class="sidebar-recent-thumb" src="blog_google-search-console-guide.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Google Search Console Guide: How to Improve Website Performance in 2027</span></a></li>
+          <li><a class="sidebar-recent-link" href="local-keyword-research.html"><img class="sidebar-recent-thumb" src="blog_local-keyword-research.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Local Keyword Research in 2027: How to Find Location Based Keywords for SEO</span></a></li>
+          <li><a class="sidebar-recent-link" href="website-speed-optimization.html"><img class="sidebar-recent-thumb" src="blog_website-speed-optimization.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Website Speed Optimization in 2027: How to Improve Page Loading Time</span></a></li>
+          <li><a class="sidebar-recent-link" href="google-algorithm-updates.html"><img class="sidebar-recent-thumb" src="blog_google-algorithm-updates.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Google Algorithm Updates: How They Affect Website Rankings</span></a></li>
+          <li><a class="sidebar-recent-link" href="seo-content-writing-guide.html"><img class="sidebar-recent-thumb" src="blog_seo-content-writing-guide.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>SEO Content Writing: How to Create Content That Ranks on Google</span></a></li>
+          <li><a class="sidebar-recent-link" href="how-to-build-high-quality-backlinks.html"><img class="sidebar-recent-thumb" src="blog_how-to-build-high-quality-backlinks.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>How to Build High Quality Backlinks for SEO: 15 Effective Strategies for 2027</span></a></li>
+          <li><a class="sidebar-recent-link" href="keyword-cannibalization.html"><img class="sidebar-recent-thumb" src="blog_keyword-cannibalization.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Keyword Cannibalization: How to Identify and Fix SEO Issues in 2027</span></a></li>
+          <li><a class="sidebar-recent-link" href="recover-lost-organic-traffic.html"><img class="sidebar-recent-thumb" src="blog_recover-lost-organic-traffic.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>How to Recover Lost Organic Traffic: A Complete SEO Guide for 2027</span></a></li>
+          <li><a class="sidebar-recent-link" href="keyword-research-guide.html"><img class="sidebar-recent-thumb" src="Keyword Research Guide for 2027.png" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Keyword Research Guide for 2027: How to Find Profitable SEO Keywords</span></a></li>
+        </ol>
+      </div>`;
+
+    if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+      const adsenseScript = document.createElement('script');
+      adsenseScript.async = true;
+      adsenseScript.setAttribute('crossorigin', 'anonymous');
+      adsenseScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3745046282057564';
+      document.head.appendChild(adsenseScript);
+    }
+
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  }
+
+  /* ==========================================
      2. DARK/LIGHT MODE TOGGLER (Permanently locked to dark mode)
      ========================================== */
   document.documentElement.setAttribute('data-theme', 'dark');
@@ -452,6 +519,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const faqQuestions = document.querySelectorAll('.faq-question');
   
   if (faqQuestions.length > 0) {
+    const closeFaqItem = item => {
+      const answer = item.querySelector('.faq-answer');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      answer.offsetHeight;
+      item.classList.remove('active');
+      answer.style.maxHeight = '0px';
+    };
+
     faqQuestions.forEach(question => {
       question.addEventListener('click', () => {
         const item = question.parentNode;
@@ -460,27 +535,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Close other accordions
         document.querySelectorAll('.faq-item').forEach(el => {
-          if (el !== item) {
-            el.classList.remove('active');
-            el.querySelector('.faq-answer').style.maxHeight = null;
+          if (el !== item && el.classList.contains('active')) {
+            closeFaqItem(el);
           }
         });
 
         // Toggle self
         if (isActive) {
-          item.classList.remove('active');
-          answer.style.maxHeight = null;
+          closeFaqItem(item);
         } else {
           item.classList.add('active');
           answer.style.maxHeight = answer.scrollHeight + 'px';
+          answer.addEventListener('transitionend', function expandFaqAnswer(event) {
+            if (event.propertyName !== 'max-height') return;
+            answer.removeEventListener('transitionend', expandFaqAnswer);
+            if (item.classList.contains('active')) {
+              answer.style.maxHeight = 'none';
+            }
+          });
         }
       });
     });
 
-    // Keep open FAQ answer height synced across viewport/orientation changes
     window.addEventListener('resize', () => {
       document.querySelectorAll('.faq-item.active .faq-answer').forEach(ans => {
-        ans.style.maxHeight = ans.scrollHeight + 'px';
+        ans.style.maxHeight = 'none';
       });
     });
   }
