@@ -13,7 +13,7 @@
       <image:loc>https://balamurugan.in/blog_guest-posting-sites-seo.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_google-search-console-guide.jpg</image:loc>
+      <image:loc>https://balamurugan.in/blog_canonical-tags-seo.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://balamurugan.in/blog_robots-txt-file-seo.jpg</image:loc>
@@ -965,6 +965,15 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://balamurugan.in/blog_robots-txt-file-seo.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/canonical-tags-seo.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/blog_canonical-tags-seo.jpg</image:loc>
     </image:image>
   </url>
 </urlset>
