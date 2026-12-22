@@ -1,4 +1,11 @@
 /* ==========================================
+   0. CANONICAL HOST FALLBACK GUARD (www -> apex)
+   ========================================== */
+if (typeof window !== 'undefined' && window.location && window.location.hostname === 'www.balamurugan.in') {
+  window.location.replace('https://balamurugan.in' + window.location.pathname + window.location.search + window.location.hash);
+}
+
+/* ==========================================
    1. PRELOADER (Runs immediately to prevent blocking)
    ========================================== */
 (function() {
@@ -521,10 +528,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (faqQuestions.length > 0) {
     const closeFaqItem = item => {
       const answer = item.querySelector('.faq-answer');
+      const trigger = item.querySelector('.faq-question');
       answer.style.maxHeight = answer.scrollHeight + 'px';
       answer.offsetHeight;
       item.classList.remove('active');
       answer.style.maxHeight = '0px';
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
     };
 
     faqQuestions.forEach(question => {
@@ -545,6 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
           closeFaqItem(item);
         } else {
           item.classList.add('active');
+          question.setAttribute('aria-expanded', 'true');
           answer.style.maxHeight = answer.scrollHeight + 'px';
           answer.addEventListener('transitionend', function expandFaqAnswer(event) {
             if (event.propertyName !== 'max-height') return;

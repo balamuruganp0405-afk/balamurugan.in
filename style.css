@@ -1401,6 +1401,71 @@ ul {
   transform: translate(1px, -1px);
 }
 
+.footer-seo-links {
+  display: block;
+  width: 100%;
+  padding: 1.25rem 0 0.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  margin-top: 1.25rem;
+  color: #94A3B8;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.footer-seo-links-label {
+  display: block;
+  color: #CBD5E1;
+  font-weight: 700;
+  margin: 0 0 0.55rem;
+}
+
+.footer-seo-links a {
+  display: inline;
+  color: #94A3B8;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.footer-seo-links a:hover {
+  color: #60A5FA;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-seo-links .footer-link-divider {
+  color: #475569;
+  user-select: none;
+  margin: 0 0.45rem;
+}
+
+@media (max-width: 768px) {
+  .footer-seo-links {
+    padding: 1.1rem 0.25rem 0.35rem;
+    font-size: 0.76rem;
+    line-height: 1.75;
+  }
+
+  .footer-seo-links a {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-seo-links .footer-link-divider {
+    display: inline-block;
+    margin: 0 0.35rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .footer-seo-links {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
 /* ==========================================
    PAGES: ABOUT PAGE SPECIFICS
    ========================================== */
@@ -2010,7 +2075,8 @@ ul {
 .floating-contact {
   position: fixed;
   bottom: 2rem;
-  left: 2rem;
+  right: 2rem;
+  left: auto;
   z-index: 999;
 }
 
@@ -2036,6 +2102,43 @@ ul {
 .floating-contact-btn svg {
   width: 28px;
   height: 28px;
+  fill: currentColor;
+}
+
+/* Floating phone call widget */
+.floating-call {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 999;
+}
+
+.floating-call-btn {
+  display: flex;
+  width: 52px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-lg);
+  text-decoration: none;
+  transition: var(--transition-normal);
+}
+
+.floating-call-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: var(--shadow-xl);
+  background-color: var(--primary-hover);
+  color: #ffffff;
+}
+
+.floating-call-btn svg {
+  width: 24px;
+  height: 24px;
+  display: block;
   fill: currentColor;
 }
 
@@ -2460,14 +2563,19 @@ ul {
   }
   
   .back-to-top {
-    bottom: 1.5rem;
+    bottom: 4.75rem;
     right: 1.5rem;
   }
   
   .floating-contact {
-    bottom: 5.5rem;
+    bottom: 2rem;
     right: 1.5rem;
     left: auto;
+  }
+
+  .floating-call {
+    bottom: 2rem;
+    left: 1.5rem;
   }
 
   .footer-bottom {
@@ -4597,16 +4705,21 @@ main svg {
   }
 
   .back-to-top {
-    bottom: 1rem;
+    bottom: 4.75rem;
     right: 1rem;
     width: 46px;
     height: 46px;
   }
 
   .floating-contact {
-    bottom: 4.75rem;
+    bottom: 1.5rem;
     right: 1rem;
     left: auto;
+  }
+
+  .floating-call {
+    bottom: 1.5rem;
+    left: 1rem;
   }
 
   .floating-contact-btn {
@@ -5243,6 +5356,13 @@ html {
 
 /* Mobile Stacking for Homepage Insights, Tables, Headers & Cards (<= 768px) */
 @media (max-width: 768px) {
+  body.index-page .about-learn-more-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
   #blogs-brief .blogs-brief-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -5312,4 +5432,403 @@ html, body {
   overflow-x: clip !important;
   max-width: 100% !important;
   position: relative;
+}
+
+/* Homepage growth playbooks */
+.growth-playbooks {
+  margin-top: 3rem;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.growth-playbooks-header {
+  padding: 2.25rem 2.25rem 1.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  background: radial-gradient(circle at top, rgba(59, 130, 246, 0.11), transparent 55%);
+}
+
+.growth-playbooks-header h3 {
+  margin: 0.85rem 0 0.65rem;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.growth-playbooks-header p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.growth-playbooks-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
+.growth-playbook-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.58);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.growth-playbook-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(59, 130, 246, 0.38);
+}
+
+.growth-playbook-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.growth-playbook-number {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.13);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.growth-playbook-heading h4 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+/* Blog Submission Directory Tables */
+.article-content,
+.article-content p,
+.article-content li,
+.article-content td,
+.article-content strong,
+.article-table-wrap td,
+.article-table-wrap td strong,
+.faq-answer,
+.faq-answer p,
+.faq-answer li {
+  color: #f8fafc;
+}
+
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.faq-question {
+  color: #f8fafc;
+}
+
+.article-table-wrap.submission-directory-table,
+.article-table-wrap.recommended-sites-table,
+.article-table-wrap.comparison-table {
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-card);
+}
+
+.article-table-wrap.submission-directory-table thead,
+.article-table-wrap.recommended-sites-table thead,
+.article-table-wrap.comparison-table thead {
+  background: linear-gradient(135deg, var(--primary), #2563eb);
+}
+
+.article-table-wrap.submission-directory-table th,
+.article-table-wrap.recommended-sites-table th,
+.article-table-wrap.comparison-table th {
+  color: #ffffff;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.article-table-wrap.submission-directory-table td,
+.article-table-wrap.recommended-sites-table td,
+.article-table-wrap.comparison-table td {
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border-color);
+  border-right: 1px solid rgba(148, 163, 184, 0.08);
+  background: transparent;
+}
+
+.article-table-wrap.submission-directory-table tr:last-child td,
+.article-table-wrap.recommended-sites-table tr:last-child td,
+.article-table-wrap.comparison-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.article-table-wrap.submission-directory-table tbody tr:nth-child(even),
+.article-table-wrap.recommended-sites-table tbody tr:nth-child(even),
+.article-table-wrap.comparison-table tbody tr:nth-child(even) {
+  background: rgba(148, 163, 184, 0.045);
+}
+
+.article-table-wrap.submission-directory-table tbody tr:hover,
+.article-table-wrap.recommended-sites-table tbody tr:hover,
+.article-table-wrap.comparison-table tbody tr:hover {
+  background: var(--light-blue);
+}
+
+.article-table-wrap.submission-directory-table td:first-child,
+.article-table-wrap.recommended-sites-table td:first-child,
+.article-table-wrap.comparison-table td:first-child {
+  width: 76px;
+  text-align: center;
+}
+
+.site-number {
+  display: inline-grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.submission-directory-table td a,
+.recommended-sites-table td a,
+.comparison-table td a {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.article-table-wrap.comparison-table td:first-child {
+  width: auto;
+  text-align: left;
+}
+
+/* Polished FAQ Accordion */
+.faq-accordion {
+  max-width: 100%;
+  margin-top: 1.75rem;
+}
+
+.faq-question {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  justify-content: flex-start;
+}
+
+.faq-question > span:nth-child(2) {
+  flex: 1;
+}
+
+.faq-number {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.faq-answer > div {
+  max-width: 760px;
+}
+
+.faq-answer ul,
+.faq-answer ol {
+  margin: 0.5rem 0 0;
+}
+
+@media (max-width: 640px) {
+  .article-table-wrap.submission-directory-table,
+  .article-table-wrap.recommended-sites-table,
+  .article-table-wrap.comparison-table {
+    border-radius: 10px;
+  }
+
+  .article-table-wrap.submission-directory-table th,
+  .article-table-wrap.submission-directory-table td,
+  .article-table-wrap.recommended-sites-table th,
+  .article-table-wrap.recommended-sites-table td,
+  .article-table-wrap.comparison-table th,
+  .article-table-wrap.comparison-table td {
+    min-width: 120px;
+  }
+
+  .article-table-wrap.submission-directory-table td:first-child,
+  .article-table-wrap.recommended-sites-table td:first-child {
+    min-width: 60px;
+  }
+
+  .faq-question {
+    min-height: 0;
+    padding: 0.95rem;
+    font-size: 0.95rem;
+  }
+
+  .faq-number {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .faq-answer {
+    padding: 0 0.95rem;
+  }
+
+  .faq-item.active .faq-answer {
+    padding: 0.85rem 0.95rem 1.1rem;
+  }
+}
+
+.growth-playbook-card ul {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.growth-playbook-card li {
+  position: relative;
+  padding: 0.48rem 0 0.48rem 1.05rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.growth-playbook-card li:last-child {
+  border-bottom: 0;
+}
+
+.growth-playbook-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.82rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.growth-playbook-card .inline-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.growth-playbook-card .inline-link:hover {
+  color: var(--primary);
+}
+
+.growth-playbooks-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  padding: 1.15rem 1.25rem;
+  border-top: 1px solid var(--border-color);
+  background: rgba(15, 23, 42, 0.38);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 1024px) {
+  .growth-playbooks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .growth-playbook-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  body.index-page h1,
+  body.index-page h2,
+  body.index-page h3,
+  body.index-page h4,
+  body.index-page h5,
+  body.index-page h6,
+  body.index-page .section .text-center {
+    text-align: center;
+  }
+
+  body.index-page .section ul,
+  body.index-page .section ol,
+  body.index-page .section li {
+    text-align: left;
+  }
+
+  body.index-page .section .btn,
+  body.index-page .section .read-more-link,
+  body.index-page .section .service-learn-more {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .growth-playbooks {
+    margin-top: 2.25rem;
+  }
+
+  .growth-playbooks-header {
+    padding: 1.75rem 1.25rem 1.35rem;
+    text-align: center;
+  }
+
+  .growth-playbooks-header p {
+    margin: 0 auto;
+  }
+
+  .growth-playbooks-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 0.9rem;
+  }
+
+  .growth-playbook-card:last-child {
+    grid-column: auto;
+  }
+
+  .growth-playbook-heading {
+    justify-content: center;
+  }
+
+  .growth-playbook-heading h4 {
+    text-align: center;
+  }
+
+  .growth-playbooks-footer {
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+  }
 }
