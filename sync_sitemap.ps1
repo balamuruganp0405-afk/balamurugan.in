@@ -146,22 +146,30 @@ if ($addedToXml -gt 0) {
     Write-Output "sitemap.xml is up-to-date. No new pages needed."
 }
 
-# Sync HTML sitemaps if any new blog guide was detected
+# Sync HTML sitemaps so every public canonical URL appears in both XML and HTML sitemaps
+$coreAndServicePages = @(
+    'index.html', 'about.html', 'services.html', 'blog.html',
+    'contact.html', 'reviews.html', 'menu.html', 'sitemap.html',
+    'seo-services.html', 'seo-freelancer-chennai.html',
+    'google-ads-services.html', 'meta-ads-services.html', 'web-design-services.html'
+)
 $htmlSitemaps = @($sitemapHtmlPath, $htmlSitemapPath)
 foreach ($sp in $htmlSitemaps) {
     if (Test-Path $sp) {
         $sContent = [System.IO.File]::ReadAllText($sp, [System.Text.Encoding]::UTF8)
+        $mainSlice = $sContent -replace '(?s)^.*?<main[^>]*>', '' -replace '(?s)</main>.*$', ''
         $modified = $false
 
         foreach ($file in $allHtmlFiles) {
-            if ($exclude -contains $file) { continue }
+            if ($exclude -contains $file -and $file -ne 'index.html') { continue }
             if ($file -match '^google[0-9a-f]{10,}\.html$') { continue }
             if ($file -match '^(?:temp|test).*\.html$') { continue }
-            if ($file -match 'index|about|services|contact|reviews|blog|sitemap|menu') { continue }
 
-            if ($sContent -notmatch [regex]::Escape("href=""$file""")) {
-                $filePath = Join-Path $repoRoot $file
-                $fText = [System.IO.File]::ReadAllText($filePath, [System.Text.Encoding]::UTF8)
+            $filePath = Join-Path $repoRoot $file
+            $fText = [System.IO.File]::ReadAllText($filePath, [System.Text.Encoding]::UTF8)
+            if ($fText -match '<meta[^>]+name=["'']robots["''][^>]*noindex') { continue }
+
+            if ($mainSlice -notmatch [regex]::Escape("href=""$file""")) {
                 $title = $file
                 if ($fText -match '<title>(.*?)(?:\|.*)?</title>') {
                     $title = $matches[1].Trim()
@@ -170,11 +178,19 @@ foreach ($sp in $htmlSitemaps) {
                 }
 
                 $newLi = "            <li><a href=""$file"">$title</a></li>`r`n"
-                $listStartPattern = '(?s)(<h2[^>]*>Blog Articles & Guides</h2>\s*<ul[^>]*>\r?\n)'
+                $sectionHeading = if ($file -in @('seo-services.html','seo-freelancer-chennai.html','google-ads-services.html','meta-ads-services.html','web-design-services.html')) {
+                    'Services'
+                } elseif ($file -in $coreAndServicePages) {
+                    'Main Pages'
+                } else {
+                    'Blog Articles & Guides'
+                }
+                $listStartPattern = "(?s)(<h2[^>]*>$([regex]::Escape($sectionHeading))</h2>\s*<ul[^>]*>\r?\n)"
                 if ($sContent -match $listStartPattern) {
                     $sContent = [regex]::Replace($sContent, $listStartPattern, ('${1}' + $newLi), 1)
+                    $mainSlice = $sContent -replace '(?s)^.*?<main[^>]*>', '' -replace '(?s)</main>.*$', ''
                     $modified = $true
-                    Write-Output "Added $file to $(Split-Path $sp -Leaf)"
+                    Write-Output "Added $file to $(Split-Path $sp -Leaf) ($sectionHeading)"
                 }
             }
         }
