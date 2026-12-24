@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.2">
+  <link rel="stylesheet" href="style.css?v=3.3">
   <link rel="canonical" href="https://balamurugan.in/menu.html">
   <link rel="icon" type="image/png" href="logo.png">
   <style>
@@ -18,10 +18,12 @@
       background-color: var(--bg-main);
       color: var(--text-main);
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 2rem;
       min-height: 100vh;
-      padding: 2rem 1rem;
+      padding: 2rem 1rem 5.5rem;
       margin: 0;
     }
     .menu-container {
@@ -33,6 +35,10 @@
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-xl);
+    }
+    .footer-seo-links {
+      width: 100%;
+      max-width: 960px;
     }
     .profile-photo {
       width: 96px;
@@ -216,6 +222,19 @@
       </a>
     </div>
 
+    <form class="newsletter-form" id="newsletter-form" action="https://formsubmit.co/balamuruganp0405@gmail.com" method="POST" style="margin-top: 1.5rem; text-align: left;">
+      <input type="hidden" name="type" value="Newsletter Subscription Request">
+      <input type="hidden" name="_subject" value="New Newsletter Subscriber | balamurugan.in">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://balamurugan.in/thank-you.html?type=subscribed">
+      <input type="hidden" name="_autoresponse" value="Thank you for subscribing to Balamurugan P! You will receive practical SEO tips, digital marketing guides, and new blog updates from https://balamurugan.in/.">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="newsletter-input-group">
+        <input type="email" name="email" class="newsletter-input" placeholder="Your Email Address" required autocomplete="email" aria-label="Newsletter Email">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+      </div>
+    </form>
+
     <div class="footer-bottom" style="margin-top: 1.75rem; padding-top: 1.2rem; justify-content: center; flex-direction: column; text-align: center; gap: 0.65rem; font-size: 0.84rem;">
       <p class="footer-copyright">&copy; 2026 <a href="index.html" class="inline-link" style="color: inherit; text-decoration: none;">Balamurugan P</a>. All Rights Reserved.</p>
       <p class="footer-credit"><span>SEO, Website Design &amp; Development by</span> <a href="https://digizentrix.com/" target="_blank" rel="noopener noreferrer nofollow" class="footer-credit-link" aria-label="Digizentrix Website">Digizentrix <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/></svg></a></p>
@@ -355,7 +374,7 @@
     <span class="footer-link-divider">|</span>
     <a href="what-is-seo.html">What Is SEO</a>
   </nav>
-  <script src="main.js?v=3.1"></script>
+  <script src="main.js?v=3.2"></script>
   <!-- FLOATING CALL BUTTON -->
   <div class="floating-call">
     <a href="tel:+916374191927" class="floating-call-btn" aria-label="Call Balamurugan P">

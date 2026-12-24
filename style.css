@@ -1318,16 +1318,18 @@ ul {
   flex-grow: 1;
   min-width: 0;
   width: 100%;
-  padding: 0.75rem 1.15rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
   color: #ffffff;
 }
 
 .newsletter-btn {
   background-color: var(--primary);
   color: #ffffff;
-  padding: 0.65rem 1.25rem;
+  padding: 0.65rem 1.05rem;
   min-height: 44px;
   border-radius: var(--radius-full);
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;

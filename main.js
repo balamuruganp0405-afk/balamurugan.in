@@ -776,15 +776,32 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ==========================================
      15. NEWSLETTER FORM SUBMISSION VIA FORMSUBMIT.CO
      ========================================== */
-  // Handles all footer newsletter forms site-wide
-  document.addEventListener('submit', async (e) => {
+  // Handles all footer subscribe forms site-wide using standard POST so FormSubmit
+  // can run reCAPTCHA and send _autoresponse confirmation emails to the subscriber.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    document.querySelectorAll('.newsletter-form button[type="submit"]').forEach(btn => {
+      btn.disabled = false;
+      btn.textContent = btn.getAttribute('data-original-label') || 'Subscribe';
+    });
+  });
+
+  document.addEventListener('submit', (e) => {
     const newsletterForm = e.target.closest('.newsletter-form');
     if (!newsletterForm) return;
 
-    e.preventDefault();
+    const honeyInput = newsletterForm.querySelector('input[name="_honey"]');
+    if (honeyInput && honeyInput.value.trim() !== '') {
+      e.preventDefault();
+      newsletterForm.reset();
+      return;
+    }
+
     const emailInput = newsletterForm.querySelector('input[type="email"]');
     const submitBtn = newsletterForm.querySelector('button[type="submit"], button');
-    const originalBtnText = submitBtn ? submitBtn.textContent : 'Join';
+    if (submitBtn && !submitBtn.getAttribute('data-original-label')) {
+      submitBtn.setAttribute('data-original-label', submitBtn.textContent.trim() || 'Subscribe');
+    }
 
     let statusEl = newsletterForm.querySelector('.newsletter-status');
     if (!statusEl) {
@@ -797,81 +814,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const email = emailInput ? emailInput.value.trim() : '';
     if (!email || !formEmailRegex.test(email)) {
+      e.preventDefault();
       statusEl.textContent = 'Please enter a valid email address.';
       statusEl.className = 'newsletter-status error';
       if (emailInput) emailInput.focus();
       return;
     }
 
-    statusEl.textContent = '';
-    statusEl.className = 'newsletter-status';
-
-    if (submitBtn) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = '...';
-    }
-
     if (window.location.protocol === 'file:') {
-      statusEl.textContent = 'Local preview mode: email validated successfully!';
+      e.preventDefault();
+      statusEl.textContent = 'Local preview mode: valid email! On the live site, confirmation is sent to ' + email + '.';
       statusEl.className = 'newsletter-status success';
       newsletterForm.reset();
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-      }
       return;
     }
 
-    const formData = {
-      email: email,
-      _replyto: email,
-      type: 'Newsletter Subscription Request',
-      _subject: 'New Newsletter Subscriber | balamurugan.in',
-      _template: 'table',
-      _captcha: 'false'
-    };
-
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/balamuruganp0405@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      });
-
-      let data = null;
-      try {
-        data = await response.json();
-      } catch (_) {
-        data = null;
-      }
-
-      const isSuccess = response.ok && data && (data.success === true || data.success === 'true');
-      if (isSuccess) {
-        statusEl.textContent = 'Subscribed! Thank you for joining.';
-        statusEl.className = 'newsletter-status success';
-        newsletterForm.reset();
-      } else {
-        const serverMsg = data && data.message ? String(data.message) : '';
-        if (/activat/i.test(serverMsg)) {
-          statusEl.textContent = 'Subscription is pending form activation. Please try again shortly.';
-        } else {
-          statusEl.textContent = 'Could not subscribe right now. Please try again.';
-        }
-        statusEl.className = 'newsletter-status error';
-      }
-    } catch (_) {
-      statusEl.textContent = 'Network error. Please check your connection and try again.';
-      statusEl.className = 'newsletter-status error';
-    } finally {
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = originalBtnText;
-      }
+    // Allow native POST to FormSubmit so both balamuruganp0405@gmail.com and the
+    // subscriber (_autoresponse) receive email after FormSubmit's spam check.
+    statusEl.textContent = 'Submitting... please complete the quick verification if prompted.';
+    statusEl.className = 'newsletter-status success';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
     }
   });
+
+  /* ==========================================
+     15B. THANK-YOU PAGE SUBSCRIPTION VARIANT
+     ========================================== */
+  const thankYouBox = document.querySelector('.thankyou-box');
+  if (thankYouBox && typeof URLSearchParams !== 'undefined') {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('type') === 'subscribed') {
+      document.title = 'Subscribed Successfully | Balamurugan P';
+      const heading = thankYouBox.querySelector('h1');
+      const intro = thankYouBox.querySelector('p');
+      const nextHeading = thankYouBox.querySelector('.next-steps h3');
+      const nextList = thankYouBox.querySelector('.next-steps ul');
+      if (heading) heading.textContent = 'Subscribed Successfully!';
+      if (intro) intro.textContent = 'Thank you for subscribing! A confirmation email has been sent to your inbox from balamurugan.in.';
+      if (nextHeading) nextHeading.textContent = 'What You Will Receive';
+      if (nextList) {
+        nextList.innerHTML = '<li><strong>SEO Guides</strong>: Actionable checklists and technical SEO tips for 2027.</li>' +
+          '<li><strong>Paid Ads Insights</strong>: Google Ads and Meta Ads frameworks to improve lead quality.</li>' +
+          '<li><strong>Latest Posts</strong>: Updates whenever a new digital marketing guide is published.</li>';
+      }
+    }
+  }
 
 
   /* ==========================================

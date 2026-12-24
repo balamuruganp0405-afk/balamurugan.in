@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.2">
+  <link rel="stylesheet" href="style.css?v=3.3">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="canonical" href="https://balamurugan.in/google-search-console-tips.html">
   <meta property="og:type" content="article">
@@ -825,10 +825,13 @@
           <form class="newsletter-form" id="newsletter-form" action="https://formsubmit.co/balamuruganp0405@gmail.com" method="POST">
             <input type="hidden" name="type" value="Newsletter Subscription Request">
             <input type="hidden" name="_subject" value="New Newsletter Subscriber | balamurugan.in">
-            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://balamurugan.in/thank-you.html?type=subscribed">
+            <input type="hidden" name="_autoresponse" value="Thank you for subscribing to Balamurugan P! You will receive practical SEO tips, digital marketing guides, and new blog updates from https://balamurugan.in/.">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
             <div class="newsletter-input-group">
               <input type="email" name="email" class="newsletter-input" placeholder="Your Email Address" required autocomplete="email" aria-label="Newsletter Email">
-              <button type="submit" class="newsletter-btn">Join</button>
+              <button type="submit" class="newsletter-btn">Subscribe</button>
             </div>
           </form>
         </div>
@@ -994,6 +997,6 @@
     </a>
   </div>
 
-  <script src="main.js?v=3.1"></script>
+  <script src="main.js?v=3.2"></script>
 </body>
 </html>
