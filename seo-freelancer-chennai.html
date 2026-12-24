@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.1">
+  <link rel="stylesheet" href="style.css?v=3.2">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preload" as="image" href="Balamurugan.P.png">
   <script type="application/ld+json">
@@ -1565,9 +1565,12 @@
             </li>
           </ul>
           
-          <form class="newsletter-form" id="newsletter-form">
+          <form class="newsletter-form" id="newsletter-form" action="https://formsubmit.co/balamuruganp0405@gmail.com" method="POST">
+            <input type="hidden" name="type" value="Newsletter Subscription Request">
+            <input type="hidden" name="_subject" value="New Newsletter Subscriber | balamurugan.in">
+            <input type="hidden" name="_captcha" value="false">
             <div class="newsletter-input-group">
-              <input type="email" class="newsletter-input" placeholder="Your Email Address" required aria-label="Newsletter Email">
+              <input type="email" name="email" class="newsletter-input" placeholder="Your Email Address" required autocomplete="email" aria-label="Newsletter Email">
               <button type="submit" class="newsletter-btn">Join</button>
             </div>
           </form>
@@ -1736,6 +1739,6 @@
     </a>
   </div>
 
-  <script src="main.js?v=2.7"></script>
+  <script src="main.js?v=3.1"></script>
 </body>
 </html>

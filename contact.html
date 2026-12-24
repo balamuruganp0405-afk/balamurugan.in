@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.1">
+  <link rel="stylesheet" href="style.css?v=3.2">
   <link rel="icon" type="image/png" href="logo.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://balamurugan.in/contact.html">
@@ -172,16 +172,16 @@
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
             <div class="form-group">
-              <input type="text" id="form-name" name="name" placeholder="Your Full Name *" required autocomplete="name">
+              <input type="text" id="form-name" name="name" placeholder="Your Full Name *" aria-label="Your Full Name" required autocomplete="name">
             </div>
             <div class="form-group">
-              <input type="email" id="form-email" name="email" placeholder="Your Email Address *" required autocomplete="email">
+              <input type="email" id="form-email" name="email" placeholder="Your Email Address *" aria-label="Your Email Address" required autocomplete="email">
             </div>
             <div class="form-group">
-              <input type="url" id="form-website" name="website" placeholder="Your Website URL (e.g. https://yourbrand.com)" autocomplete="url">
+              <input type="url" id="form-website" name="website" placeholder="Website URL (e.g. yourbrand.com)" aria-label="Your Website URL" autocomplete="url">
             </div>
             <div class="form-group">
-              <select id="form-service" name="service" required>
+              <select id="form-service" name="service" aria-label="Primary Service Needed" required>
                 <option value="" disabled selected>Select Primary Service Needed *</option>
                 <option value="Search Engine Optimization (SEO)">Search Engine Optimization (SEO)</option>
                 <option value="Google Ads & PPC Management">Google Ads &amp; PPC Management</option>
@@ -191,11 +191,11 @@
               </select>
             </div>
             <div class="form-group">
-              <textarea id="form-message" name="message" rows="5" placeholder="Tell me about your project, goals, and timeline *" required></textarea>
+              <textarea id="form-message" name="message" rows="5" placeholder="Tell me about your project, goals, and timeline *" aria-label="Project details, goals, and timeline" required></textarea>
             </div>
-            <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%;">Submit Consultation Request</button>
+            <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; min-height: 46px;">Submit Consultation Request</button>
 
-            <div id="form-status" style="margin-top: 1rem; display: none; text-align: center; font-size: 0.95rem;"></div>
+            <div id="form-status" class="form-status" role="status" aria-live="polite" style="display: none;"></div>
 
             <p style="margin-top: 1.25rem; font-size: 0.85rem; color: var(--text-muted); text-align: center;">
               🔒 Your information is confidential. Prefer immediate response? <a href="https://wa.me/916374191927?text=Hi%20Balamurugan,%20I'd%20like%20to%20enquire%20about%20your%20services." target="_blank" class="inline-link" style="font-weight: 600;">Chat on WhatsApp &rarr;</a>
@@ -277,9 +277,12 @@
             </li>
           </ul>
           
-          <form class="newsletter-form" id="newsletter-form">
+          <form class="newsletter-form" id="newsletter-form" action="https://formsubmit.co/balamuruganp0405@gmail.com" method="POST">
+            <input type="hidden" name="type" value="Newsletter Subscription Request">
+            <input type="hidden" name="_subject" value="New Newsletter Subscriber | balamurugan.in">
+            <input type="hidden" name="_captcha" value="false">
             <div class="newsletter-input-group">
-              <input type="email" class="newsletter-input" placeholder="Your Email Address" required aria-label="Newsletter Email">
+              <input type="email" name="email" class="newsletter-input" placeholder="Your Email Address" required autocomplete="email" aria-label="Newsletter Email">
               <button type="submit" class="newsletter-btn">Join</button>
             </div>
           </form>
@@ -448,6 +451,6 @@
     </a>
   </div>
 
-  <script src="main.js?v=2.6"></script>
+  <script src="main.js?v=3.1"></script>
 </body>
 </html>

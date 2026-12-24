@@ -600,39 +600,110 @@ document.addEventListener('DOMContentLoaded', () => {
      14. CONTACT FORM SUBMISSION VIA FORMSUBMIT.CO
      ========================================== */
   const contactForm = document.getElementById('contact-form');
+  const formEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function normalizeWebsiteUrl(value) {
+    const trimmed = value.trim();
+    if (!trimmed) return '';
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(trimmed)) return trimmed;
+    return 'https://' + trimmed;
+  }
+
+  function isValidWebsiteUrl(value) {
+    if (!value) return true;
+    try {
+      const parsed = new URL(value);
+      return (parsed.protocol === 'https:' || parsed.protocol === 'http:') && parsed.hostname.includes('.');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function setFormStatus(el, message, type) {
+    if (!el) return;
+    el.textContent = message;
+    el.className = 'form-status ' + (type || '');
+    el.style.display = message ? 'block' : 'none';
+  }
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      // Perform validation check
+    // Use inline JS validation when JS is active while keeping HTML5 attributes as no-JS fallback
+    contactForm.setAttribute('novalidate', 'novalidate');
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const statusEl = document.getElementById('form-status');
+    const originalBtnText = submitBtn ? submitBtn.textContent : 'Submit Consultation Request';
+    const websiteField = document.getElementById('form-website');
+
+    if (websiteField) {
+      websiteField.addEventListener('blur', () => {
+        if (websiteField.value.trim()) {
+          websiteField.value = normalizeWebsiteUrl(websiteField.value);
+        }
+      });
+    }
+
+    // Reset button state if user returns via browser back/forward cache
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted && submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setFormStatus(statusEl, '', '');
+
       const nameInput = document.getElementById('form-name');
       const emailInput = document.getElementById('form-email');
       const serviceInput = document.getElementById('form-service');
       const messageInput = document.getElementById('form-message');
-      const websiteInput = document.getElementById('form-website');
+      const honeyInput = contactForm.querySelector('input[name="_honey"]');
+
+      // Silently ignore spam bots that fill the hidden honeypot field
+      if (honeyInput && honeyInput.value.trim() !== '') {
+        contactForm.reset();
+        return;
+      }
 
       const name = nameInput ? nameInput.value.trim() : '';
       const email = emailInput ? emailInput.value.trim() : '';
       const service = serviceInput ? serviceInput.value : '';
       const message = messageInput ? messageInput.value.trim() : '';
-      const website = websiteInput ? websiteInput.value.trim() : '';
+      const rawWebsite = websiteField ? websiteField.value.trim() : '';
+      const website = rawWebsite ? normalizeWebsiteUrl(rawWebsite) : '';
 
-      if (!name || !email || !service || !message) {
-        e.preventDefault();
-        alert('Please fill in all required fields.');
+      if (websiteField && website) {
+        websiteField.value = website;
+      }
+
+      if (!name) {
+        setFormStatus(statusEl, 'Please enter your full name.', 'error');
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (!email || !formEmailRegex.test(email)) {
+        setFormStatus(statusEl, 'Please enter a valid email address.', 'error');
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      if (website && !isValidWebsiteUrl(website)) {
+        setFormStatus(statusEl, 'Please enter a valid website URL (e.g. yourbrand.com).', 'error');
+        if (websiteField) websiteField.focus();
+        return;
+      }
+      if (!service) {
+        setFormStatus(statusEl, 'Please select the primary service you need.', 'error');
+        if (serviceInput) serviceInput.focus();
+        return;
+      }
+      if (!message) {
+        setFormStatus(statusEl, 'Please tell me a bit about your project and goals.', 'error');
+        if (messageInput) messageInput.focus();
         return;
       }
 
-      // Basic email regex
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        e.preventDefault();
-        alert('Please enter a valid email address.');
-        return;
-      }
-
-      // Disable submit button during load to prevent double submissions
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      const originalBtnText = submitBtn ? submitBtn.textContent : 'Submit';
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending Message...';
@@ -640,107 +711,164 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // If running locally via file:// protocol where FormSubmit AJAX is disallowed
       if (window.location.protocol === 'file:') {
-        e.preventDefault();
-        alert('Thank you, ' + name + '! Your consultation request has been received (Local Demo Mode). In live production, this delivers directly to balamuruganp0405@gmail.com.');
-        window.location.href = 'thank-you.html';
+        setFormStatus(statusEl, 'Local preview mode: form validated! In live production, this sends directly to balamuruganp0405@gmail.com.', 'success');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
         return;
       }
 
-      e.preventDefault();
-
-      // Prepare FormSubmit submission data
       const formData = {
         name: name,
         email: email,
+        _replyto: email,
         service: service,
-        website: website,
+        website: website || 'Not provided',
         message: message,
-        _subject: 'New Website Inquiry | balamurugan.in',
-        _template: 'table'
+        _subject: 'New Consultation Request | balamurugan.in',
+        _template: 'table',
+        _captcha: 'false'
       };
 
-      fetch('https://formsubmit.co/ajax/balamuruganp0405@gmail.com', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      })
-      .then(response => {
-        if (response.ok) {
-          contactForm.reset();
-          window.location.href = 'thank-you.html';
-        } else {
-          // Fallback to native form submission if AJAX is gated
-          contactForm.submit();
-        }
-      })
-      .catch(error => {
-        // Fallback to native form submission
-        contactForm.submit();
-      });
-    });
-  }
-
-  /* ==========================================
-     15. NEWSLETTER FORM SUBMISSION VIA FORMSUBMIT.CO
-     ========================================== */
-  // Handles all footer forms site-wide
-  document.addEventListener('submit', (e) => {
-    const newsletterForm = e.target.closest('.newsletter-form');
-    if (newsletterForm) {
-      e.preventDefault();
-      const emailInput = newsletterForm.querySelector('input[type="email"]');
-      if (emailInput && emailInput.value.trim()) {
-        const email = emailInput.value.trim();
-        const submitBtn = newsletterForm.querySelector('button');
-        const originalBtnText = submitBtn ? submitBtn.textContent : '';
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = '...';
-        }
-
-        if (window.location.protocol === 'file:') {
-          alert('Thank you for subscribing to our newsletter! (Local Demo Mode)');
-          newsletterForm.reset();
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalBtnText;
-          }
-          return;
-        }
-
-        const formData = {
-          email: email,
-          type: 'Newsletter Subscription Request'
-        };
-
-        fetch('https://formsubmit.co/ajax/balamuruganp0405@gmail.com', {
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/balamuruganp0405@gmail.com', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
           body: JSON.stringify(formData)
-        })
-        .then(response => {
-          alert('Thank you for subscribing to our newsletter!');
-          newsletterForm.reset();
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalBtnText;
-          }
-        })
-        .catch(error => {
-          alert('Thank you for subscribing to our newsletter!');
-          newsletterForm.reset();
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalBtnText;
-          }
         });
+
+        let data = null;
+        try {
+          data = await response.json();
+        } catch (_) {
+          data = null;
+        }
+
+        const isSuccess = response.ok && data && (data.success === true || data.success === 'true');
+        if (isSuccess) {
+          setFormStatus(statusEl, 'Message sent! Redirecting...', 'success');
+          contactForm.reset();
+          window.location.href = 'thank-you.html';
+          return;
+        }
+
+        const serverMsg = data && data.message ? String(data.message) : '';
+        if (/activat/i.test(serverMsg)) {
+          setFormStatus(statusEl, 'Form delivery is pending email activation. Please message on WhatsApp (+91 63741 91927) or email support@balamurugan.in while activation is completed.', 'error');
+        } else {
+          setFormStatus(statusEl, 'Unable to send your message right now. Please try again, email support@balamurugan.in, or chat on WhatsApp (+91 63741 91927).', 'error');
+        }
+      } catch (_) {
+        setFormStatus(statusEl, 'Network error while sending your message. Please check your connection and try again, or chat on WhatsApp (+91 63741 91927).', 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    });
+  }
+
+  /* ==========================================
+     15. NEWSLETTER FORM SUBMISSION VIA FORMSUBMIT.CO
+     ========================================== */
+  // Handles all footer newsletter forms site-wide
+  document.addEventListener('submit', async (e) => {
+    const newsletterForm = e.target.closest('.newsletter-form');
+    if (!newsletterForm) return;
+
+    e.preventDefault();
+    const emailInput = newsletterForm.querySelector('input[type="email"]');
+    const submitBtn = newsletterForm.querySelector('button[type="submit"], button');
+    const originalBtnText = submitBtn ? submitBtn.textContent : 'Join';
+
+    let statusEl = newsletterForm.querySelector('.newsletter-status');
+    if (!statusEl) {
+      statusEl = document.createElement('p');
+      statusEl.className = 'newsletter-status';
+      statusEl.setAttribute('role', 'status');
+      statusEl.setAttribute('aria-live', 'polite');
+      newsletterForm.appendChild(statusEl);
+    }
+
+    const email = emailInput ? emailInput.value.trim() : '';
+    if (!email || !formEmailRegex.test(email)) {
+      statusEl.textContent = 'Please enter a valid email address.';
+      statusEl.className = 'newsletter-status error';
+      if (emailInput) emailInput.focus();
+      return;
+    }
+
+    statusEl.textContent = '';
+    statusEl.className = 'newsletter-status';
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = '...';
+    }
+
+    if (window.location.protocol === 'file:') {
+      statusEl.textContent = 'Local preview mode: email validated successfully!';
+      statusEl.className = 'newsletter-status success';
+      newsletterForm.reset();
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+      return;
+    }
+
+    const formData = {
+      email: email,
+      _replyto: email,
+      type: 'Newsletter Subscription Request',
+      _subject: 'New Newsletter Subscriber | balamurugan.in',
+      _template: 'table',
+      _captcha: 'false'
+    };
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/balamuruganp0405@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      let data = null;
+      try {
+        data = await response.json();
+      } catch (_) {
+        data = null;
+      }
+
+      const isSuccess = response.ok && data && (data.success === true || data.success === 'true');
+      if (isSuccess) {
+        statusEl.textContent = 'Subscribed! Thank you for joining.';
+        statusEl.className = 'newsletter-status success';
+        newsletterForm.reset();
+      } else {
+        const serverMsg = data && data.message ? String(data.message) : '';
+        if (/activat/i.test(serverMsg)) {
+          statusEl.textContent = 'Subscription is pending form activation. Please try again shortly.';
+        } else {
+          statusEl.textContent = 'Could not subscribe right now. Please try again.';
+        }
+        statusEl.className = 'newsletter-status error';
+      }
+    } catch (_) {
+      statusEl.textContent = 'Network error. Please check your connection and try again.';
+      statusEl.className = 'newsletter-status error';
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
       }
     }
   });
