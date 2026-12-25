@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
     <loc>https://balamurugan.in/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://balamurugan.in/google-ads-services.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://balamurugan.in/web-design-services.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -297,7 +297,7 @@
   </url>
   <url>
     <loc>https://balamurugan.in/google-ads-setup-guide.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -319,7 +319,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_google-analytics-4-tips.png</image:loc>
+      <image:loc>https://balamurugan.in/blog_google-analytics-4-tips.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -328,7 +328,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_google-business-profile-optimization-tips.png</image:loc>
+      <image:loc>https://balamurugan.in/blog_google-business-profile-optimization-tips.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -346,7 +346,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_google-search-console-tips.png</image:loc>
+      <image:loc>https://balamurugan.in/blog_google-search-console-tips.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -355,49 +355,49 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_google-tag-manager-tips.png</image:loc>
+      <image:loc>https://balamurugan.in/blog_google-tag-manager-tips.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-what-is-google-tag-manager.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-what-is-google-tag-manager.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-why-google-tag-manager-matters.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-why-google-tag-manager-matters.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-install-google-tag-manager-correctly.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-install-google-tag-manager-correctly.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-use-one-gtm-container-per-website.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-use-one-gtm-container-per-website.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-connect-google-analytics-4-through-gtm.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-connect-google-analytics-4-through-gtm.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-organize-tags-with-clear-naming-conventions.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-organize-tags-with-clear-naming-conventions.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-understand-tags-triggers-and-variables.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-understand-tags-triggers-and-variables.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-enable-built-in-variables.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-enable-built-in-variables.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-use-preview-mode-before-publishing.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-use-preview-mode-before-publishing.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-publish-with-version-names.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-publish-with-version-names.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-track-important-button-clicks.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-track-important-button-clicks.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-track-form-submissions.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-track-form-submissions.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-track-scroll-depth.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-track-scroll-depth.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://balamurugan.in/gtm-track-file-downloads.png</image:loc>
+      <image:loc>https://balamurugan.in/gtm-track-file-downloads.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -493,7 +493,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_image-seo-optimization-tips.png</image:loc>
+      <image:loc>https://balamurugan.in/blog_image-seo-optimization-tips.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -502,7 +502,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_internal-linking-strategies.png</image:loc>
+      <image:loc>https://balamurugan.in/blog_internal-linking-strategies.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -520,7 +520,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/Keyword%20Research%20Guide%20for%202027.png</image:loc>
+      <image:loc>https://balamurugan.in/Keyword%20Research%20Guide%20for%202027.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -543,7 +543,7 @@
   </url>
   <url>
     <loc>https://balamurugan.in/local-seo-strategies.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
@@ -703,7 +703,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_off-page-seo-checklist-2026.png</image:loc>
+      <image:loc>https://balamurugan.in/blog_off-page-seo-checklist-2026.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -748,7 +748,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/blog_schema-markup-strategies.png</image:loc>
+      <image:loc>https://balamurugan.in/blog_schema-markup-strategies.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -928,7 +928,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/SEO%20Competitor%20Analysis.png</image:loc>
+      <image:loc>https://balamurugan.in/SEO%20Competitor%20Analysis.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -937,7 +937,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image>
-      <image:loc>https://balamurugan.in/Free%20Blog%20Submission%20Sites%20for%20SEO.png</image:loc>
+      <image:loc>https://balamurugan.in/Free%20Blog%20Submission%20Sites%20for%20SEO.jpg</image:loc>
     </image:image>
   </url>
   <url>

@@ -6,27 +6,17 @@ if (typeof window !== 'undefined' && window.location && window.location.hostname
 }
 
 /* ==========================================
-   1. PRELOADER (Runs immediately to prevent blocking)
+   1. PRELOADER (Non-blocking immediate reveal for fast FCP/LCP)
    ========================================== */
 (function() {
   const preloader = document.querySelector('.loader-overlay');
   if (preloader) {
-    const hideLoader = () => {
-      preloader.style.opacity = '0';
-      setTimeout(() => {
-        preloader.style.display = 'none';
-        document.body.classList.add('page-loaded');
-      }, 500);
-    };
-
-    if (document.readyState === 'interactive' || document.readyState === 'complete') {
-      hideLoader();
-    } else {
-      document.addEventListener('DOMContentLoaded', hideLoader);
-    }
-
-    // Fallback: hide loader if loading takes too long
-    setTimeout(hideLoader, 2000);
+    preloader.style.display = 'none';
+  }
+  if (document.body) {
+    document.body.classList.add('page-loaded');
+  } else {
+    document.addEventListener('DOMContentLoaded', () => document.body.classList.add('page-loaded'));
   }
 })();
 
@@ -75,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="sidebar-widget">
         <h4 class="sidebar-widget-title">Recent Blogs</h4>
         <ol class="sidebar-recent-list">
-          <li><a class="sidebar-recent-link" href="seo-competitor-analysis.html"><img class="sidebar-recent-thumb" src="SEO Competitor Analysis.png" alt="" width="68" height="54" loading="lazy" decoding="async"><span>SEO Competitor Analysis in 2027: How to Analyze Competitors and Outrank Them on Google</span></a></li>
+          <li><a class="sidebar-recent-link" href="seo-competitor-analysis.html"><img class="sidebar-recent-thumb" src="SEO Competitor Analysis.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>SEO Competitor Analysis in 2027: How to Analyze Competitors and Outrank Them on Google</span></a></li>
           <li><a class="sidebar-recent-link" href="google-search-console-guide.html"><img class="sidebar-recent-thumb" src="blog_google-search-console-guide.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Google Search Console Guide: How to Improve Website Performance in 2027</span></a></li>
           <li><a class="sidebar-recent-link" href="local-keyword-research.html"><img class="sidebar-recent-thumb" src="blog_local-keyword-research.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Local Keyword Research in 2027: How to Find Location Based Keywords for SEO</span></a></li>
           <li><a class="sidebar-recent-link" href="website-speed-optimization.html"><img class="sidebar-recent-thumb" src="blog_website-speed-optimization.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Website Speed Optimization in 2027: How to Improve Page Loading Time</span></a></li>
@@ -84,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <li><a class="sidebar-recent-link" href="how-to-build-high-quality-backlinks.html"><img class="sidebar-recent-thumb" src="blog_how-to-build-high-quality-backlinks.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>How to Build High Quality Backlinks for SEO: 15 Effective Strategies for 2027</span></a></li>
           <li><a class="sidebar-recent-link" href="keyword-cannibalization.html"><img class="sidebar-recent-thumb" src="blog_keyword-cannibalization.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Keyword Cannibalization: How to Identify and Fix SEO Issues in 2027</span></a></li>
           <li><a class="sidebar-recent-link" href="recover-lost-organic-traffic.html"><img class="sidebar-recent-thumb" src="blog_recover-lost-organic-traffic.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>How to Recover Lost Organic Traffic: A Complete SEO Guide for 2027</span></a></li>
-          <li><a class="sidebar-recent-link" href="keyword-research-guide.html"><img class="sidebar-recent-thumb" src="Keyword Research Guide for 2027.png" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Keyword Research Guide for 2027: How to Find Profitable SEO Keywords</span></a></li>
+          <li><a class="sidebar-recent-link" href="keyword-research-guide.html"><img class="sidebar-recent-thumb" src="Keyword Research Guide for 2027.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Keyword Research Guide for 2027: How to Find Profitable SEO Keywords</span></a></li>
         </ol>
       </div>`;
 

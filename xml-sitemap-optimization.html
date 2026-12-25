@@ -34,8 +34,8 @@
   <!-- CSS Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.3">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css?v=3.4">
   <link rel="icon" type="image/png" href="logo.png">
 
   <!-- Structured Data: BlogPosting, Breadcrumbs, & FAQ Schema -->
@@ -284,7 +284,7 @@
           </header>
 
           <div class="article-cover-box">
-            <img decoding="async" loading="lazy" src="blog_xml-sitemap-optimization.jpg" alt="XML Sitemap Optimization Guide 2027: Complete Guide to Better Indexing, Search Console Submission, and Sitemap Errors" width="1672" height="941">
+            <img fetchpriority="high" decoding="async" src="blog_xml-sitemap-optimization.jpg" alt="XML Sitemap Optimization Guide 2027: Complete Guide to Better Indexing, Search Console Submission, and Sitemap Errors" width="1672" height="941">
           </div>
 
           <div class="article-content">
@@ -987,7 +987,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
               </div>
               <div class="popular-post-item">
                 <div class="popular-post-thumb">
-                  <img decoding="async" loading="lazy" src="blog_internal-linking-strategies.png" alt="Internal Linking Strategies for SEO" width="65" height="65">
+                  <img decoding="async" loading="lazy" src="blog_internal-linking-strategies.jpg" alt="Internal Linking Strategies for SEO" width="65" height="65">
                 </div>
                 <div class="popular-post-info">
                   <h5><a href="internal-linking-strategies.html">Internal Linking Strategies</a></h5>
@@ -1124,6 +1124,6 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
     </a>
   </div>
 
-  <script src="main.js?v=3.2"></script>
+  <script src="main.js?v=3.3" defer></script>
 </body>
 </html>

@@ -11,7 +11,6 @@ RewriteRule ^(.*)$ https://balamurugan.in/$1 [R=301,L]
 
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-RewriteRule ^(.*)$ https://balamurugan.in/$1 [R=301,L]
 
 # Redirect legacy job-portfolio URLs to standalone portfolio domain
 RewriteRule ^job-portfolio(?:\.html)?/?$ https://balamurugan.website/ [R=301,NC,L]
@@ -24,6 +23,38 @@ RewriteRule ^category/blog/seo/page/2/?$ / [R=301,NC,L]
 RewriteRule ^video-submission-sites-in-2024/?$ / [R=301,NC,L]
 RewriteRule ^seo-services-in-nungambakkam/?$ / [R=301,NC,L]
 RewriteRule ^top-image-submission-sites/?$ / [R=301,NC,L]
+
+# Redirect duplicate draft fff.html to canonical Google Discover guide
+RewriteRule ^fff(?:\.html)?/?$ /google-discover-optimization-tips.html [R=301,NC,L]
+# Redirect optimized PNG image URLs to JPEG equivalents
+RewriteRule ^blog_google-tag-manager-tips\.png$ /blog_google-tag-manager-tips.jpg [R=301,NC,L]
+RewriteRule ^blog_off-page-seo-checklist-2026\.png$ /blog_off-page-seo-checklist-2026.jpg [R=301,NC,L]
+RewriteRule ^blog_google-search-console-tips\.png$ /blog_google-search-console-tips.jpg [R=301,NC,L]
+RewriteRule ^blog_google-analytics-4-tips\.png$ /blog_google-analytics-4-tips.jpg [R=301,NC,L]
+RewriteRule ^blog_image-seo-optimization-tips\.png$ /blog_image-seo-optimization-tips.jpg [R=301,NC,L]
+RewriteRule ^blog_google-business-profile-optimization-tips\.png$ /blog_google-business-profile-optimization-tips.jpg [R=301,NC,L]
+RewriteRule ^blog_schema-markup-strategies\.png$ /blog_schema-markup-strategies.jpg [R=301,NC,L]
+RewriteRule ^blog_internal-linking-strategies\.png$ /blog_internal-linking-strategies.jpg [R=301,NC,L]
+RewriteRule ^SEO(%20|\s)Competitor(%20|\s)Analysis\.png$ /SEO%20Competitor%20Analysis.jpg [R=301,NC,L]
+RewriteRule ^Free(%20|\s)Blog(%20|\s)Submission(%20|\s)Sites(%20|\s)for(%20|\s)SEO\.png$ /Free%20Blog%20Submission%20Sites%20for%20SEO.jpg [R=301,NC,L]
+RewriteRule ^Keyword(%20|\s)Research(%20|\s)Guide(%20|\s)for(%20|\s)2027\.png$ /Keyword%20Research%20Guide%20for%202027.jpg [R=301,NC,L]
+RewriteRule ^gtm-understand-tags-triggers-and-variables\.png$ /gtm-understand-tags-triggers-and-variables.jpg [R=301,NC,L]
+RewriteRule ^gtm-why-google-tag-manager-matters\.png$ /gtm-why-google-tag-manager-matters.jpg [R=301,NC,L]
+RewriteRule ^gtm-what-is-google-tag-manager\.png$ /gtm-what-is-google-tag-manager.jpg [R=301,NC,L]
+RewriteRule ^gtm-use-preview-mode-before-publishing\.png$ /gtm-use-preview-mode-before-publishing.jpg [R=301,NC,L]
+RewriteRule ^gtm-track-form-submissions\.png$ /gtm-track-form-submissions.jpg [R=301,NC,L]
+RewriteRule ^gtm-track-file-downloads\.png$ /gtm-track-file-downloads.jpg [R=301,NC,L]
+RewriteRule ^gtm-publish-with-version-names\.png$ /gtm-publish-with-version-names.jpg [R=301,NC,L]
+RewriteRule ^gtm-track-important-button-clicks\.png$ /gtm-track-important-button-clicks.jpg [R=301,NC,L]
+RewriteRule ^gtm-track-scroll-depth\.png$ /gtm-track-scroll-depth.jpg [R=301,NC,L]
+RewriteRule ^gtm-connect-google-analytics-4-through-gtm\.png$ /gtm-connect-google-analytics-4-through-gtm.jpg [R=301,NC,L]
+RewriteRule ^gtm-enable-built-in-variables\.png$ /gtm-enable-built-in-variables.jpg [R=301,NC,L]
+RewriteRule ^gtm-organize-tags-with-clear-naming-conventions\.png$ /gtm-organize-tags-with-clear-naming-conventions.jpg [R=301,NC,L]
+RewriteRule ^gtm-install-google-tag-manager-correctly\.png$ /gtm-install-google-tag-manager-correctly.jpg [R=301,NC,L]
+RewriteRule ^gtm-use-one-gtm-container-per-website\.png$ /gtm-use-one-gtm-container-per-website.jpg [R=301,NC,L]
+
+# Redirect optimized PNG image URLs to JPEG equivalents
+
 
 # 3. Redirect 404/legacy pages to relevant live pages or fallbacks
 RewriteRule ^blog/?$ /blog.html [R=301,NC,L]
@@ -62,6 +93,8 @@ RewriteRule ^site-map\.html$ /sitemap.html [R=301,NC,L]
   AddOutputFilterByType DEFLATE application/x-javascript
   AddOutputFilterByType DEFLATE image/svg+xml
   AddOutputFilterByType DEFLATE image/x-icon
+  AddOutputFilterByType DEFLATE application/json
+  AddOutputFilterByType DEFLATE font/woff2
 </IfModule>
 
 # Enable browser caching (Expires Headers)
@@ -72,6 +105,9 @@ RewriteRule ^site-map\.html$ /sitemap.html [R=301,NC,L]
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType application/x-javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType image/gif "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/jpg "access plus 1 year"
@@ -89,5 +125,12 @@ RewriteRule ^site-map\.html$ /sitemap.html [R=301,NC,L]
     Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
     Header set Pragma "no-cache"
     Header set Expires "0"
+  </IfModule>
+</FilesMatch>
+
+# Mark immutable cache for static assets (cache-busted via ?v= query strings)
+<FilesMatch "\.(css|js|jpg|jpeg|png|webp|svg|woff2|woff|ico)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable"
   </IfModule>
 </FilesMatch>

@@ -9,8 +9,8 @@
   <!-- CSS Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.3">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css?v=3.4">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="canonical" href="https://balamurugan.in/google-ads-setup-guide.html">
   <meta property="og:type" content="article">
@@ -205,7 +205,7 @@
           </header>
 
           <div class="article-cover-box">
-            <img decoding="async" loading="lazy" src="blog_google_ads_setup.jpg" alt="Google Ads Search Campaign Step-by-Step Setup and Optimization Guide" width="1024" height="1024">
+            <img fetchpriority="high" decoding="async" src="blog_google_ads_setup.jpg" alt="Google Ads Search Campaign Step-by-Step Setup and Optimization Guide" width="1024" height="1024">
           </div>
 
           <div class="article-content">
@@ -274,10 +274,61 @@
               <p>Disable Google's "Search Network Partners" and "Display Network" options during search campaign setup. Keeping them checked spreads your search budget into external banner placements and low-intent partner portals, diluting lead quality.</p>
             </div>
 
+                        <h2>Search Campaign Pre-Launch QA Checklist &amp; Match-Type Blueprint</h2>
+            <p>This guide focuses strictly on <strong>initial campaign setup</strong> before spending your first rupee or dollar. Once launched, use our <a href="ads-mistakes.html" class="inline-link">common Google Ads mistakes guide</a> to catch wasted spend and our <a href="google-ads-optimization-checklist.html" class="inline-link">25-point ROAS optimization checklist</a> for weekly scaling.</p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>Setup Element</th>
+                    <th>Recommended Launch Setting</th>
+                    <th>Why It Matters on Day 1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Keyword Match Types</strong></td>
+                    <td>Exact <code>[keyword]</code> + Phrase <code>"keyword"</code></td>
+                    <td>Protects small starter budgets from irrelevant broad queries</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Networks</strong></td>
+                    <td>Google Search Only (Display Off)</td>
+                    <td>Prevents search budget from leaking into low-intent banner clicks</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Location Option</strong></td>
+                    <td>Presence: People in or regularly in</td>
+                    <td>Avoids paying for overseas users merely searching your city name</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Initial Bidding</strong></td>
+                    <td>Maximize Clicks (with Max CPC cap) or Manual CPC</td>
+                    <td>Builds clean conversion volume before switching to Smart Bidding</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Starter Negative List</strong></td>
+                    <td>free, jobs, salary, course, pdf, login, template</td>
+                    <td>Blocks non-commercial searches from the very first impression</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Conversion Tracking</strong></td>
+                    <td>Verified thank-you page, call, and WhatsApp events</td>
+                    <td>Feeds accurate lead signals into Google Ads reporting from day one</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li>Double-check landing page mobile speed, form validation, and thank-you redirect before enabling the campaign.</li>
+              <li>Ensure every ad group has at least 1 strong Responsive Search Ad with pinned core value proposition if needed for compliance.</li>
+              <li>Add sitelinks, callouts, structured snippets, and call assets so your ad captures more visual space on the SERP.</li>
+            </ul>
+
             <!-- FAQ Section -->
             <div class="faq-section" style="margin-top: 3rem; margin-bottom: 2rem;">
               <h3 id="frequently-asked-questions" class="section-title" style="font-size: 1.75rem; margin-bottom: 1.5rem; text-align: center;">Frequently Asked Questions</h3>
-              <div class="faq-list">
+            <div class="faq-list">
                 <!-- FAQ Item 1 -->
                 <div class="faq-item">
                   <div class="faq-question">
@@ -598,7 +649,7 @@
       </div>
   <nav class="footer-seo-links" aria-label="SEO guides and marketing blog articles">
     <span class="footer-seo-links-label">SEO Guides:</span>
-    <a href="25-keyword-research-strategies.html">Keyword Research</a>
+    <a href="25-keyword-research-strategies.html">25 Keyword Research Strategies</a>
     <span class="footer-link-divider">|</span>
     <a href="ads-leads.html">Google Ads Lead Generation</a>
     <span class="footer-link-divider">|</span>
@@ -606,35 +657,39 @@
     <span class="footer-link-divider">|</span>
     <a href="ads-vs-seo.html">Google Ads vs SEO</a>
     <span class="footer-link-divider">|</span>
-    <a href="ai-seo-strategies.html">AI SEO</a>
+    <a href="ai-seo-strategies.html">AI SEO Strategies</a>
     <span class="footer-link-divider">|</span>
     <a href="article-submission-sites.html">Article Submission Sites</a>
     <span class="footer-link-divider">|</span>
+    <a href="canonical-tags-seo.html">Canonical Tags Guide 2027</a>
+    <span class="footer-link-divider">|</span>
     <a href="conversion-rate-optimization-tips.html">Conversion Rate Optimization</a>
     <span class="footer-link-divider">|</span>
-    <a href="core-web-vitals-optimization-tips.html">Core Web Vitals</a>
+    <a href="core-web-vitals-optimization-tips.html">Core Web Vitals Tips</a>
     <span class="footer-link-divider">|</span>
     <a href="document-submission-sites.html">Document Submission Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="eeat-strategies-google-rankings.html">E-E-A-T Strategies</a>
+    <a href="eeat-strategies-google-rankings.html">E-E-A-T Ranking Strategies</a>
     <span class="footer-link-divider">|</span>
-    <a href="fff.html">Google Discover Optimization</a>
+    <a href="free-blog-submission-sites.html">Free Blog Submission Sites 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-ads-optimization-checklist.html">Google Ads Optimization</a>
+    <a href="google-ads-optimization-checklist.html">Google Ads ROAS Checklist</a>
     <span class="footer-link-divider">|</span>
     <a href="google-algorithm-updates.html">Google Algorithm Updates</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-analytics-4-tips.html">Google Analytics 4</a>
+    <a href="google-analytics-4-tips.html">Google Analytics 4 Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-business-profile-optimization-tips.html">Google Business Profile</a>
+    <a href="google-business-profile-optimization-tips.html">Google Business Profile Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-discover-optimization-tips.html">Google Discover Optimization</a>
+    <a href="google-discover-optimization-tips.html">Google Discover Optimization Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-search-console-guide.html">Google Search Console</a>
+    <a href="google-search-console-guide.html">Google Search Console Guide 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-search-console-tips.html">Google Search Console</a>
+    <a href="google-search-console-tips.html">25 Search Console Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-tag-manager-tips.html">Google Tag Manager</a>
+    <a href="google-tag-manager-tips.html">Google Tag Manager Tips</a>
+    <span class="footer-link-divider">|</span>
+    <a href="guest-posting-sites-seo.html">Guest Posting Sites 2027</a>
     <span class="footer-link-divider">|</span>
     <a href="hostinger-vs-bluehost.html">Hostinger vs Bluehost</a>
     <span class="footer-link-divider">|</span>
@@ -646,85 +701,91 @@
     <span class="footer-link-divider">|</span>
     <a href="how-to-rank-in-chatgpt.html">Rank in ChatGPT</a>
     <span class="footer-link-divider">|</span>
-    <a href="image-seo-optimization-tips.html">Image SEO</a>
+    <a href="image-seo-optimization-tips.html">Image SEO Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="internal-linking-strategies.html">Internal Linking</a>
+    <a href="internal-linking-strategies.html">25 Internal Linking Tips</a>
+    <span class="footer-link-divider">|</span>
+    <a href="internal-linking-strategy.html">Internal Linking Strategy 2027</a>
     <span class="footer-link-divider">|</span>
     <a href="keyword-cannibalization.html">Keyword Cannibalization</a>
     <span class="footer-link-divider">|</span>
-    <a href="keyword-research-guide.html">Keyword Research</a>
+    <a href="keyword-research-guide.html">Keyword Research Guide 2027</a>
     <span class="footer-link-divider">|</span>
     <a href="landing-page-optimization-best-practices.html">Landing Page Optimization</a>
     <span class="footer-link-divider">|</span>
-    <a href="local-keyword-research.html">Local Keyword Research</a>
+    <a href="local-keyword-research.html">Local Keyword Research 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="local-seo-strategies-google-maps-rankings.html">Local SEO</a>
+    <a href="local-seo-strategies-google-maps-rankings.html">Google Maps Ranking Strategies</a>
     <span class="footer-link-divider">|</span>
-    <a href="local-seo-strategies.html">Local SEO</a>
+    <a href="local-seo-strategies.html">25 Local SEO Strategies</a>
     <span class="footer-link-divider">|</span>
-    <a href="local-seo.html">Local SEO</a>
+    <a href="local-seo.html">Local SEO Small Business Guide</a>
     <span class="footer-link-divider">|</span>
-    <a href="meta-ads-guide.html">Meta Ads</a>
+    <a href="meta-ads-guide.html">Meta Ads Guide</a>
     <span class="footer-link-divider">|</span>
     <a href="meta-ads-lead-generation-guide.html">Meta Ads Lead Generation</a>
     <span class="footer-link-divider">|</span>
-    <a href="meta-ads-leads.html">meta ads leads</a>
+    <a href="meta-ads-leads.html">Generate Meta Ads Leads</a>
     <span class="footer-link-divider">|</span>
-    <a href="meta-ads-mistakes.html">meta ads mistakes</a>
+    <a href="meta-ads-mistakes.html">Meta Ads Mistakes</a>
     <span class="footer-link-divider">|</span>
     <a href="not-ranking.html">Website Ranking Problems</a>
     <span class="footer-link-divider">|</span>
-    <a href="off-page-seo-checklist.html">Off-Page SEO</a>
+    <a href="off-page-seo-checklist.html">Off-Page SEO Checklist</a>
     <span class="footer-link-divider">|</span>
-    <a href="off-page-seo.html">Off-Page SEO</a>
+    <a href="off-page-seo.html">Off-Page SEO Guide</a>
     <span class="footer-link-divider">|</span>
-    <a href="on-page-seo-checklist.html">On-Page SEO</a>
+    <a href="on-page-seo-checklist.html">On-Page SEO Checklist 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="on-page-seo.html">On-Page SEO</a>
+    <a href="on-page-seo.html">On-Page SEO Guide</a>
     <span class="footer-link-divider">|</span>
     <a href="recover-lost-organic-traffic.html">Recover Organic Traffic</a>
     <span class="footer-link-divider">|</span>
     <a href="responsive-design.html">Responsive Web Design</a>
     <span class="footer-link-divider">|</span>
-    <a href="schema-markup-strategies.html">Schema Markup</a>
+    <a href="robots-txt-file-seo.html">Robots.txt File Guide 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="seo-audit-checklist.html">SEO Audit</a>
+    <a href="schema-markup-strategies.html">Schema Markup Strategies</a>
+    <span class="footer-link-divider">|</span>
+    <a href="seo-audit-checklist.html">25 SEO Audit Checks</a>
     <span class="footer-link-divider">|</span>
     <a href="seo-competitor-analysis.html">SEO Competitor Analysis</a>
     <span class="footer-link-divider">|</span>
     <a href="seo-content-writing-guide.html">SEO Content Writing</a>
     <span class="footer-link-divider">|</span>
-    <a href="seo-strategies.html">SEO Strategies</a>
+    <a href="seo-strategies.html">10 SEO Strategies</a>
     <span class="footer-link-divider">|</span>
-    <a href="submission-sites.html">Submission Sites</a>
+    <a href="submission-sites.html">High DA Submission Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="technical-seo-audit-checklist.html">Technical SEO Audit</a>
+    <a href="technical-seo-audit-checklist.html">Technical SEO Audit Checklist 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="technical-seo-audit.html">Technical SEO Audit</a>
+    <a href="technical-seo-audit.html">How to Run a Technical SEO Audit</a>
     <span class="footer-link-divider">|</span>
-    <a href="technical-seo-checklist.html">Technical SEO</a>
+    <a href="technical-seo-checklist.html">25-Step Technical SEO Checklist</a>
     <span class="footer-link-divider">|</span>
-    <a href="top-blog-submission-sites-in-2024.html">Blog Submission Sites</a>
+    <a href="top-blog-submission-sites-in-2024.html">Blog Submission Sites List</a>
     <span class="footer-link-divider">|</span>
     <a href="top-image-submission-sites.html">Image Submission Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="top-social-bookmarking-sites-in-2024.html">Social Bookmarking Sites</a>
+    <a href="top-social-bookmarking-sites-in-2024.html">High DA Social Bookmarking Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="top-social-bookmarking-sites.html">Social Bookmarking Sites</a>
+    <a href="top-social-bookmarking-sites.html">100+ Social Bookmarking Sites</a>
     <span class="footer-link-divider">|</span>
     <a href="video-submission-sites-in-2024.html">Video Submission Sites</a>
     <span class="footer-link-divider">|</span>
     <a href="web-2-0-submission-sites.html">Web 2.0 Submission Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="web-features.html">Website Features</a>
+    <a href="web-features.html">Website Features Guide</a>
     <span class="footer-link-divider">|</span>
-    <a href="web-speed.html">Website Speed</a>
+    <a href="web-speed.html">Website Speed Guide</a>
     <span class="footer-link-divider">|</span>
-    <a href="website-speed-optimization-techniques.html">Website Speed Optimization</a>
+    <a href="website-speed-optimization-techniques.html">25 Speed Optimization Techniques</a>
     <span class="footer-link-divider">|</span>
-    <a href="website-speed-optimization.html">Website Speed Optimization</a>
+    <a href="website-speed-optimization.html">Website Speed Optimization 2027</a>
     <span class="footer-link-divider">|</span>
     <a href="what-is-seo.html">What Is SEO</a>
+    <span class="footer-link-divider">|</span>
+    <a href="xml-sitemap-optimization.html">XML Sitemap Optimization 2027</a>
   </nav>
   </div>
   </footer>
@@ -753,6 +814,6 @@
     </a>
   </div>
 
-  <script src="main.js?v=3.2"></script>
+  <script src="main.js?v=3.3" defer></script>
 </body>
 </html>

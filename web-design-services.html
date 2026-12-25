@@ -9,8 +9,8 @@
   <!-- CSS Stylesheet -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3.3">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="style.css?v=3.4">
   <link rel="icon" type="image/png" href="logo.png">
   <style>
     .services-detail-grid {
@@ -306,9 +306,33 @@
                                           {
                                               "@type":  "Question",
                                               "name":  "Do you set up my domain name and web hosting?",
-                                              "acceptedAnswer":  {
+                                                                                            "acceptedAnswer":  {
                                                                      "@type":  "Answer",
                                                                      "text":  "Yes. I configure domain mapping, set up high-performance secure hosting (like Vercel, Netlify, or LiteSpeed hosting), install SSL certificates, and set up your business email accounts."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "Will my website work properly on mobile phones and tablets?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Yes. Every layout is tested across compact mobile screens (360px and 390px), tablets (768px and 1024px), and desktop monitors with accessible touch targets, readable typography, and zero horizontal scrolling."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "Can you redesign my existing slow website without losing SEO rankings?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Yes. Redesigns preserve existing high-performing URLs whenever possible and map any changed slugs with clean 301 redirects, matching canonical tags, structured data, and XML sitemap updates to protect search visibility."
+                                                                 }
+                                          },
+                                          {
+                                              "@type":  "Question",
+                                              "name":  "How long does a custom business website take to launch?",
+                                              "acceptedAnswer":  {
+                                                                     "@type":  "Answer",
+                                                                     "text":  "Focused landing pages typically launch within 5 to 7 business days, while multi-page business websites with SEO setup, forms, analytics, and speed testing usually take 2 to 3 weeks depending on content readiness."
                                                                  }
                                           }
                                       ]
@@ -478,6 +502,91 @@
           </div>
         </div>
 
+                <!-- Section 4: Website Types & Technical Comparison -->
+        <div style="margin-bottom: 5rem;">
+          <div class="text-center" style="margin-bottom: 2.5rem;">
+            <span class="badge">Built for Growth</span>
+            <h2 class="section-title" style="font-size: 2rem; margin-bottom: 0.5rem;">Websites I Design &amp; Engineer</h2>
+            <p style="color: var(--text-muted); max-width: 680px; margin: 0 auto;">Every build combines clean front-end engineering, technical SEO architecture, and clear lead-capture flows tailored to your audience.</p>
+          </div>
+          <div class="service-deliverables-grid" style="margin-bottom: 3rem;">
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem;">
+              <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.65rem;">Service &amp; Local Business Websites</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; margin-bottom: 0;">Structured home, service, location, FAQ, and contact pages built to rank in organic and local search while driving WhatsApp chats, phone calls, and enquiry form submissions.</p>
+            </div>
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem;">
+              <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.65rem;">PPC &amp; High-Converting Landing Pages</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; margin-bottom: 0;">Distraction-free landing pages tightly matched to <a href="google-ads-services.html" class="inline-link">Google Ads</a> and <a href="meta-ads-services.html" class="inline-link">Meta Ads</a> messaging to improve Quality Score, lower cost per lead, and lift conversion rates.</p>
+            </div>
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem;">
+              <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.65rem;">SEO Redesigns &amp; Speed Migrations</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; margin-bottom: 0;">Upgrading outdated or bloated templates into lightweight responsive sites with 301 redirect mapping, clean canonicals, balanced heading hierarchy, and refreshed <a href="schema-markup-strategies.html" class="inline-link">structured data</a>.</p>
+            </div>
+            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2rem;">
+              <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.65rem;">Blog &amp; Content Hub Architecture</h3>
+              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; margin-bottom: 0;">Readable article templates with interactive tables of contents, author trust boxes, contextual <a href="internal-linking-strategy.html" class="inline-link">internal linking</a>, responsive tables, and automated XML/HTML sitemap coverage.</p>
+            </div>
+          </div>
+
+          <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.25rem;">
+            <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem;">Custom Lightweight Code vs. Heavy Page Builders</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">Why lean front-end code gives service businesses a measurable speed, security, and SEO edge:</p>
+            <div class="article-table-wrap">
+              <table class="article-table">
+                <thead>
+                  <tr>
+                    <th>Technical Factor</th>
+                    <th>Custom Lightweight Code</th>
+                    <th>Bloated Page-Builder Template</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Core Web Vitals (LCP / INP / CLS)</strong></td>
+                    <td>Minimal CSS/JS, explicit image dimensions, fast server response</td>
+                    <td>Heavy plugin scripts and nested DOM blocks slow rendering</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mobile &amp; Tablet Responsiveness</strong></td>
+                    <td>Hand-tuned layouts tested at 360px, 390px, 768px, and 1440px</td>
+                    <td>Frequent overflow, shifting sliders, and crowded tap targets</td>
+                  </tr>
+                  <tr>
+                    <td><strong>On-Page &amp; Technical SEO</strong></td>
+                    <td>Clean semantic HTML, self-referencing canonicals, valid JSON-LD</td>
+                    <td>Duplicate tags, plugin conflicts, and messy URL parameters</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Security &amp; Maintenance</strong></td>
+                    <td>Small attack surface with no vulnerable third-party plugin stack</td>
+                    <td>Frequent plugin updates, compatibility breaks, and downtime risk</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Conversion Tracking</strong></td>
+                    <td>Direct GA4, GTM, call, WhatsApp, and form-submission event setup</td>
+                    <td>Redundant tracking snippets that slow down mobile interaction</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 5rem; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.5rem;">
+          <h2 class="section-title" style="font-size: 1.65rem; margin-bottom: 0.5rem;">Every Website Ships With This Launch Checklist</h2>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Before handover, every page passes functional, mobile, tracking, and indexing verification aligned with our <a href="technical-seo-audit-checklist.html" class="inline-link">technical SEO audit checklist</a> and <a href="website-speed-optimization.html" class="inline-link">speed optimization guide</a>.</p>
+          <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 0.85rem 1.75rem; list-style: disc; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin: 0;">
+            <li>Single preferred HTTPS non-www domain with 301 redirects configured</li>
+            <li>Unique title tags, meta descriptions, single H1, and canonical tags</li>
+            <li>Descriptive alt text and compressed responsive imagery across pages</li>
+            <li>XML sitemap, HTML sitemap, and clean robots.txt verified for crawling</li>
+            <li>Validated Service, BreadcrumbList, and FAQPage structured data</li>
+            <li>Working contact forms with spam honeypot, validation, and thank-you flow</li>
+            <li>Click-to-call and WhatsApp triggers tested across mobile viewports</li>
+            <li>GA4, Google Tag Manager, and Search Console verification ready</li>
+          </ul>
+        </div>
+
         <!-- Section 4: E-E-A-T Trust Factors -->
         <div class="eeat-trust-box" style="margin-top: 0; margin-bottom: 5rem;">
           <h3 style="text-align: center; font-size: 1.85rem; margin-bottom: 0.5rem;">Why Trust <a href="index.html" class="inline-link">Balamurugan P</a>?</h3>
@@ -534,6 +643,33 @@
               </div>
               <div class="faq-answer">
                 <p>Yes. I configure domain mapping, set up high-performance secure hosting (like Vercel, Netlify, or LiteSpeed hosting), install SSL certificates, and set up your business email accounts.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                Will my website work properly on mobile phones and tablets?
+                <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+              </div>
+              <div class="faq-answer">
+                <p>Yes. Every layout is tested across compact mobile screens (360px and 390px), tablets (768px and 1024px), and desktop monitors with accessible touch targets, readable typography, and zero horizontal scrolling.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                Can you redesign my existing slow website without losing SEO rankings?
+                <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+              </div>
+              <div class="faq-answer">
+                <p>Yes. Redesigns preserve existing high-performing URLs whenever possible and map any changed slugs with clean 301 redirects, matching <a href="canonical-tags-seo.html" class="inline-link">canonical tags</a>, structured data, and XML sitemap updates to protect search visibility.</p>
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">
+                How long does a custom business website take to launch?
+                <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
+              </div>
+              <div class="faq-answer">
+                <p>Focused landing pages typically launch within 5 to 7 business days, while multi-page business websites with SEO setup, forms, analytics, and speed testing usually take 2 to 3 weeks depending on content readiness.</p>
               </div>
             </div>
         
@@ -640,7 +776,7 @@
       </div>
   <nav class="footer-seo-links" aria-label="SEO guides and marketing blog articles">
     <span class="footer-seo-links-label">SEO Guides:</span>
-    <a href="25-keyword-research-strategies.html">Keyword Research</a>
+    <a href="25-keyword-research-strategies.html">25 Keyword Research Strategies</a>
     <span class="footer-link-divider">|</span>
     <a href="ads-leads.html">Google Ads Lead Generation</a>
     <span class="footer-link-divider">|</span>
@@ -648,37 +784,41 @@
     <span class="footer-link-divider">|</span>
     <a href="ads-vs-seo.html">Google Ads vs SEO</a>
     <span class="footer-link-divider">|</span>
-    <a href="ai-seo-strategies.html">AI SEO</a>
+    <a href="ai-seo-strategies.html">AI SEO Strategies</a>
     <span class="footer-link-divider">|</span>
     <a href="article-submission-sites.html">Article Submission Sites</a>
     <span class="footer-link-divider">|</span>
+    <a href="canonical-tags-seo.html">Canonical Tags Guide 2027</a>
+    <span class="footer-link-divider">|</span>
     <a href="conversion-rate-optimization-tips.html">Conversion Rate Optimization</a>
     <span class="footer-link-divider">|</span>
-    <a href="core-web-vitals-optimization-tips.html">Core Web Vitals</a>
+    <a href="core-web-vitals-optimization-tips.html">Core Web Vitals Tips</a>
     <span class="footer-link-divider">|</span>
     <a href="document-submission-sites.html">Document Submission Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="eeat-strategies-google-rankings.html">E-E-A-T Strategies</a>
+    <a href="eeat-strategies-google-rankings.html">E-E-A-T Ranking Strategies</a>
     <span class="footer-link-divider">|</span>
-    <a href="fff.html">Google Discover Optimization</a>
+    <a href="free-blog-submission-sites.html">Free Blog Submission Sites 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-ads-optimization-checklist.html">Google Ads Optimization</a>
+    <a href="google-ads-optimization-checklist.html">Google Ads ROAS Checklist</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-ads-setup-guide.html">Google Ads Setup</a>
+    <a href="google-ads-setup-guide.html">Google Ads Setup Guide</a>
     <span class="footer-link-divider">|</span>
     <a href="google-algorithm-updates.html">Google Algorithm Updates</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-analytics-4-tips.html">Google Analytics 4</a>
+    <a href="google-analytics-4-tips.html">Google Analytics 4 Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-business-profile-optimization-tips.html">Google Business Profile</a>
+    <a href="google-business-profile-optimization-tips.html">Google Business Profile Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-discover-optimization-tips.html">Google Discover Optimization</a>
+    <a href="google-discover-optimization-tips.html">Google Discover Optimization Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-search-console-guide.html">Google Search Console</a>
+    <a href="google-search-console-guide.html">Google Search Console Guide 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-search-console-tips.html">Google Search Console</a>
+    <a href="google-search-console-tips.html">25 Search Console Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="google-tag-manager-tips.html">Google Tag Manager</a>
+    <a href="google-tag-manager-tips.html">Google Tag Manager Tips</a>
+    <span class="footer-link-divider">|</span>
+    <a href="guest-posting-sites-seo.html">Guest Posting Sites 2027</a>
     <span class="footer-link-divider">|</span>
     <a href="hostinger-vs-bluehost.html">Hostinger vs Bluehost</a>
     <span class="footer-link-divider">|</span>
@@ -690,85 +830,91 @@
     <span class="footer-link-divider">|</span>
     <a href="how-to-rank-in-chatgpt.html">Rank in ChatGPT</a>
     <span class="footer-link-divider">|</span>
-    <a href="image-seo-optimization-tips.html">Image SEO</a>
+    <a href="image-seo-optimization-tips.html">Image SEO Tips</a>
     <span class="footer-link-divider">|</span>
-    <a href="internal-linking-strategies.html">Internal Linking</a>
+    <a href="internal-linking-strategies.html">25 Internal Linking Tips</a>
+    <span class="footer-link-divider">|</span>
+    <a href="internal-linking-strategy.html">Internal Linking Strategy 2027</a>
     <span class="footer-link-divider">|</span>
     <a href="keyword-cannibalization.html">Keyword Cannibalization</a>
     <span class="footer-link-divider">|</span>
-    <a href="keyword-research-guide.html">Keyword Research</a>
+    <a href="keyword-research-guide.html">Keyword Research Guide 2027</a>
     <span class="footer-link-divider">|</span>
     <a href="landing-page-optimization-best-practices.html">Landing Page Optimization</a>
     <span class="footer-link-divider">|</span>
-    <a href="local-keyword-research.html">Local Keyword Research</a>
+    <a href="local-keyword-research.html">Local Keyword Research 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="local-seo-strategies-google-maps-rankings.html">Local SEO</a>
+    <a href="local-seo-strategies-google-maps-rankings.html">Google Maps Ranking Strategies</a>
     <span class="footer-link-divider">|</span>
-    <a href="local-seo-strategies.html">Local SEO</a>
+    <a href="local-seo-strategies.html">25 Local SEO Strategies</a>
     <span class="footer-link-divider">|</span>
-    <a href="local-seo.html">Local SEO</a>
+    <a href="local-seo.html">Local SEO Small Business Guide</a>
     <span class="footer-link-divider">|</span>
-    <a href="meta-ads-guide.html">Meta Ads</a>
+    <a href="meta-ads-guide.html">Meta Ads Guide</a>
     <span class="footer-link-divider">|</span>
     <a href="meta-ads-lead-generation-guide.html">Meta Ads Lead Generation</a>
     <span class="footer-link-divider">|</span>
-    <a href="meta-ads-leads.html">meta ads leads</a>
+    <a href="meta-ads-leads.html">Generate Meta Ads Leads</a>
     <span class="footer-link-divider">|</span>
-    <a href="meta-ads-mistakes.html">meta ads mistakes</a>
+    <a href="meta-ads-mistakes.html">Meta Ads Mistakes</a>
     <span class="footer-link-divider">|</span>
     <a href="not-ranking.html">Website Ranking Problems</a>
     <span class="footer-link-divider">|</span>
-    <a href="off-page-seo-checklist.html">Off-Page SEO</a>
+    <a href="off-page-seo-checklist.html">Off-Page SEO Checklist</a>
     <span class="footer-link-divider">|</span>
-    <a href="off-page-seo.html">Off-Page SEO</a>
+    <a href="off-page-seo.html">Off-Page SEO Guide</a>
     <span class="footer-link-divider">|</span>
-    <a href="on-page-seo-checklist.html">On-Page SEO</a>
+    <a href="on-page-seo-checklist.html">On-Page SEO Checklist 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="on-page-seo.html">On-Page SEO</a>
+    <a href="on-page-seo.html">On-Page SEO Guide</a>
     <span class="footer-link-divider">|</span>
     <a href="recover-lost-organic-traffic.html">Recover Organic Traffic</a>
     <span class="footer-link-divider">|</span>
     <a href="responsive-design.html">Responsive Web Design</a>
     <span class="footer-link-divider">|</span>
-    <a href="schema-markup-strategies.html">Schema Markup</a>
+    <a href="robots-txt-file-seo.html">Robots.txt File Guide 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="seo-audit-checklist.html">SEO Audit</a>
+    <a href="schema-markup-strategies.html">Schema Markup Strategies</a>
+    <span class="footer-link-divider">|</span>
+    <a href="seo-audit-checklist.html">25 SEO Audit Checks</a>
     <span class="footer-link-divider">|</span>
     <a href="seo-competitor-analysis.html">SEO Competitor Analysis</a>
     <span class="footer-link-divider">|</span>
     <a href="seo-content-writing-guide.html">SEO Content Writing</a>
     <span class="footer-link-divider">|</span>
-    <a href="seo-strategies.html">SEO Strategies</a>
+    <a href="seo-strategies.html">10 SEO Strategies</a>
     <span class="footer-link-divider">|</span>
-    <a href="submission-sites.html">Submission Sites</a>
+    <a href="submission-sites.html">High DA Submission Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="technical-seo-audit-checklist.html">Technical SEO Audit</a>
+    <a href="technical-seo-audit-checklist.html">Technical SEO Audit Checklist 2027</a>
     <span class="footer-link-divider">|</span>
-    <a href="technical-seo-audit.html">Technical SEO Audit</a>
+    <a href="technical-seo-audit.html">How to Run a Technical SEO Audit</a>
     <span class="footer-link-divider">|</span>
-    <a href="technical-seo-checklist.html">Technical SEO</a>
+    <a href="technical-seo-checklist.html">25-Step Technical SEO Checklist</a>
     <span class="footer-link-divider">|</span>
-    <a href="top-blog-submission-sites-in-2024.html">Blog Submission Sites</a>
+    <a href="top-blog-submission-sites-in-2024.html">Blog Submission Sites List</a>
     <span class="footer-link-divider">|</span>
     <a href="top-image-submission-sites.html">Image Submission Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="top-social-bookmarking-sites-in-2024.html">Social Bookmarking Sites</a>
+    <a href="top-social-bookmarking-sites-in-2024.html">High DA Social Bookmarking Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="top-social-bookmarking-sites.html">Social Bookmarking Sites</a>
+    <a href="top-social-bookmarking-sites.html">100+ Social Bookmarking Sites</a>
     <span class="footer-link-divider">|</span>
     <a href="video-submission-sites-in-2024.html">Video Submission Sites</a>
     <span class="footer-link-divider">|</span>
     <a href="web-2-0-submission-sites.html">Web 2.0 Submission Sites</a>
     <span class="footer-link-divider">|</span>
-    <a href="web-features.html">Website Features</a>
+    <a href="web-features.html">Website Features Guide</a>
     <span class="footer-link-divider">|</span>
-    <a href="web-speed.html">Website Speed</a>
+    <a href="web-speed.html">Website Speed Guide</a>
     <span class="footer-link-divider">|</span>
-    <a href="website-speed-optimization-techniques.html">Website Speed Optimization</a>
+    <a href="website-speed-optimization-techniques.html">25 Speed Optimization Techniques</a>
     <span class="footer-link-divider">|</span>
-    <a href="website-speed-optimization.html">Website Speed Optimization</a>
+    <a href="website-speed-optimization.html">Website Speed Optimization 2027</a>
     <span class="footer-link-divider">|</span>
     <a href="what-is-seo.html">What Is SEO</a>
+    <span class="footer-link-divider">|</span>
+    <a href="xml-sitemap-optimization.html">XML Sitemap Optimization 2027</a>
   </nav>
   </div>
   </footer>
@@ -797,6 +943,6 @@
     </a>
   </div>
 
-  <script src="main.js?v=3.2"></script>
+  <script src="main.js?v=3.3" defer></script>
 </body>
 </html>
