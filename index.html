@@ -1,12 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-NCZX7WP6');</script>
+    <!-- Google Tag Manager (deferred for fast FCP/LCP/TBT; fires on first interaction or 3s idle) -->
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    (function(){
+      var loaded=false;
+      function loadGTM(){
+        if(loaded)return;loaded=true;
+        window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var j=document.createElement('script');j.async=true;
+        j.src='https://www.googletagmanager.com/gtm.js?id=GTM-NCZX7WP6';
+        document.head.appendChild(j);
+      }
+      ['scroll','pointerdown','keydown','touchstart','mousemove'].forEach(function(ev){
+        window.addEventListener(ev,loadGTM,{once:true,passive:true});
+      });
+      window.addEventListener('load',function(){setTimeout(loadGTM,3000);},{once:true});
+    })();
+  </script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +29,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=3.4">
+    <link rel="preload" as="image" href="Balamurugan.P.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.min.css?v=3.5">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="canonical" href="https://balamurugan.in/">
   <meta property="og:type" content="website">
@@ -174,14 +187,14 @@
     
     <div class="container">
       <div class="hero-grid">
-        <div class="hero-content reveal-left">
+        <div class="hero-content">
           <span class="badge badge-glow">
             <span class="pulse-indicator"></span>
             Open for Freelance Projects
           </span>
           <h1 class="hero-title">
             Looking for a <br>
-            <span class="typed-text" data-words='["SEO Freelancer?", "Google Ads Expert?", "Website Designer?", "PPC Specialist?", "Digital Marketing Consultant?"]'></span>
+            <span class="typed-text" data-words='["SEO Freelancer?", "Google Ads Expert?", "Website Designer?", "PPC Specialist?", "Digital Marketing Consultant?"]'>SEO Freelancer?</span>
           </h1>
           <p class="hero-desc">
             Freelance <a href="about.html" class="inline-link">Digital Marketing Specialist</a> helping brands scale search visibility, optimize paid ad returns, and launch high-converting websites.
@@ -208,10 +221,10 @@
           </div>
         </div>
         
-        <div class="hero-image-wrapper reveal-right">
+        <div class="hero-image-wrapper">
           <div class="hero-frame">
             <div class="portrait-card">
-              <img fetchpriority="high" decoding="async" src="Balamurugan.P.png" alt="Balamurugan P - Freelance Digital Marketer" class="portrait-img" width="496" height="600">
+              <picture><source srcset="Balamurugan.P.webp" type="image/webp"><img fetchpriority="high" decoding="sync" src="Balamurugan.P.png" alt="Balamurugan P - Freelance Digital Marketer" class="portrait-img" width="496" height="600"></picture>
             </div>
           </div>
           
@@ -343,7 +356,7 @@
       <div class="about-brief-grid">
         <div class="about-portrait-box reveal-left">
           <div class="about-image-card">
-            <img decoding="async" loading="lazy" src="Balamurugan.P.png" alt="Balamurugan P - Freelance Digital Marketing Specialist in Chennai" class="about-portrait-img" width="496" height="600">
+            <img decoding="async" loading="lazy" src="Balamurugan.P.webp" alt="Balamurugan P - Freelance Digital Marketing Specialist in Chennai" class="about-portrait-img" width="496" height="600">
             <div class="about-portrait-badge">
               <h4>Balamurugan P.</h4>
               <p>Freelance Digital Strategist</p>
@@ -483,7 +496,7 @@
   <section class="section" id="why-choose-me">
     <div class="container">
       <div class="hero-grid">
-        <div class="hero-content reveal-left">
+        <div class="hero-content">
           <span class="badge">Why Choose Me</span>
           <h2 class="section-title">Why Work With Me?</h2>
           <p class="hero-desc" style="margin-bottom: 2rem;">
@@ -518,7 +531,7 @@
           </ul>
         </div>
         
-        <div class="hero-image-wrapper reveal-right">
+        <div class="hero-image-wrapper">
           <!-- Stylized illustration container representing growth -->
           <div style="background-color: var(--light-blue); padding: 3rem; border-radius: var(--radius-xl); border: 2px dashed var(--primary); text-align: center; width: 100%; display: flex; flex-direction: column; justify-content: center; min-height: 350px;">
             <svg style="width: 80px; height: 80px; color: var(--primary); margin: 0 auto 1.5rem auto;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -622,7 +635,7 @@
         <!-- Project 1: SEO -->
         <div class="portfolio-card" data-category="seo">
           <div class="portfolio-img-box">
-            <img decoding="async" loading="lazy" src="portfolio1.png" alt="SEO Organic Search Growth Case Study" width="1000" height="500">
+            <img decoding="async" loading="lazy" src="portfolio1.webp" alt="SEO Organic Search Growth Case Study" width="1000" height="500">
             <div class="portfolio-overlay">
               <a href="contact.html" class="btn btn-white btn-sm">Enquire About SEO</a>
             </div>
@@ -640,7 +653,7 @@
         <!-- Project 2: Google Ads -->
         <div class="portfolio-card" data-category="google_ads">
           <div class="portfolio-img-box">
-            <img decoding="async" loading="lazy" src="portfolio_google_ads.jpg" alt="Google Ads Lead Generation Campaign Case Study" width="1024" height="682">
+            <img decoding="async" loading="lazy" src="portfolio_google_ads.webp" alt="Google Ads Lead Generation Campaign Case Study" width="1024" height="682">
             <div class="portfolio-overlay">
               <a href="contact.html" class="btn btn-white btn-sm">Enquire About PPC</a>
             </div>
@@ -658,7 +671,7 @@
         <!-- Project 3: Meta Ads -->
         <div class="portfolio-card" data-category="meta_ads">
           <div class="portfolio-img-box">
-            <img decoding="async" loading="lazy" src="portfolio_meta_ads.jpg" alt="Meta Ads Facebook and Instagram Campaign Case Study" width="1024" height="576">
+            <img decoding="async" loading="lazy" src="portfolio_meta_ads.webp" alt="Meta Ads Facebook and Instagram Campaign Case Study" width="1024" height="576">
             <div class="portfolio-overlay">
               <a href="contact.html" class="btn btn-white btn-sm">Enquire About Meta Ads</a>
             </div>
@@ -676,7 +689,7 @@
         <!-- Project 4: Design -->
         <div class="portfolio-card" data-category="design">
           <div class="portfolio-img-box">
-            <img decoding="async" loading="lazy" src="portfolio_web_design.jpg" alt="Corporate Website Design Redesign Case Study" width="1024" height="614">
+            <img decoding="async" loading="lazy" src="portfolio_web_design.webp" alt="Corporate Website Design Redesign Case Study" width="1024" height="614">
             <div class="portfolio-overlay">
               <a href="contact.html" class="btn btn-white btn-sm">Enquire About Web Design</a>
             </div>
@@ -1296,6 +1309,6 @@
     </a>
   </div>
 
-  <script src="main.js?v=3.3" defer></script>
+  <script src="main.min.js?v=3.4" defer></script>
 </body>
 </html>

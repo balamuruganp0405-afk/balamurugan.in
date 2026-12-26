@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="style.css?v=3.4">
+  <link rel="preload" as="image" href="Balamurugan.P.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.min.css?v=3.5">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preload" as="image" href="Balamurugan.P.png">
   <script type="application/ld+json">
@@ -837,7 +838,7 @@
         
         <!-- Hero Section (Using Balamurugan's animated portrait) -->
         <div class="service-hero-grid">
-          <div class="reveal-left">
+          <div>
             <span class="badge" style="margin-bottom: 1rem;">Local Search Visibility</span>
             <h1 class="hero-title" style="font-size: 2.6rem; line-height: 1.25; text-align: left; margin-bottom: 1rem;">
               Result-Driven SEO Freelancer in Chennai
@@ -855,7 +856,7 @@
             <div class="hero-image-wrapper">
               <div class="hero-frame" style="max-width: 330px; height: 390px;">
                 <div class="portrait-card">
-                  <img fetchpriority="high" decoding="async" src="Balamurugan.P.png" alt="Balamurugan P - SEO Freelancer in Chennai" class="portrait-img" width="496" height="600">
+                  <picture><source srcset="Balamurugan.P.webp" type="image/webp"><img fetchpriority="high" decoding="sync" src="Balamurugan.P.png" alt="Balamurugan P - SEO Freelancer in Chennai" class="portrait-img" width="496" height="600"></picture>
                 </div>
               </div>
               
@@ -1752,6 +1753,6 @@
     </a>
   </div>
 
-  <script src="main.js?v=3.3" defer></script>
+  <script src="main.min.js?v=3.4" defer></script>
 </body>
 </html>

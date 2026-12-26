@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="sidebar-widget">
         <div class="sidebar-author">
-          <img src="Balamurugan.P.png" alt="Balamurugan P, digital marketing consultant and SEO specialist" class="sidebar-author-img" width="120" height="120">
+          <img src="Balamurugan.P.webp" alt="Balamurugan P, digital marketing consultant and SEO specialist" class="sidebar-author-img" width="120" height="120" loading="lazy" decoding="async">
           <h3><a href="about.html">Balamurugan P</a></h3>
           <div class="sidebar-author-role">Digital Marketing Consultant</div>
           <p>Helping businesses grow search visibility, generate qualified leads, and improve website performance.</p>
@@ -95,53 +95,31 @@ document.addEventListener('DOMContentLoaded', () => {
   document.documentElement.setAttribute('data-theme', 'dark');
 
   /* ==========================================
-     3. STICKY NAVBAR & ACTIVE NAV LINKS
+     3. STICKY NAVBAR & ACTIVE NAV LINKS (Zero Forced Reflow)
      ========================================== */
   const navbar = document.querySelector('.navbar');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
 
-  // Cache section positions to avoid layout thrashing / forced reflow
-  let sectionPositions = [];
-  function cacheSectionPositions() {
-    sectionPositions = [];
-    sections.forEach(current => {
-      sectionPositions.push({
-        top: current.offsetTop - 120,
-        height: current.offsetHeight,
-        id: current.getAttribute('id')
-      });
-    });
-  }
-
-  // Calculate positions
-  cacheSectionPositions();
-  window.addEventListener('resize', cacheSectionPositions);
-  window.addEventListener('load', cacheSectionPositions);
-  setTimeout(cacheSectionPositions, 1000); // Fallback
-
   if (navbar) {
     window.addEventListener('scroll', () => {
-      // Sticky Class
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-
-      // Scroll Active Link highlighter using cached geometry to prevent forced reflow
-      let scrollY = window.scrollY || window.pageYOffset;
-      sectionPositions.forEach(pos => {
-        if (scrollY > pos.top && scrollY <= pos.top + pos.height) {
-          navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${pos.id}` || link.getAttribute('href') === `index.html#${pos.id}`) {
-              link.classList.add('active');
-            }
-          });
-        }
-      });
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
     }, { passive: true });
+  }
+
+  if ('IntersectionObserver' in window && sections.length > 0 && navLinks.length > 0) {
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute('id');
+        if (!id) return;
+        navLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          link.classList.toggle('active', href === `#${id}` || href === `index.html#${id}`);
+        });
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    sections.forEach(sec => activeObserver.observe(sec));
   }
 
   /* ==========================================
@@ -204,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     5. HERO ANIMATED TYPING EFFECT
+     5. HERO ANIMATED TYPING EFFECT (Starts with pre-rendered LCP word)
      ========================================== */
   const typedSpan = document.querySelector('.typed-text');
   if (typedSpan) {
@@ -212,8 +190,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const typingDelay = 100;
     const erasingDelay = 60;
     const newLetterDelay = 2000;
-    let charIndex = 0;
-    let arrayIndex = 0;
+    const initialText = typedSpan.textContent.trim();
+    const initialIdx = toTypeArray.indexOf(initialText);
+    let arrayIndex = initialIdx >= 0 ? initialIdx : 0;
+    let charIndex = initialText ? initialText.length : 0;
 
     function type() {
       if (charIndex < toTypeArray[arrayIndex].length) {
@@ -233,12 +213,12 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         arrayIndex++;
         if (arrayIndex >= toTypeArray.length) arrayIndex = 0;
-        setTimeout(type, typingDelay + 500);
+        setTimeout(type, typingDelay + 400);
       }
     }
 
     if (toTypeArray.length) {
-      setTimeout(type, 1000);
+      setTimeout(initialText ? erase : type, 2200);
     }
   }
 
