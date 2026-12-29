@@ -30,63 +30,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (blogArticleHeader && blogSidebar) {
     blogSidebar.innerHTML = `
-      <div class="sidebar-widget sidebar-ad-widget">
-        <ins class="adsbygoogle"
-          style="display:block"
-          data-ad-client="ca-pub-3745046282057564"
-          data-ad-slot="9995922432"
-          data-ad-format="auto"
-          data-full-width-responsive="true"></ins>
-      </div>
       <div class="sidebar-widget">
         <div class="sidebar-author">
-          <img src="Balamurugan.P.webp" alt="Balamurugan P, digital marketing consultant and SEO specialist" class="sidebar-author-img" width="120" height="120" loading="lazy" decoding="async">
+          <img src="Balamurugan.P.webp" alt="Balamurugan P, freelance SEO consultant in Chennai" class="sidebar-author-img" width="120" height="120" loading="lazy" decoding="async">
           <h3><a href="about.html">Balamurugan P</a></h3>
-          <div class="sidebar-author-role">Digital Marketing Consultant</div>
-          <p>Helping businesses grow search visibility, generate qualified leads, and improve website performance.</p>
+          <div class="sidebar-author-role">Freelance SEO Consultant, Chennai</div>
+          <p>Helping businesses grow qualified organic leads with technical SEO, local SEO, and clear Search Console reporting.</p>
         </div>
       </div>
       <div class="sidebar-widget sidebar-cta">
-        <h4 class="sidebar-widget-title">Free Website Audit</h4>
-        <p>Get a free comprehensive SEO &amp; performance audit for your website. Identify tracking issues, speed bottlenecks, and ranking opportunities.</p>
-        <a href="contact.html" class="btn btn-primary sidebar-cta-button">Request Your Free Audit</a>
+        <p class="sidebar-widget-title">Free SEO Audit</p>
+        <p>Get 5 prioritised SEO findings for your website within 2 working days&mdash;yours to keep, no obligation.</p>
+        <a href="free-seo-audit.html" class="btn btn-primary sidebar-cta-button">Get Your Free SEO Audit</a>
       </div>
       <div class="sidebar-widget">
-        <h4 class="sidebar-widget-title">Our Services</h4>
+        <p class="sidebar-widget-title">Core SEO Services</p>
         <ul class="sidebar-services-list">
-          <li><a href="seo-services.html">Search Engine Optimization (SEO)</a></li>
           <li><a href="seo-freelancer-chennai.html">SEO Freelancer in Chennai</a></li>
-          <li><a href="google-ads-services.html">Google Ads / PPC Management</a></li>
-          <li><a href="meta-ads-services.html">Meta Ads Campaigns</a></li>
-          <li><a href="web-design-services.html">Website Design &amp; Development</a></li>
-          <li><a href="services.html">View All Services</a></li>
+          <li><a href="seo-services.html">SEO Services in Chennai</a></li>
+          <li><a href="local-seo-services-chennai.html">Local SEO Services Chennai</a></li>
+          <li><a href="technical-seo-audit-service.html">Technical SEO Audit Service</a></li>
+          <li><a href="hire-freelance-seo-consultant.html">Hire SEO Consultant India</a></li>
+          <li><a href="ecommerce-seo-services.html">Ecommerce SEO Services</a></li>
+          <li><a href="white-label-seo-services.html">White-Label SEO for Agencies</a></li>
+          <li><a href="aeo-geo-services.html">AEO &amp; GEO Visibility Audit</a></li>
         </ul>
       </div>
       <div class="sidebar-widget">
-        <h4 class="sidebar-widget-title">Recent Blogs</h4>
+        <p class="sidebar-widget-title">Recent Guides</p>
         <ol class="sidebar-recent-list">
+          <li><a class="sidebar-recent-link" href="internal-linking-strategy.html"><img class="sidebar-recent-thumb" src="blog_internal-linking-strategy.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Internal Linking Strategy in 2027: 15 Best Practices for SEO</span></a></li>
+          <li><a class="sidebar-recent-link" href="canonical-tags-seo.html"><img class="sidebar-recent-thumb" src="blog_canonical-tags-seo.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Canonical Tags in 2027: How to Fix Duplicate URL Issues</span></a></li>
+          <li><a class="sidebar-recent-link" href="robots-txt-file-seo.html"><img class="sidebar-recent-thumb" src="blog_robots-txt-file-seo.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Robots.txt File for SEO in 2027: Setup, Rules and Common Mistakes</span></a></li>
+          <li><a class="sidebar-recent-link" href="xml-sitemap-optimization.html"><img class="sidebar-recent-thumb" src="blog_xml-sitemap-optimization.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>XML Sitemap Optimization in 2027: Complete Guide to Better Indexing</span></a></li>
           <li><a class="sidebar-recent-link" href="seo-competitor-analysis.html"><img class="sidebar-recent-thumb" src="SEO Competitor Analysis.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>SEO Competitor Analysis in 2027: How to Analyze Competitors and Outrank Them on Google</span></a></li>
           <li><a class="sidebar-recent-link" href="google-search-console-guide.html"><img class="sidebar-recent-thumb" src="blog_google-search-console-guide.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Google Search Console Guide: How to Improve Website Performance in 2027</span></a></li>
-          <li><a class="sidebar-recent-link" href="local-keyword-research.html"><img class="sidebar-recent-thumb" src="blog_local-keyword-research.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Local Keyword Research in 2027: How to Find Location Based Keywords for SEO</span></a></li>
-          <li><a class="sidebar-recent-link" href="website-speed-optimization.html"><img class="sidebar-recent-thumb" src="blog_website-speed-optimization.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Website Speed Optimization in 2027: How to Improve Page Loading Time</span></a></li>
-          <li><a class="sidebar-recent-link" href="google-algorithm-updates.html"><img class="sidebar-recent-thumb" src="blog_google-algorithm-updates.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Google Algorithm Updates: How They Affect Website Rankings</span></a></li>
-          <li><a class="sidebar-recent-link" href="seo-content-writing-guide.html"><img class="sidebar-recent-thumb" src="blog_seo-content-writing-guide.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>SEO Content Writing: How to Create Content That Ranks on Google</span></a></li>
-          <li><a class="sidebar-recent-link" href="how-to-build-high-quality-backlinks.html"><img class="sidebar-recent-thumb" src="blog_how-to-build-high-quality-backlinks.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>How to Build High Quality Backlinks for SEO: 15 Effective Strategies for 2027</span></a></li>
-          <li><a class="sidebar-recent-link" href="keyword-cannibalization.html"><img class="sidebar-recent-thumb" src="blog_keyword-cannibalization.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Keyword Cannibalization: How to Identify and Fix SEO Issues in 2027</span></a></li>
-          <li><a class="sidebar-recent-link" href="recover-lost-organic-traffic.html"><img class="sidebar-recent-thumb" src="blog_recover-lost-organic-traffic.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>How to Recover Lost Organic Traffic: A Complete SEO Guide for 2027</span></a></li>
-          <li><a class="sidebar-recent-link" href="keyword-research-guide.html"><img class="sidebar-recent-thumb" src="Keyword Research Guide for 2027.jpg" alt="" width="68" height="54" loading="lazy" decoding="async"><span>Keyword Research Guide for 2027: How to Find Profitable SEO Keywords</span></a></li>
         </ol>
       </div>`;
-
-    if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
-      const adsenseScript = document.createElement('script');
-      adsenseScript.async = true;
-      adsenseScript.setAttribute('crossorigin', 'anonymous');
-      adsenseScript.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3745046282057564';
-      document.head.appendChild(adsenseScript);
-    }
-
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
   }
 
   /* ==========================================
@@ -115,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!id) return;
         navLinks.forEach(link => {
           const href = link.getAttribute('href');
-          link.classList.toggle('active', href === `#${id}` || href === `index.html#${id}`);
+          link.classList.toggle('active', href === `#${id}` || href === `/#${id}` || href === `index.html#${id}`);
         });
       });
     }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
@@ -138,9 +118,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const ctaLi = document.createElement('li');
       ctaLi.className = 'mobile-nav-cta-item';
       const ctaLink = document.createElement('a');
-      ctaLink.href = 'contact.html';
+      ctaLink.href = 'free-seo-audit.html';
       ctaLink.className = 'btn btn-primary';
-      ctaLink.textContent = 'Free Consultation';
+      ctaLink.textContent = 'Free SEO Audit';
       ctaLi.appendChild(ctaLink);
       navMenu.appendChild(ctaLi);
     }
@@ -247,52 +227,37 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     7. ANIMATED STATS COUNTERS
+     7. ANIMATED STATS COUNTERS (Keep final HTML value visible; never flash 0)
      ========================================== */
-  const counters = document.querySelectorAll('.counter');
-  
+  const counters = document.querySelectorAll('.counter[data-animate="true"]');
   if ('IntersectionObserver' in window && counters.length > 0) {
     let countTriggered = false;
-
     const counterObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting && !countTriggered) {
           countTriggered = true;
-          startCounters();
+          counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            if (!target) return;
+            const duration = 900;
+            const stepTime = 25;
+            let start = Math.max(1, Math.floor(target * 0.6));
+            const timer = setInterval(() => {
+              start += Math.ceil((target - start) * 0.35);
+              if (start >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+              } else {
+                counter.textContent = start;
+              }
+            }, stepTime);
+          });
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.5 });
-
-    // Observe the stats section
+    }, { threshold: 0.3 });
     const statsSection = document.querySelector('.stats');
-    if (statsSection) {
-      counterObserver.observe(statsSection);
-    }
-
-    function startCounters() {
-      counters.forEach(counter => {
-        const target = +counter.getAttribute('data-target');
-        const duration = 2000; // 2 seconds
-        const stepTime = Math.max(Math.floor(duration / target), 15);
-        let start = 0;
-
-        const timer = setInterval(() => {
-          start += Math.ceil(target / (duration / stepTime));
-          if (start >= target) {
-            counter.textContent = target;
-            clearInterval(timer);
-          } else {
-            counter.textContent = start;
-          }
-        }, stepTime);
-      });
-    }
-  } else {
-    // Fallback: fill targets immediately
-    counters.forEach(counter => {
-      counter.textContent = counter.getAttribute('data-target');
-    });
+    if (statsSection) counterObserver.observe(statsSection);
   }
 
   /* ==========================================
@@ -392,17 +357,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentCategory = 'all';
     let searchQuery = '';
+    const loadMoreBtn = document.getElementById('blog-load-more');
+    const isPaginatedBlog = !!loadMoreBtn && !!blogGrid;
+    const PAGE_SIZE = 12;
+    let visibleLimit = PAGE_SIZE;
 
     function filterBlogPosts() {
-      const allCards = document.querySelectorAll('.blog-card');
+      const allCards = Array.from(document.querySelectorAll('.blog-card'));
+      let matched = 0;
       allCards.forEach(card => {
         const category = card.getAttribute('data-category');
-        const title = card.querySelector('h3').textContent.toLowerCase();
-        const desc = card.querySelector('p').textContent.toLowerCase();
+        const titleEl = card.querySelector('h3');
+        const descEl = card.querySelector('p');
+        const title = titleEl ? titleEl.textContent.toLowerCase() : '';
+        const desc = descEl ? descEl.textContent.toLowerCase() : '';
         const matchesCategory = currentCategory === 'all' || category === currentCategory;
         const matchesSearch = title.includes(searchQuery) || desc.includes(searchQuery);
+        const isMatch = matchesCategory && matchesSearch;
+        if (isMatch) matched++;
 
-        toggleFilterCard(card, matchesCategory && matchesSearch, 'translateY(20px) scale(0.95)');
+        const overLimit = isPaginatedBlog && currentCategory === 'all' && !searchQuery && matched > visibleLimit;
+        card.classList.toggle('is-hidden-page', overLimit);
+        toggleFilterCard(card, isMatch && !overLimit, 'translateY(20px) scale(0.95)');
+      });
+
+      if (loadMoreBtn) {
+        const remaining = matched - visibleLimit;
+        const shouldShow = currentCategory === 'all' && !searchQuery && remaining > 0;
+        loadMoreBtn.style.display = shouldShow ? 'inline-flex' : 'none';
+        if (shouldShow) {
+          loadMoreBtn.textContent = `Show More Guides (${remaining} more)`;
+        }
+      }
+    }
+
+    if (loadMoreBtn) {
+      filterBlogPosts();
+      loadMoreBtn.addEventListener('click', () => {
+        visibleLimit += 18;
+        filterBlogPosts();
       });
     }
 
@@ -567,9 +560,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================
-     14. CONTACT FORM SUBMISSION VIA FORMSUBMIT.CO
+     14. CONTACT & FREE SEO AUDIT FORM SUBMISSION VIA FORMSUBMIT.CO
      ========================================== */
-  const contactForm = document.getElementById('contact-form');
+  const leadForms = document.querySelectorAll('#contact-form, #audit-form');
   const formEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function normalizeWebsiteUrl(value) {
@@ -596,14 +589,14 @@ document.addEventListener('DOMContentLoaded', () => {
     el.style.display = message ? 'block' : 'none';
   }
 
-  if (contactForm) {
-    // Use inline JS validation when JS is active while keeping HTML5 attributes as no-JS fallback
-    contactForm.setAttribute('novalidate', 'novalidate');
+  leadForms.forEach((leadForm) => {
+    const isAuditForm = leadForm.id === 'audit-form';
+    leadForm.setAttribute('novalidate', 'novalidate');
 
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    const statusEl = document.getElementById('form-status');
-    const originalBtnText = submitBtn ? submitBtn.textContent : 'Submit Consultation Request';
-    const websiteField = document.getElementById('form-website');
+    const submitBtn = leadForm.querySelector('button[type="submit"]');
+    const statusEl = leadForm.querySelector('.form-status') || document.getElementById('form-status');
+    const originalBtnText = submitBtn ? submitBtn.textContent : 'Submit Request';
+    const websiteField = leadForm.querySelector('[name="website"]');
 
     if (websiteField) {
       websiteField.addEventListener('blur', () => {
@@ -613,7 +606,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Reset button state if user returns via browser back/forward cache
     window.addEventListener('pageshow', (event) => {
       if (event.persisted && submitBtn) {
         submitBtn.disabled = false;
@@ -621,25 +613,35 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    contactForm.addEventListener('submit', async (e) => {
+    leadForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       setFormStatus(statusEl, '', '');
 
-      const nameInput = document.getElementById('form-name');
-      const emailInput = document.getElementById('form-email');
-      const serviceInput = document.getElementById('form-service');
-      const messageInput = document.getElementById('form-message');
-      const honeyInput = contactForm.querySelector('input[name="_honey"]');
+      const nameInput = leadForm.querySelector('[name="name"]');
+      const phoneInput = leadForm.querySelector('[name="phone"]');
+      const emailInput = leadForm.querySelector('[name="email"]');
+      const serviceInput = leadForm.querySelector('[name="service"]');
+      const businessInput = leadForm.querySelector('[name="business_type"]');
+      const cityInput = leadForm.querySelector('[name="city"]');
+      const budgetInput = leadForm.querySelector('[name="budget_range"]');
+      const goalInput = leadForm.querySelector('[name="goal"]');
+      const messageInput = leadForm.querySelector('[name="message"]');
+      const honeyInput = leadForm.querySelector('input[name="_honey"]');
 
-      // Silently ignore spam bots that fill the hidden honeypot field
       if (honeyInput && honeyInput.value.trim() !== '') {
-        contactForm.reset();
+        leadForm.reset();
         return;
       }
 
       const name = nameInput ? nameInput.value.trim() : '';
+      const phone = phoneInput ? phoneInput.value.trim() : '';
+      const phoneDigits = phone.replace(/\D/g, '');
       const email = emailInput ? emailInput.value.trim() : '';
       const service = serviceInput ? serviceInput.value : '';
+      const businessType = businessInput ? businessInput.value.trim() : '';
+      const city = cityInput ? cityInput.value.trim() : '';
+      const budget = budgetInput ? budgetInput.value : '';
+      const goal = goalInput ? goalInput.value.trim() : '';
       const message = messageInput ? messageInput.value.trim() : '';
       const rawWebsite = websiteField ? websiteField.value.trim() : '';
       const website = rawWebsite ? normalizeWebsiteUrl(rawWebsite) : '';
@@ -653,9 +655,19 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nameInput) nameInput.focus();
         return;
       }
+      if (phoneInput && (phoneDigits.length < 7 || phoneDigits.length > 15)) {
+        setFormStatus(statusEl, 'Please enter a valid phone or WhatsApp number.', 'error');
+        phoneInput.focus();
+        return;
+      }
       if (!email || !formEmailRegex.test(email)) {
         setFormStatus(statusEl, 'Please enter a valid email address.', 'error');
         if (emailInput) emailInput.focus();
+        return;
+      }
+      if (isAuditForm && !website) {
+        setFormStatus(statusEl, 'Please enter the website URL you want audited.', 'error');
+        if (websiteField) websiteField.focus();
         return;
       }
       if (website && !isValidWebsiteUrl(website)) {
@@ -663,23 +675,27 @@ document.addEventListener('DOMContentLoaded', () => {
         if (websiteField) websiteField.focus();
         return;
       }
-      if (!service) {
+      if (serviceInput && !service) {
         setFormStatus(statusEl, 'Please select the primary service you need.', 'error');
-        if (serviceInput) serviceInput.focus();
+        serviceInput.focus();
         return;
       }
-      if (!message) {
+      if (messageInput && !message) {
         setFormStatus(statusEl, 'Please tell me a bit about your project and goals.', 'error');
-        if (messageInput) messageInput.focus();
+        messageInput.focus();
+        return;
+      }
+      if (goalInput && !goal && isAuditForm) {
+        setFormStatus(statusEl, 'Please share your main SEO goal or challenge.', 'error');
+        goalInput.focus();
         return;
       }
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Sending Message...';
+        submitBtn.textContent = 'Sending Request...';
       }
 
-      // If running locally via file:// protocol where FormSubmit AJAX is disallowed
       if (window.location.protocol === 'file:') {
         setFormStatus(statusEl, 'Local preview mode: form validated! In live production, this sends directly to balamuruganp0405@gmail.com.', 'success');
         if (submitBtn) {
@@ -691,12 +707,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const formData = {
         name: name,
+        phone: phone || 'Not provided',
         email: email,
         _replyto: email,
-        service: service,
         website: website || 'Not provided',
-        message: message,
-        _subject: 'New Consultation Request | balamurugan.in',
+        service: service || (isAuditForm ? 'Free SEO Audit' : 'General Enquiry'),
+        business_type: businessType || 'Not provided',
+        city: city || 'Not provided',
+        budget_range: budget || 'Not specified',
+        goal: goal || message || 'Not provided',
+        message: message || goal || 'Free SEO Audit request',
+        _subject: isAuditForm ? 'New Free SEO Audit Request | balamurugan.in' : 'New Consultation Request | balamurugan.in',
         _template: 'table',
         _captcha: 'false'
       };
@@ -720,20 +741,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const isSuccess = response.ok && data && (data.success === true || data.success === 'true');
         if (isSuccess) {
-          setFormStatus(statusEl, 'Message sent! Redirecting...', 'success');
-          contactForm.reset();
-          window.location.href = 'thank-you.html';
+          setFormStatus(statusEl, 'Request sent! Redirecting...', 'success');
+          leadForm.reset();
+          window.location.href = isAuditForm ? 'thank-you.html?type=audit' : 'thank-you.html';
           return;
         }
 
         const serverMsg = data && data.message ? String(data.message) : '';
         if (/activat/i.test(serverMsg)) {
-          setFormStatus(statusEl, 'Form delivery is pending email activation. Please message on WhatsApp (+91 63741 91927) or email support@balamurugan.in while activation is completed.', 'error');
+          setFormStatus(statusEl, 'Form delivery is pending email activation. Please message on WhatsApp (+91 63741 91927) or email support@balamurugan.in.', 'error');
         } else {
-          setFormStatus(statusEl, 'Unable to send your message right now. Please try again, email support@balamurugan.in, or chat on WhatsApp (+91 63741 91927).', 'error');
+          setFormStatus(statusEl, 'Unable to send your message right now. Please email support@balamurugan.in or chat on WhatsApp (+91 63741 91927).', 'error');
         }
       } catch (_) {
-        setFormStatus(statusEl, 'Network error while sending your message. Please check your connection and try again, or chat on WhatsApp (+91 63741 91927).', 'error');
+        setFormStatus(statusEl, 'Network error while sending your request. Please check your connection or chat on WhatsApp (+91 63741 91927).', 'error');
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -741,7 +762,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
-  }
+  });
 
   /* ==========================================
      15. NEWSLETTER FORM SUBMISSION VIA FORMSUBMIT.CO
@@ -810,24 +831,35 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================
-     15B. THANK-YOU PAGE SUBSCRIPTION VARIANT
+     15B. THANK-YOU PAGE VARIANTS (?type=subscribed | ?type=audit)
      ========================================== */
   const thankYouBox = document.querySelector('.thankyou-box');
   if (thankYouBox && typeof URLSearchParams !== 'undefined') {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('type') === 'subscribed') {
+    const tyType = params.get('type');
+    const heading = thankYouBox.querySelector('h1');
+    const intro = thankYouBox.querySelector('p');
+    const nextHeading = thankYouBox.querySelector('.next-steps h3');
+    const nextList = thankYouBox.querySelector('.next-steps ul');
+    if (tyType === 'subscribed') {
       document.title = 'Subscribed Successfully | Balamurugan P';
-      const heading = thankYouBox.querySelector('h1');
-      const intro = thankYouBox.querySelector('p');
-      const nextHeading = thankYouBox.querySelector('.next-steps h3');
-      const nextList = thankYouBox.querySelector('.next-steps ul');
       if (heading) heading.textContent = 'Subscribed Successfully!';
       if (intro) intro.textContent = 'Thank you for subscribing! A confirmation email has been sent to your inbox from balamurugan.in.';
       if (nextHeading) nextHeading.textContent = 'What You Will Receive';
       if (nextList) {
-        nextList.innerHTML = '<li><strong>SEO Guides</strong>: Actionable checklists and technical SEO tips for 2027.</li>' +
+        nextList.innerHTML = '<li><strong>SEO Guides</strong>: Actionable checklists and technical SEO tips.</li>' +
           '<li><strong>Paid Ads Insights</strong>: Google Ads and Meta Ads frameworks to improve lead quality.</li>' +
           '<li><strong>Latest Posts</strong>: Updates whenever a new digital marketing guide is published.</li>';
+      }
+    } else if (tyType === 'audit') {
+      document.title = 'Free SEO Audit Requested | Balamurugan P';
+      if (heading) heading.textContent = 'Free SEO Audit Request Received!';
+      if (intro) intro.textContent = 'Thank you. Your website is in the queue for 5 prioritised SEO findings—delivered within 2 working days, yours to keep.';
+      if (nextHeading) nextHeading.textContent = 'What Happens Next?';
+      if (nextList) {
+        nextList.innerHTML = '<li><strong>Manual Review</strong>: I check indexation, technical errors, on-page intent, and local visibility.</li>' +
+          '<li><strong>5 Prioritised Findings</strong>: You receive a written summary within 2 working days by email or WhatsApp.</li>' +
+          '<li><strong>No Obligation</strong>: Keep and implement the findings with your own team or ask for a tailored quote.</li>';
       }
     }
   }
@@ -889,4 +921,28 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   });
+
+  /* ==========================================
+     17. SERVICES HUB CATEGORY FILTER
+     ========================================== */
+  const svcFilterBtns = document.querySelectorAll('.svc-filter-btn');
+  const svcHubCards = document.querySelectorAll('.svc-hub-card[data-svc-cat]');
+  if (svcFilterBtns.length > 0 && svcHubCards.length > 0) {
+    svcFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        svcFilterBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        const filter = btn.getAttribute('data-svc-filter') || 'all';
+        svcHubCards.forEach((card) => {
+          const cats = (card.getAttribute('data-svc-cat') || '').split(/\s+/);
+          const show = filter === 'all' || cats.includes(filter);
+          card.classList.toggle('is-filtered-out', !show);
+        });
+      });
+    });
+  }
 });

@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
     <loc>https://balamurugan.in/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -24,7 +24,7 @@
   </url>
   <url>
     <loc>https://balamurugan.in/about.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image>
@@ -33,19 +33,19 @@
   </url>
   <url>
     <loc>https://balamurugan.in/services.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://balamurugan.in/seo-services.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://balamurugan.in/seo-freelancer-chennai.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -54,25 +54,25 @@
   </url>
   <url>
     <loc>https://balamurugan.in/google-ads-services.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://balamurugan.in/meta-ads-services.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://balamurugan.in/web-design-services.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://balamurugan.in/blog.html</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -90,30 +90,15 @@
   </url>
   <url>
     <loc>https://balamurugan.in/reviews.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://balamurugan.in/contact.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://balamurugan.in/sitemap.html</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://balamurugan.in/menu.html</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <image:image>
-      <image:loc>https://balamurugan.in/profile.jpg</image:loc>
-    </image:image>
   </url>
   <url>
     <loc>https://balamurugan.in/25-keyword-research-strategies.html</loc>
@@ -983,6 +968,69 @@
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://balamurugan.in/blog_internal-linking-strategy.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/free-seo-audit.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/Balamurugan.P.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/hire-freelance-seo-consultant.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/Balamurugan.P.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/local-seo-services-chennai.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/local-seo-strategies-google-maps-rankings.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/technical-seo-audit-service.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/blog_technical-seo-audit-checklist.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/white-label-seo-services.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/blog_seo_strategies.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/ecommerce-seo-services.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/blog_conversion-rate-optimization-tips.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/aeo-geo-services.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/blog_traditional-search-vs-ai-search.jpg</image:loc>
     </image:image>
   </url>
 </urlset>

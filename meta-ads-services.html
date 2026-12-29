@@ -1,614 +1,430 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    (function(){
+      var loaded=false;
+      function loadGTM(){
+        if(loaded)return;loaded=true;
+        window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var j=document.createElement('script');j.async=true;
+        j.src='https://www.googletagmanager.com/gtm.js?id=GTM-NCZX7WP6';
+        document.head.appendChild(j);
+      }
+      ['scroll','pointerdown','keydown','touchstart','mousemove'].forEach(function(ev){
+        window.addEventListener(ev,loadGTM,{once:true,passive:true});
+      });
+      window.addEventListener('load',function(){setTimeout(loadGTM,3000);},{once:true});
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meta Ads Services | Facebook & Instagram Ads Management Specialist</title>
-  <meta name="description" content="Scale conversions with freelance Meta Ads management services by specialist Balamurugan P. Facebook & Instagram ads, pixel targeting, and funnel setup.">
-  
-  <!-- CSS Stylesheet -->
+  <title>Meta Ads Management in Chennai, India | Facebook &amp; Instagram Ads &mdash; Balamurugan P</title>
+  <meta name="description" content="Meta Ads (Facebook &amp; Instagram) management in Chennai and India. Lead qualification, Pixel + CAPI tracking, creative testing, retargeting, and client-owned ad accounts.">
+  <link rel="canonical" href="https://balamurugan.in/meta-ads-services.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
-  <link rel="stylesheet" href="style.min.css?v=3.5">
+  <link rel="stylesheet" href="style.min.css?v=4.0">
   <link rel="icon" type="image/png" href="logo.png">
-  <style>
-    .services-detail-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 3.5rem;
-      margin-top: 3rem;
-    }
-    .service-detail-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 3rem;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3rem;
-      align-items: center;
-      transition: var(--transition-normal);
-      box-shadow: var(--shadow-sm);
-    }
-    @media (max-width: 992px) {
-      .service-detail-card {
-        grid-template-columns: 1fr;
-        padding: 2.5rem;
-        gap: 2rem;
-      }
-    }
-    .service-detail-card:hover {
-      border-color: rgba(59, 130, 246, 0.3);
-      box-shadow: var(--shadow-xl);
-      transform: translateY(-3px);
-    }
-    .service-detail-info h2 {
-      font-size: 1.85rem;
-      margin-bottom: 1rem;
-      color: #fff;
-    }
-    .service-detail-info p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-    .service-features-list {
-      list-style: none;
-      padding-left: 0;
-      margin-bottom: 2rem;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
-    }
-    @media (max-width: 600px) {
-      .service-features-list {
-        grid-template-columns: 1fr;
-      }
-    }
-    .service-features-list li {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--text-main);
-      font-size: 0.95rem;
-    }
-    .service-features-list svg {
-      width: 16px;
-      height: 16px;
-      fill: var(--primary);
-      flex-shrink: 0;
-    }
-    .service-result-badge {
-      background-color: rgba(245, 129, 45, 0.1);
-      border: 1px solid rgba(245, 129, 45, 0.3);
-      border-radius: var(--radius-md);
-      padding: 2rem;
-      text-align: center;
-    }
-    .service-result-badge h3 {
-      font-size: 2.5rem;
-      color: var(--primary);
-      margin-bottom: 0.25rem;
-      font-weight: 800;
-    }
-    .service-result-badge p {
-      color: var(--text-main);
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 0;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-    .eeat-trust-box {
-      margin-top: 5rem;
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.3) 0%, rgba(15, 23, 42, 0.3) 100%);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 3.5rem;
-    }
-    .eeat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      margin-top: 2rem;
-    }
-    @media (max-width: 768px) {
-      .eeat-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .eeat-card h4 {
-      font-size: 1.2rem;
-      margin-bottom: 0.5rem;
-      color: var(--primary);
-    }
-    .eeat-card p {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 0;
-    }
-  
-    /* Responsive layout classes for service landing pages */
-    .service-hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3.5rem;
-      align-items: center;
-      margin-bottom: 5rem;
-    }
-    .service-deliverables-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-    }
-    .service-timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-    }
-    .service-hero-btns {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    
-    @media (max-width: 992px) {
-      .service-hero-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-        text-align: center;
-      }
-      .service-hero-grid .reveal-left {
-        text-align: center;
-      }
-      .service-hero-grid .hero-title {
-        text-align: center !important;
-      }
-      .service-hero-btns {
-        justify-content: center;
-      }
-    }
-    @media (max-width: 1024px) {
-      .service-timeline-grid,
-      .eeat-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
-      }
-      .services-detail-grid {
-        gap: 2.5rem;
-      }
-      .service-detail-card {
-        padding: 2.25rem;
-        gap: 2rem;
-      }
-    }
-    @media (max-width: 768px) {
-      .service-deliverables-grid,
-      .service-timeline-grid,
-      .eeat-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1.5rem;
-      }
-    }
-    @media (max-width: 576px) {
-      .services-detail-grid {
-        gap: 1.75rem;
-        margin-top: 2rem;
-      }
-      .service-detail-card {
-        padding: 1.5rem 1.25rem;
-        gap: 1.5rem;
-      }
-      .service-detail-info h2 {
-        font-size: 1.45rem;
-      }
-      .service-result-badge {
-        padding: 1.35rem;
-      }
-      .service-result-badge h3 {
-        font-size: 2rem;
-      }
-      .eeat-trust-box {
-        padding: 1.75rem 1.25rem;
-        margin-top: 3rem;
-      }
-      .service-hero-grid {
-        gap: 2rem;
-        margin-bottom: 3rem;
-      }
-      .service-hero-grid .hero-title {
-        font-size: 1.75rem !important;
-      }
-      .service-hero-btns {
-        flex-direction: column;
-        width: 100%;
-      }
-      .service-hero-btns .btn {
-        width: 100%;
-      }
-    }
-  </style>
-
-  <link rel="canonical" href="https://balamurugan.in/meta-ads-services.html">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://balamurugan.in/meta-ads-services.html">
-  <meta property="og:title" content="Meta Ads Services | Facebook &amp; Instagram Ads Management Specialist">
-  <meta property="og:description" content="Scale conversions with freelance Meta Ads management services by specialist Balamurugan P. Facebook &amp; Instagram ads, pixel targeting, and funnel setup.">
-  <meta property="og:image" content="https://balamurugan.in/Balamurugan.P.png">
+  <meta property="og:title" content="Meta Ads Management in Chennai, India | Facebook & Instagram Ads — Balamurugan P">
+  <meta property="og:description" content="Meta Ads (Facebook &amp; Instagram) management in Chennai and India. Lead qualification, Pixel + CAPI tracking, creative testing, retargeting, and client-owned ad accounts.">
+  <meta property="og:image" content="https://balamurugan.in/portfolio_meta_ads.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Meta Ads Services | Facebook &amp; Instagram Ads Management Specialist">
-  <meta name="twitter:description" content="Scale conversions with freelance Meta Ads management services by specialist Balamurugan P. Facebook &amp; Instagram ads, pixel targeting, and funnel setup.">
-  <meta name="twitter:image" content="https://balamurugan.in/Balamurugan.P.png">
+  <meta name="twitter:title" content="Meta Ads Management in Chennai, India | Facebook & Instagram Ads — Balamurugan P">
+  <meta name="twitter:description" content="Meta Ads (Facebook &amp; Instagram) management in Chennai and India. Lead qualification, Pixel + CAPI tracking, creative testing, retargeting, and client-owned ad accounts.">
+  <meta name="twitter:image" content="https://balamurugan.in/portfolio_meta_ads.jpg">
   <script type="application/ld+json">
-{
-    "@context":  "https://schema.org",
-    "@graph":  [
-                   {
-                       "@type":  "Service",
-                       "@id":  "https://balamurugan.in/meta-ads-services.html#service",
-                       "name":  "Meta Ads Services | Facebook \u0026 Instagram Ads Management",
-                       "serviceType":  "Meta Ads Services | Facebook \u0026 Instagram Ads Management",
-                       "description":  "Scale conversions with freelance Meta Ads management services by specialist Balamurugan P. Facebook \u0026 Instagram ads, pixel targeting, and funnel setup.",
-                       "url":  "https://balamurugan.in/meta-ads-services.html",
-                       "provider":  {
-                                        "@type":  "Person",
-                                        "name":  "Balamurugan P",
-                                        "url":  "https://balamurugan.in/"
-                                    },
-                       "areaServed":  "Global"
-                   },
-                   {
-                       "@type":  "BreadcrumbList",
-                       "itemListElement":  [
-                                               {
-                                                   "@type":  "ListItem",
-                                                   "position":  1,
-                                                   "name":  "Home",
-                                                   "item":  "https://balamurugan.in/"
-                                               },
-                                               {
-                                                   "@type":  "ListItem",
-                                                   "position":  2,
-                                                   "name":  "Services",
-                                                   "item":  "https://balamurugan.in/services.html"
-                                               },
-                                               {
-                                                   "@type":  "ListItem",
-                                                   "position":  3,
-                                                   "name":  "Meta Ads Services | Facebook \u0026 Instagram Ads Management",
-                                                   "item":  "https://balamurugan.in/meta-ads-services.html"
-                                               }
-                                           ]
-                   },
-                   {
-                       "@type":  "FAQPage",
-                       "@id":  "https://balamurugan.in/meta-ads-services.html#faq",
-                       "mainEntity":  [
-                                          {
-                                              "@type":  "Question",
-                                              "name":  "What is the difference between Google Ads and Meta Ads?",
-                                              "acceptedAnswer":  {
-                                                                     "@type":  "Answer",
-                                                                     "text":  "Google Ads captures active search intent (users actively seeking a service). Meta Ads captures demographic and interest attention (users browsing social feeds). Meta is excellent for scaling brand reach and capturing leads at a lower cost-per-lead."
-                                                                 }
-                                          },
-                                          {
-                                              "@type":  "Question",
-                                              "name":  "Do you design the social creatives and write the copy?",
-                                              "acceptedAnswer":  {
-                                                                     "@type":  "Answer",
-                                                                     "text":  "Yes! I write high-converting copy headlines, outline key benefits, and design social-friendly image creatives. If you have video assets, I optimize them to fit Facebook and Instagram story formats."
-                                                                 }
-                                          },
-                                          {
-                                              "@type":  "Question",
-                                              "name":  "How do you manage ad fatigue?",
-                                              "acceptedAnswer":  {
-                                                                     "@type":  "Answer",
-                                                                     "text":  "I monitor creative frequency scores weekly. When a user sees the same ad too many times, the CTR drops. I solve this by setting up dynamic creative variations and refreshing visual assets every 2 to 3 weeks."
-                                                                 }
-                                          }
-                                      ]
-                   }
-               ]
-}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://balamurugan.in/meta-ads-services.html#service",
+        "name": "Meta Ads (Facebook & Instagram) Management",
+        "serviceType": "Paid Social Advertising",
+        "description": "Meta Ads (Facebook &amp; Instagram) management in Chennai and India. Lead qualification, Pixel + CAPI tracking, creative testing, retargeting, and client-owned ad accounts.",
+        "url": "https://balamurugan.in/meta-ads-services.html",
+        "provider": {
+          "@type": "Person",
+          "name": "Balamurugan P",
+          "url": "https://balamurugan.in/about.html",
+          "jobTitle": "Freelance SEO Consultant",
+          "sameAs": ["https://www.linkedin.com/in/bala-murugan-p/"]
+        },
+        "areaServed": [{ "@type": "City", "name": "Chennai" }, { "@type": "State", "name": "Tamil Nadu" }, { "@type": "Country", "name": "India" }, "Worldwide"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://balamurugan.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://balamurugan.in/services.html" },
+          { "@type": "ListItem", "position": 3, "name": "Meta Ads Management", "item": "https://balamurugan.in/meta-ads-services.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://balamurugan.in/meta-ads-services.html#faq",
+        "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do you run Meta Ads inside my own Business Manager?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Campaigns always run inside your own Meta Business Manager and Ad Account with direct billing to Meta, keeping your pixel data, audiences, and creative assets 100% yours." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do I get low-quality leads from Facebook &amp; Instagram ads?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually because of broad default Instant Forms with zero qualifying questions, weak offers, or slow follow-up. Switching to Higher-Intent forms, adding 1-2 qualifying questions, or using a focused landing page improves lead relevance significantly." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you set up Meta Pixel and Conversions API (CAPI)?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. I verify clean browser Pixel firing, configure Conversions API where supported by your platform, and check event deduplication so optimization runs on accurate data." }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you design the ad creatives and videos too?",
+        "acceptedAnswer": { "@type": "Answer", "text": "I write ad copy, hooks, creative briefs, and basic testing variations. Full studio video shoots or heavy custom graphic production are confirmed separately based on scope." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can Meta Ads work alongside Google Ads and SEO?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Meta builds awareness and retargets warm visitors economically, while Google Ads and SEO capture active search intent." }
+      }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
-<body>
+<body class="svc-page svc-accent-violet">
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NCZX7WP6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="loader-overlay"><div class="loader-spinner" aria-label="Loading page"></div></div>
+  <div class="top-bar"><div class="container" style="display:flex;justify-content:center;align-items:center;height:100%;"><a href="tel:+916374191927" class="top-bar-link"><svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>+91 63741 91927</a></div></div>
+  <nav class="navbar" id="navbar"><div class="container"><a href="/" class="logo-text-wrapper"><span class="logo-title">Balamurugan P</span><span class="logo-subtitle">SEO Consultant</span></a><ul class="nav-menu"><li><a href="/" class="nav-link">Home</a></li><li><a href="about.html" class="nav-link">About</a></li><li><a href="services.html" class="nav-link active">Services</a></li><li><a href="blog.html" class="nav-link">Blog</a></li><li><a href="contact.html" class="nav-link">Contact</a></li></ul><div class="nav-actions"><a href="free-seo-audit.html" class="btn btn-primary nav-btn-desktop">Free SEO Audit</a><button class="burger" aria-label="Open navigation menu"><span></span><span></span><span></span></button></div></div></nav>
 
-  <!-- Preloader -->
-  <div class="loader-overlay">
-    <div class="loader-spinner" aria-label="Loading page"></div>
-  </div>
+  <main id="main-content">
+    <section class="svc2-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep">/</span><a href="services.html">Services</a><span class="breadcrumb-sep">/</span><span>Meta Ads Management</span></nav>
+        <div class="svc2-hero-grid">
+          <div>
+            <span class="svc-eyebrow"><span class="svc-eyebrow-dot"></span>Facebook &amp; Instagram Lead Gen</span>
+            <h1>Meta Ads Management</h1>
+            <p class="svc2-hero-lead">Turn scroll attention on Facebook and Instagram into qualified enquiries&mdash;not piles of accidental junk leads. Structured Meta Ads management combining sharp audience offers, Pixel + Conversions API tracking, higher-intent lead qualification, and disciplined creative testing.</p>
+            <div class="svc-hero-actions">
+              <a href="free-seo-audit.html" class="btn btn-primary">Discuss Your Campaign</a>
+              <a href="#guide" class="btn btn-secondary">Forms vs Landing Pages</a>
+            </div>
+          </div>
+          <aside class="svc2-snapshot-card" aria-label="Service snapshot">
+            <div class="svc2-snapshot-img"><picture><source srcset="portfolio_meta_ads.webp" type="image/webp"><img src="portfolio_meta_ads.jpg" alt="Meta Ads Facebook and Instagram lead generation campaign strategy" width="1024" height="576" fetchpriority="high"></picture></div>
+            <div class="svc2-snapshot-body">
+              <span class="svc2-snapshot-title">At a Glance</span>
+              <div class="svc2-spec-rows">
+                <div class="svc2-spec-row"><strong>Platforms</strong><span>Facebook &amp; Instagram</span></div>
+                <div class="svc2-spec-row"><strong>Account Owner</strong><span>Client Business Mgr</span></div>
+                <div class="svc2-spec-row"><strong>Tracking</strong><span>Pixel + CAPI Events</span></div>
+                <div class="svc2-spec-row"><strong>Quality Focus</strong><span>Filtered Real Leads</span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-  <!-- Top Bar -->
-  <div class="top-bar">
-    <div class="container" style="display: flex; justify-content: center; align-items: center; height: 100%;">
-      <a href="tel:+916374191927" class="top-bar-link">
-        <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
-        +91 63741 91927
-      </a>
-    </div>
-  </div>
-
-  <!-- Sticky Navbar -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="index.html" class="logo-text-wrapper">
-        <span class="logo-title">Balamurugan P</span>
-        <span class="logo-subtitle">Digital Marketer</span>
-      </a>
-      
-      <ul class="nav-menu">
-        <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="about.html" class="nav-link">About Us</a></li>
-        <li><a href="services.html" class="nav-link active">Services</a></li>
-        <li><a href="blog.html" class="nav-link">Blog</a></li>
-        <li><a href="contact.html" class="nav-link">Contact Us</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="contact.html" class="btn btn-primary nav-btn-desktop">Free Consultation</a>
-        <button class="burger" aria-label="Open navigation menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+    <div class="svc2-ribbon">
+      <div class="container">
+        <div class="svc2-ribbon-grid">
+          <div class="svc2-ribbon-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg><div><strong>Your Business Mgr</strong><span>Direct billing &amp; ownership</span></div></div>
+          <div class="svc2-ribbon-item"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg><div><strong>Qualified Leads</strong><span>Intent filters cut spam</span></div></div>
+          <div class="svc2-ribbon-item"><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg><div><strong>Pixel + CAPI</strong><span>Clean event deduplication</span></div></div>
+          <div class="svc2-ribbon-item"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg><div><strong>Creative Cadence</strong><span>Beat ad fatigue early</span></div></div>
+        </div>
       </div>
     </div>
-  </nav>
 
-  <!-- Main Section -->
-  <main class="section" style="padding-top: calc(var(--nav-height) + 40px);">
-    <div class="container">
-      
-      <!-- Breadcrumbs -->
-      <nav class="breadcrumb">
-        <a href="index.html">Home</a>
-        <span class="breadcrumb-sep">/</span>
-        <a href="services.html">Services</a>
-        <span class="breadcrumb-sep">/</span>
-        <span>Paid Social</span>
-      </nav>
-
-      <!-- Custom Service Landing Layout -->
-      <div style="margin-top: 2rem;">
-        
-        <!-- Hero Split Grid -->
-        <div class="service-hero-grid">
-          <div class="reveal-left">
-            <span class="badge" style="margin-bottom: 1rem;">Paid Social</span>
-            <h1 class="hero-title" style="font-size: 2.5rem; line-height: 1.2; text-align: left; margin-bottom: 1rem;">Meta Ads Services | Facebook & Instagram Ads Management</h1>
-            <p style="color: var(--text-muted); font-size: 1.15rem; line-height: 1.7; margin-bottom: 2rem;">Get results with a Meta Ads Specialist. I deploy Facebook and Instagram ads management campaigns that turn social feeds into lead generation pipelines.</p>
-            <div class="service-hero-btns">
-              <a href="contact.html?service=meta_ads" class="btn btn-primary">Claim Free Ads Strategy</a>
-              <a href="#deliverables" class="btn btn-secondary">Explore Core Deliverables</a>
-            </div>
+    <section class="svc-section" id="capabilities">
+      <div class="container">
+        <div class="svc2-matrix">
+          <div class="svc2-matrix-aside">
+            <span class="svc-kicker" style="display:inline-block;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--svc-accent-text);margin-bottom:0.45rem;">Paid Social Stack</span>
+            <h2>How We Generate Real Enquiries on Facebook &amp; Instagram</h2>
+            <p>Low cost-per-lead means nothing if sales calls go unanswered. Structure, offer framing, and qualification questions decide lead quality.</p>
+            <a href="free-seo-audit.html" class="btn btn-primary">Start With Free 5-Point Audit</a>
           </div>
-          <div class="reveal-right">
-            <div class="service-result-badge" style="padding: 3.5rem 2.5rem; background: linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.4) 100%);">
-              <h3 style="font-size: 3.5rem;">5.2x</h3>
-              <p style="font-size: 0.95rem; font-weight: 700; color: var(--text-main);">Average Ads ROAS</p>
+          <div class="svc2-cap-list">
+          <article class="svc2-cap-row">
+            <div class="svc-icon-tile"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+            <div>
+              <h3>Funnel &amp; Audience Strategy</h3>
+              <p>Separate cold prospecting offers, warm video/Instagram engagers, and website retargeting while excluding recent converters so budgets stay fresh.</p>
+              <div class="svc2-tag-row"><span class="svc2-tag">Prospecting</span><span class="svc2-tag">Retargeting</span><span class="svc2-tag">Exclusions</span></div>
             </div>
+          </article>
+          <article class="svc2-cap-row">
+            <div class="svc-icon-tile"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/></svg></div>
+            <div>
+              <h3>Creative Direction &amp; Testing</h3>
+              <p>Clear problem-solution hooks, benefit-driven copy, and structured tests across static, carousel, and short video formats built for mobile feeds and Reels.</p>
+              <div class="svc2-tag-row"><span class="svc2-tag">Hooks</span><span class="svc2-tag">Reels/Feed</span><span class="svc2-tag">Testing</span></div>
+            </div>
+          </article>
+          <article class="svc2-cap-row">
+            <div class="svc-icon-tile"><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></div>
+            <div>
+              <h3>Meta Pixel &amp; Conversions API</h3>
+              <p>Configure clean browser Pixel + server-side CAPI events with proper deduplication and custom conversion goals so Meta optimizes toward real leads.</p>
+              <div class="svc2-tag-row"><span class="svc2-tag">Pixel</span><span class="svc2-tag">CAPI</span><span class="svc2-tag">Deduplication</span></div>
+            </div>
+          </article>
+          <article class="svc2-cap-row">
+            <div class="svc-icon-tile"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg></div>
+            <div>
+              <h3>Lead Quality &amp; Frequency Control</h3>
+              <p>Use Higher-Intent instant forms, custom qualifying questions, WhatsApp routing, or dedicated landing pages&mdash;monitoring frequency to refresh creatives before fatigue hits.</p>
+              <div class="svc2-tag-row"><span class="svc2-tag">Form Quality</span><span class="svc2-tag">WhatsApp</span><span class="svc2-tag">Fatigue Check</span></div>
+            </div>
+          </article>
           </div>
         </div>
-
-        <!-- Section 2: Core Deliverables -->
-        <div id="deliverables" style="margin-bottom: 5rem;">
-          <div class="text-center" style="margin-bottom: 3rem;">
-            <span class="badge">Scope of Work</span>
-            <h2 class="section-title" style="font-size: 2rem; margin-bottom: 0.5rem;">What I Deliver</h2>
-            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">High-performance execution using modern analytics and search-engine compliant strategies.</p>
-          </div>
-
-          <div class="service-deliverables-grid">
-            
-            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; transition: var(--transition-normal);" onmouseover="this.style.borderColor='rgba(59, 130, 246, 0.3)'" onmouseout="this.style.borderColor='var(--border-color)'">
-              <h3 style="font-size: 1.25rem; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
-                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--primary); flex-shrink: 0;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                Custom & Lookalike Targeting
-              </h3>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 0;">Target cold audiences modeled after your high-value customers, and retarget past site visitors.</p>
-            </div>
-        
-            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; transition: var(--transition-normal);" onmouseover="this.style.borderColor='rgba(59, 130, 246, 0.3)'" onmouseout="this.style.borderColor='var(--border-color)'">
-              <h3 style="font-size: 1.25rem; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
-                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--primary); flex-shrink: 0;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                Native Instant Lead Forms
-              </h3>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 0;">Build forms directly inside Facebook/Instagram that auto-fill user data to maximize form completion rates.</p>
-            </div>
-        
-            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; transition: var(--transition-normal);" onmouseover="this.style.borderColor='rgba(59, 130, 246, 0.3)'" onmouseout="this.style.borderColor='var(--border-color)'">
-              <h3 style="font-size: 1.25rem; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
-                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--primary); flex-shrink: 0;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                Conversions API Integration
-              </h3>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 0;">Deploy server-side analytics trackers to bypass cookie blocks and report precise conversion metrics.</p>
-            </div>
-        
-            <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 2.5rem; transition: var(--transition-normal);" onmouseover="this.style.borderColor='rgba(59, 130, 246, 0.3)'" onmouseout="this.style.borderColor='var(--border-color)'">
-              <h3 style="font-size: 1.25rem; color: #fff; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
-                <svg viewBox="0 0 24 24" style="width: 20px; height: 20px; fill: var(--primary); flex-shrink: 0;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-                Creative Testing & Analytics
-              </h3>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 0;">Deploy A/B tests on image hooks, headlines, and call-to-action buttons to prevent ad fatigue.</p>
-            </div>
-        
-          </div>
-        </div>
-
-        <!-- Section 3: Work Process -->
-        <div style="margin-bottom: 5rem; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 4rem 3rem;">
-          <div class="text-center" style="margin-bottom: 3rem;">
-            <span class="badge">Methodology</span>
-            <h2 class="section-title" style="font-size: 2rem; margin-bottom: 0.5rem;">My Execution Timeline</h2>
-            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">How we go from current status audits to scaled conversion growth.</p>
-          </div>
-
-          <div class="service-timeline-grid">
-            
-            <div style="text-align: center;">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background-color: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: var(--primary); font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem auto;">1</div>
-              <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem;">Audience Profiling</h4>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 0;">Extracting your ideal customer demographic metrics, interest lists, and online buying habits to model target pools.</p>
-            </div>
-        
-            <div style="text-align: center;">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background-color: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: var(--primary); font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem auto;">2</div>
-              <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem;">Creative Asset Structuring</h4>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 0;">Designing high-converting ad layouts (carousels, single image feeds) and writing copy hooks for social feeds.</p>
-            </div>
-        
-            <div style="text-align: center;">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background-color: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: var(--primary); font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem auto;">3</div>
-              <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem;">Campaign Funnel Setup</h4>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 0;">Configuring pixel conversion events, custom instant forms, retargeting pools, and budget allocations.</p>
-            </div>
-        
-            <div style="text-align: center;">
-              <div style="width: 50px; height: 50px; border-radius: 50%; background-color: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: var(--primary); font-size: 1.25rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem auto;">4</div>
-              <h4 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem;">A/B Fatigue Management</h4>
-              <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 0;">Testing new creative hooks, checking frequency scores, modifying targeting grids, and scaling budgets.</p>
-            </div>
-        
-          </div>
-        </div>
-
-        <!-- Section 4: E-E-A-T Trust Factors -->
-        <div class="eeat-trust-box" style="margin-top: 0; margin-bottom: 5rem;">
-          <h3 style="text-align: center; font-size: 1.85rem; margin-bottom: 0.5rem;">Why Trust Balamurugan P.?</h3>
-          <p style="text-align: center; color: var(--text-muted); font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">I build paid social campaigns that nurture users from cold awareness down to warm leads and conversions.</p>
-          <div class="eeat-grid">
-            
-          <div class="eeat-card">
-            <h4>Meta Blueprint Standards</h4>
-            <p>Adhering to Meta's best campaign structures and media buying frameworks to ensure stable account metrics.</p>
-          </div>
-        
-          <div class="eeat-card">
-            <h4>Pixel & API Experts</h4>
-            <p>Avoid data loss. I set up browser pixels and server-side Conversions API for absolute lead tracking accuracy.</p>
-          </div>
-        
-          <div class="eeat-card">
-            <h4>Lead-Gen Specialization</h4>
-            <p>Proven track record generating high-volume leads for real estate, healthcare, education, and professional services.</p>
-          </div>
-        
-          </div>
-        </div>
-
-        <!-- Section 5: FAQ Section -->
-        <div class="faq-section" style="margin-top: 0; margin-bottom: 5rem;">
-          <h3 class="section-title" style="font-size: 1.85rem; margin-bottom: 1.5rem; text-align: center;">Frequently Asked Questions</h3>
-          <div class="faq-list" style="max-width: 800px; margin: 0 auto;">
-            
-            <div class="faq-item">
-              <div class="faq-question">
-                What is the difference between <a href="google-ads-services.html" class="inline-link">Google Ads</a> and Meta Ads?
-                <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
-              </div>
-              <div class="faq-answer">
-                <p><a href="google-ads-services.html" class="inline-link">Google Ads</a> captures active search intent (users actively seeking a service). Meta Ads captures demographic and interest attention (users browsing social feeds). Meta is excellent for scaling brand reach and capturing leads at a lower cost-per-lead.</p>
-              </div>
-            </div>
-        
-            <div class="faq-item">
-              <div class="faq-question">
-                Do you design the social creatives and write the copy?
-                <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
-              </div>
-              <div class="faq-answer">
-                <p>Yes! I write high-converting copy headlines, outline key benefits, and design social-friendly image creatives. If you have video assets, I optimize them to fit Facebook and Instagram story formats.</p>
-              </div>
-            </div>
-        
-            <div class="faq-item">
-              <div class="faq-question">
-                How do you manage ad fatigue?
-                <svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>
-              </div>
-              <div class="faq-answer">
-                <p>I monitor creative frequency scores weekly. When a user sees the same ad too many times, the CTR drops. I solve this by setting up dynamic creative variations and refreshing visual assets every 2 to 3 weeks.</p>
-              </div>
-            </div>
-        
-          </div>
-        </div>
-
-        <!-- Helpful Social Ads & Funnel Guides -->
-        <div style="margin-bottom: 3rem; background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 2.5rem;">
-          <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem; color: #fff;">Meta Ads Playbooks &amp; Funnel Tracking</h3>
-          <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Pair Meta social funnels with high-intent <a href="google-ads-services.html" class="inline-link">Google Ads</a>, long-term <a href="seo-services.html" class="inline-link">SEO services</a>, and fast <a href="web-design-services.html" class="inline-link">landing pages</a>, or see <a href="services.html" class="inline-link">all services</a> and <a href="reviews.html" class="inline-link">client results</a>.</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
-            <a href="meta-ads-guide.html" class="btn btn-secondary btn-sm">Meta Ads Complete Guide</a>
-            <a href="meta-ads-lead-generation-guide.html" class="btn btn-secondary btn-sm">25 Meta Ads Lead Funnels</a>
-            <a href="google-tag-manager-tips.html" class="btn btn-secondary btn-sm">Meta Pixel via GTM</a>
-            <a href="conversion-rate-optimization-tips.html" class="btn btn-secondary btn-sm">CRO Landing Tips</a>
-            <a href="web-features.html" class="btn btn-secondary btn-sm">High-Converting Web Features</a>
-          </div>
-        </div>
-
-        <!-- Section 6: Direct Call to Action Block -->
-        <div style="text-align: center; background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(245, 129, 45, 0.05) 100%); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 4rem 2rem; margin-bottom: 2rem;">
-          <h3 style="font-size: 1.85rem; margin-bottom: 1rem; color: #fff;">Ready to Scale Your Digital Performance?</h3>
-          <p style="color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin: 0 auto 2rem auto;">Book a free strategy audit call with me. We will review your search terms, competitor PPC campaigns, and conversion opportunities.</p>
-          <a href="contact.html?service=meta_ads" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1.05rem;">Get Started & Claim Strategy Call</a>
-        </div>
-
       </div>
+    </section>
 
-    </div>
+    <section class="svc-section svc-section-alt" id="guide">
+      <div class="container">
+        <div class="svc2-editorial-layout">
+          <aside class="svc2-toc-rail" aria-label="Page contents">
+            <div class="svc2-toc-box">
+              <span class="toc-label">On This Page</span>
+              <ol>
+                <li><a href="#form-vs-lp">Instant Forms vs Landing Pages</a></li>
+              <li><a href="#pixel-capi">Pixel + CAPI Tracking Checklist</a></li>
+              <li><a href="#creative-fatigue">Creative Testing &amp; Ad Fatigue</a></li>
+              <li><a href="#meta-vs-google">Meta Ads vs Google Ads Role</a></li>
+              <li><a href="#ownership-fee">Ownership &amp; Management Terms</a></li>
+              </ol>
+            </div>
+            <div class="svc2-mini-cta">
+              <strong>Free 5-Point SEO Audit</strong>
+              <p>Manual findings for your website in 2 working days&mdash;no passwords, no obligation.</p>
+              <a href="free-seo-audit.html" class="btn btn-primary">Request Free Audit</a>
+            </div>
+          </aside>
+          <article class="svc2-prose">
+                        <section id="form-vs-lp">
+              <h2>Instant Lead Forms vs Dedicated Landing Pages</h2>
+              <p>Choosing between Meta Instant Forms, Click-to-WhatsApp ads, and website landing pages completely changes lead volume and lead quality. Pick the format matching how much education your buyer needs:</p>
+              <div class="article-table-wrap">
+                <table class="article-table">
+                  <thead><tr><th>Destination Type</th><th>Strengths</th><th>Watch-Outs</th><th>Best Used For</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Meta Instant Forms</strong></td><td>Fast mobile load, pre-filled fields, lower friction &amp; CPL</td><td>Higher risk of accidental submits unless filtered</td><td>Local services &amp; offers using Higher-Intent review step + qualifying Qs</td></tr>
+                    <tr><td><strong>Website Landing Page</strong></td><td>Full proof, scope, FAQs &amp; stronger buyer commitment</td><td>Needs fast mobile speed &amp; clean Pixel/CAPI setup</td><td>High-ticket B2B, consulting, clinics &amp; detailed service packages</td></tr>
+                    <tr><td><strong>Click-to-WhatsApp</strong></td><td>Instant natural conversation popular across Chennai &amp; India</td><td>Requires fast human reply cadence to close leads</td><td>Local consultations, retail enquiries &amp; quick bookings</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Learn practical optimization steps in our <a href="meta-ads-lead-generation-guide.html" class="inline-link">Meta Ads Lead Generation Guide</a> and avoid common waste inside <a href="meta-ads-mistakes.html" class="inline-link">Meta Ads Mistakes to Avoid</a>.</p>
+            </section>
+
+            <section id="pixel-capi">
+              <h2>Meta Pixel &amp; Conversions API (CAPI) Setup Checklist</h2>
+              <p>Browser privacy limits weaken client-side Pixel signals alone. Clean event tracking gives Meta&rsquo;s algorithm sharper feedback on which audiences actually convert:</p>
+              <ul class="svc2-checklist">
+                <li>Meta Business Manager &amp; Ad Account verified in your name</li>
+                <li>Browser Pixel installed cleanly without duplicate firing</li>
+                <li>Server-side Conversions API (CAPI) configured where supported</li>
+                <li>Event ID deduplication verified inside Events Manager</li>
+                <li>Domain verification &amp; core conversion events prioritized</li>
+                <li>UTM tags passed cleanly into GA4 &amp; enquiry records</li>
+                <li>Existing customers/leads excluded from prospecting spend</li>
+                <li>Offline lead-status feedback reviewed with your sales team</li>
+              </ul>
+            </section>
+
+            <section id="creative-fatigue">
+              <h2>Creative Testing Cadence &amp; Managing Ad Fatigue</h2>
+              <p>On social feeds, creative <em>is</em> your targeting. Running the same single banner for months drives frequency up and steadily raises lead costs as the same audience scrolls past it repeatedly.</p>
+              <p>A sustainable testing rhythm swaps in fresh angles&mdash;pain-point hooks, before/after process explainers, FAQ carousels, and authentic founder/clinic clips&mdash;while keeping your winning messaging live until real cost-per-qualified-lead signals a refresh is needed. Read more in our <a href="meta-ads-guide.html" class="inline-link">Meta Ads Guide</a>.</p>
+            </section>
+
+            <section id="meta-vs-google">
+              <h2>How Meta Ads Differ From Google Ads</h2>
+              <p>On <a href="google-ads-services.html" class="inline-link">Google Ads</a>, buyers are actively typing what they need right now (<em>demand capture</em>). On Meta Ads, people are scrolling entertainment and updates (<em>demand creation</em>)&mdash;which means clear offers, visual proof, mobile speed, and rapid follow-up carry far more weight. For many growing Chennai businesses, running both channels alongside <a href="seo-services.html" class="inline-link">organic SEO</a> creates steady lead flow across the whole funnel.</p>
+              <div class="svc2-callout is-honest"><strong>Honest expectation:</strong> Meta lead quality improves when your team replies quickly (ideally within minutes for WhatsApp/form enquiries) and tracks which leads actually turn into booked calls or sales&mdash;not just raw form counts.</div>
+            </section>
+
+            <section id="ownership-fee">
+              <h2>Account Ownership &amp; Management Terms</h2>
+              <p>Every campaign runs strictly inside your own Meta Business Manager and Ad Account, billed directly by Meta to your payment method. Management fees cover strategy, setup, tracking checks, optimization, and reporting separately from ad spend. <!-- OWNER TO CONFIRM: Meta Ads monthly fee / creative-production inclusion scope & min spend note --></p>
+            </section>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-section" id="use-cases">
+      <div class="container">
+        <div class="svc-section-head centered">
+          <span class="svc-kicker">Ideal Advertisers</span>
+          <h2>Where Meta Ads Deliver Strongest Fit</h2>
+          <p>Best when visuals, offers, and quick follow-up shine.</p>
+        </div>
+        <div class="svc2-usecase-grid">
+          <article class="svc2-usecase-card"><span class="uc-label">Local Offers</span><h3>Clinics, Gyms &amp; Studios</h3><p>Radius-targeted Reels and WhatsApp/Instant Form offers built for Chennai neighbourhoods.</p></article>
+          <article class="svc2-usecase-card"><span class="uc-label">D2C Stores</span><h3>Ecommerce &amp; Retargeting</h3><p>Catalog retargeting &amp; warm-audience campaigns paired with clean Pixel/CAPI.</p></article>
+          <article class="svc2-usecase-card"><span class="uc-label">B2B / EdTech</span><h3>Webinars &amp; Consults</h3><p>Qualification-question forms filtering budget, timeline &amp; role before sales calls.</p></article>
+          <article class="svc2-usecase-card"><span class="uc-label">Remarketing</span><h3>Warm SEO &amp; PPC Traffic</h3><p>Re-engage website visitors who read your service pages without enquiring yet.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="svc-section" id="process">
+      <div class="container">
+        <div class="svc-section-head centered">
+          <span class="svc-kicker">Campaign Cycle</span>
+          <h2>4-Step Meta Ads Workflow</h2>
+          <p>Built for real qualified enquiries&mdash;not vanity likes.</p>
+        </div>
+        <div class="svc-timeline">
+          <div class="svc-step-card">
+            <div class="svc-step-num">01</div>
+            <span class="svc-step-tag">Step 01</span>
+            <h3>Offer &amp; Tracking Check</h3>
+            <p>Audit Business Manager, Pixel/CAPI events, destination speed &amp; qualification flow.</p>
+          </div>          <div class="svc-step-card">
+            <div class="svc-step-num">02</div>
+            <span class="svc-step-tag">Step 02</span>
+            <h3>Audience &amp; Creative Prep</h3>
+            <p>Map prospecting vs retargeting ad sets, exclusions, hooks &amp; mobile-first copy.</p>
+          </div>          <div class="svc-step-card">
+            <div class="svc-step-num">03</div>
+            <span class="svc-step-tag">Step 03</span>
+            <h3>Launch &amp; Filter Quality</h3>
+            <p>Monitor CPL alongside actual lead relevance, reply rates &amp; frequency metrics.</p>
+          </div>          <div class="svc-step-card">
+            <div class="svc-step-num">04</div>
+            <span class="svc-step-tag">Step 04</span>
+            <h3>Refresh &amp; Scale</h3>
+            <p>Rotate fatigued creatives, double down on winning angles &amp; review monthly results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-section svc-section-alt" id="faqs">
+      <div class="container">
+        <div class="svc-faq-split">
+          <aside class="svc-faq-aside">
+            <span class="svc-kicker" style="display:inline-block;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--svc-accent-text);margin-bottom:0.4rem;">Questions &amp; Answers</span>
+            <h2>Meta Ads FAQs</h2>
+            <p>Still deciding if this service is right for your website? Ask directly on WhatsApp or request the Free SEO Audit first.</p>
+            <a href="free-seo-audit.html" class="btn btn-primary">Get Free SEO Audit</a>
+            <a href="https://wa.me/916374191927?text=Hi%20Balamurugan,%20I%20have%20a%20question%20about%20Meta%20Ads%20Management." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Ask on WhatsApp</a>
+          </aside>
+          <div class="faq-list" style="max-width:100%;margin:0;">
+            <div class="faq-item">
+              <div class="faq-question">Do you run Meta Ads inside my own Business Manager?<svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></div>
+              <div class="faq-answer"><p>Yes. Campaigns always run inside your own Meta Business Manager and Ad Account with direct billing to Meta, keeping your pixel data, audiences, and creative assets 100% yours.</p></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">Why do I get low-quality leads from Facebook &amp; Instagram ads?<svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></div>
+              <div class="faq-answer"><p>Usually because of broad default Instant Forms with zero qualifying questions, weak offers, or slow follow-up. Switching to Higher-Intent forms, adding 1&ndash;2 qualifying questions, or using a focused landing page improves lead relevance significantly.</p></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">Do you set up Meta Pixel and Conversions API (CAPI)?<svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></div>
+              <div class="faq-answer"><p>Yes. I verify clean browser Pixel firing, configure Conversions API where supported by your platform, and check event deduplication so optimization runs on accurate data.</p></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">Do you design the ad creatives and videos too?<svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></div>
+              <div class="faq-answer"><p>I write ad copy, hooks, creative briefs, and basic testing variations. Full studio video shoots or heavy custom graphic production are confirmed separately based on scope.</p></div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-question">Can Meta Ads work alongside Google Ads and SEO?<svg viewBox="0 0 24 24"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></div>
+              <div class="faq-answer"><p>Yes. Meta builds awareness and retargets warm visitors economically, while Google Ads and SEO capture active search intent.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="svc-section" id="related">
+      <div class="container">
+        <div class="svc-section-head">
+          <span class="svc-kicker">Explore Next</span>
+          <h2>Related Services &amp; Guides</h2>
+        </div>
+        <div class="svc-related-grid">
+          <a href="google-ads-services.html" class="svc-related-tile"><span>Google Ads Management</span><span aria-hidden="true">&rarr;</span></a>
+          <a href="web-design-services.html" class="svc-related-tile"><span>Landing Page Design</span><span aria-hidden="true">&rarr;</span></a>
+          <a href="meta-ads-lead-generation-guide.html" class="svc-related-tile"><span>Meta Lead Gen Guide</span><span aria-hidden="true">&rarr;</span></a>
+          <a href="meta-ads-mistakes.html" class="svc-related-tile"><span>Meta Ads Mistakes</span><span aria-hidden="true">&rarr;</span></a>
+          <a href="ecommerce-seo-services.html" class="svc-related-tile"><span>Ecommerce SEO</span><span aria-hidden="true">&rarr;</span></a>
+          <a href="conversion-rate-optimization-tips.html" class="svc-related-tile"><span>CRO Guide</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="cta-banner" style="margin-top:3.5rem;">
+          <h2>Ready for Better-Qualified Facebook &amp; Instagram Leads?</h2>
+          <p>Share your offer and website URL for honest feedback on funnel choice, tracking, and lead quality.</p>
+          <div class="cta-banner-actions">
+            <a href="free-seo-audit.html" class="btn btn-white">Request Free Check</a>
+            <a href="https://wa.me/916374191927?text=Hi%20Balamurugan,%20I'd%20like%20to%20request%20a%20Free%20SEO%20Audit." target="_blank" rel="noopener noreferrer" class="btn-ghost-light">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ==========================================
-       FOOTER
-       ========================================== -->
   <footer class="footer">
     <div class="container">
       <div class="grid footer-grid">
-        <!-- Brand -->
         <div class="footer-brand">
           <h3 class="logo" style="margin-bottom: 1rem;">Balamurugan<span>.P</span></h3>
-          <p>I'm Balamurugan, a Freelance Digital Marketing Specialist helping businesses improve their online presence through SEO, Google Ads, Meta Ads, and professional website design.</p>
+          <p>Freelance SEO consultant based in Chennai, India, helping small businesses, startups, ecommerce stores, and agencies grow qualified organic enquiries.</p>
           <div class="social-links">
-            <a href="https://www.linkedin.com/in/bala-murugan-p/" target="_blank" class="social-icon" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/bala-murugan-p/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
               <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
             </a>
           </div>
         </div>
 
-        <!-- Quick Links -->
         <div>
-          <h4>Quick Links</h4>
+          <h4>SEO Services</h4>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="blog.html">Blog Resources</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="seo-freelancer-chennai.html">SEO Freelancer Chennai</a></li>
+            <li><a href="seo-services.html">SEO Services India</a></li>
+            <li><a href="local-seo-services-chennai.html">Local SEO &amp; GBP</a></li>
+            <li><a href="technical-seo-audit-service.html">Technical SEO Audit</a></li>
+            <li><a href="hire-freelance-seo-consultant.html">Hire SEO Consultant</a></li>
+            <li><a href="ecommerce-seo-services.html">Ecommerce SEO</a></li>
+            <li><a href="white-label-seo-services.html">White-Label SEO</a></li>
+            <li><a href="aeo-geo-services.html">AEO &amp; GEO Audit</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="free-seo-audit.html">Free SEO Audit</a></li>
+            <li><a href="google-ads-services.html">Google Ads / PPC</a></li>
+            <li><a href="meta-ads-services.html">Meta Ads Campaigns</a></li>
+            <li><a href="web-design-services.html">Website Design</a></li>
+            <li><a href="reviews.html">Client Reviews</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">SEO Guides</a></li>
+            <li><a href="contact.html">Contact</a></li>
             <li><a href="sitemap.html">HTML Sitemap</a></li>
           </ul>
         </div>
 
-        <!-- Services -->
         <div>
-          <h4>Services</h4>
-          <ul class="footer-links">
-            <li><a href="seo-services.html">Search Engine Optimization</a></li>
-            <li><a href="google-ads-services.html">Google Ads / PPC</a></li>
-            <li><a href="meta-ads-services.html">Meta Ads Campaigns</a></li>
-            <li><a href="web-design-services.html">Conversion Web Design</a></li>
-          </ul>
-        </div>
-
-        <!-- Newsletter & Contact -->
-        <div>
-          <h4>Contact & Newsletter</h4>
-          <ul class="footer-contact" style="font-size: 0.9rem; margin-bottom: 1.5rem;">
+          <h4>Contact &amp; Newsletter</h4>
+          <ul class="footer-contact" style="font-size: 0.9rem; margin-bottom: 1rem;">
             <li>
               <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
               Chennai, Tamil Nadu, India
@@ -617,9 +433,14 @@
               <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.2c.28-.28.36-.67.25-1.02C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
               <a href="tel:+916374191927">+91 63741 91927</a>
             </li>
+            <li>
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <a href="mailto:support@balamurugan.in">support@balamurugan.in</a>
+            </li>
           </ul>
-          
-          <form class="newsletter-form" id="newsletter-form" action="https://formsubmit.co/balamuruganp0405@gmail.com" method="POST">
+          <p class="footer-hours">Mon&ndash;Sat: 9:00 AM &ndash; 7:00 PM IST</p>
+          <!-- OWNER TO CONFIRM: add Google Business Profile link once verified -->
+          <form class="newsletter-form" id="newsletter-form" action="https://formsubmit.co/balamuruganp0405@gmail.com" method="POST" style="margin-top: 0.9rem;">
             <input type="hidden" name="type" value="Newsletter Subscription Request">
             <input type="hidden" name="_subject" value="New Newsletter Subscriber | balamurugan.in">
             <input type="hidden" name="_template" value="table">
@@ -634,178 +455,45 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p class="footer-copyright">&copy; 2026 <a href="index.html" class="inline-link" style="color: inherit; text-decoration: none;">Balamurugan P</a>. All Rights Reserved.</p>
+        <p class="footer-copyright">&copy; 2026 <a href="/" class="inline-link" style="color: inherit; text-decoration: none;">Balamurugan P</a>. All Rights Reserved.</p>
         <p class="footer-credit"><span>SEO, Website Design &amp; Development by</span> <a href="https://digizentrix.com/" target="_blank" rel="noopener noreferrer nofollow" class="footer-credit-link" aria-label="Digizentrix Website">Digizentrix <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3zM5 5h6v2H7v10h10v-4h2v6H5V5z"/></svg></a></p>
       </div>
-  <nav class="footer-seo-links" aria-label="SEO guides and marketing blog articles">
-    <span class="footer-seo-links-label">SEO Guides:</span>
-    <a href="25-keyword-research-strategies.html">25 Keyword Research Strategies</a>
-    <span class="footer-link-divider">|</span>
-    <a href="ads-leads.html">Google Ads Lead Generation</a>
-    <span class="footer-link-divider">|</span>
-    <a href="ads-mistakes.html">Google Ads Mistakes</a>
-    <span class="footer-link-divider">|</span>
-    <a href="ads-vs-seo.html">Google Ads vs SEO</a>
-    <span class="footer-link-divider">|</span>
-    <a href="ai-seo-strategies.html">AI SEO Strategies</a>
-    <span class="footer-link-divider">|</span>
-    <a href="article-submission-sites.html">Article Submission Sites</a>
-    <span class="footer-link-divider">|</span>
-    <a href="canonical-tags-seo.html">Canonical Tags Guide 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="conversion-rate-optimization-tips.html">Conversion Rate Optimization</a>
-    <span class="footer-link-divider">|</span>
-    <a href="core-web-vitals-optimization-tips.html">Core Web Vitals Tips</a>
-    <span class="footer-link-divider">|</span>
-    <a href="document-submission-sites.html">Document Submission Sites</a>
-    <span class="footer-link-divider">|</span>
-    <a href="eeat-strategies-google-rankings.html">E-E-A-T Ranking Strategies</a>
-    <span class="footer-link-divider">|</span>
-    <a href="free-blog-submission-sites.html">Free Blog Submission Sites 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-ads-optimization-checklist.html">Google Ads ROAS Checklist</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-ads-setup-guide.html">Google Ads Setup Guide</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-algorithm-updates.html">Google Algorithm Updates</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-analytics-4-tips.html">Google Analytics 4 Tips</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-business-profile-optimization-tips.html">Google Business Profile Tips</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-discover-optimization-tips.html">Google Discover Optimization Tips</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-search-console-guide.html">Google Search Console Guide 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-search-console-tips.html">25 Search Console Tips</a>
-    <span class="footer-link-divider">|</span>
-    <a href="google-tag-manager-tips.html">Google Tag Manager Tips</a>
-    <span class="footer-link-divider">|</span>
-    <a href="guest-posting-sites-seo.html">Guest Posting Sites 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="hostinger-vs-bluehost.html">Hostinger vs Bluehost</a>
-    <span class="footer-link-divider">|</span>
-    <a href="how-ai-search-is-changing-seo-in-2026.html">AI Search and SEO</a>
-    <span class="footer-link-divider">|</span>
-    <a href="how-to-build-high-quality-backlinks.html">High Quality Backlinks</a>
-    <span class="footer-link-divider">|</span>
-    <a href="how-to-find-low-competition-keywords-for-seo.html">Low Competition Keywords</a>
-    <span class="footer-link-divider">|</span>
-    <a href="how-to-rank-in-chatgpt.html">Rank in ChatGPT</a>
-    <span class="footer-link-divider">|</span>
-    <a href="image-seo-optimization-tips.html">Image SEO Tips</a>
-    <span class="footer-link-divider">|</span>
-    <a href="internal-linking-strategies.html">25 Internal Linking Tips</a>
-    <span class="footer-link-divider">|</span>
-    <a href="internal-linking-strategy.html">Internal Linking Strategy 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="keyword-cannibalization.html">Keyword Cannibalization</a>
-    <span class="footer-link-divider">|</span>
-    <a href="keyword-research-guide.html">Keyword Research Guide 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="landing-page-optimization-best-practices.html">Landing Page Optimization</a>
-    <span class="footer-link-divider">|</span>
-    <a href="local-keyword-research.html">Local Keyword Research 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="local-seo-strategies-google-maps-rankings.html">Google Maps Ranking Strategies</a>
-    <span class="footer-link-divider">|</span>
-    <a href="local-seo-strategies.html">25 Local SEO Strategies</a>
-    <span class="footer-link-divider">|</span>
-    <a href="local-seo.html">Local SEO Small Business Guide</a>
-    <span class="footer-link-divider">|</span>
-    <a href="meta-ads-guide.html">Meta Ads Guide</a>
-    <span class="footer-link-divider">|</span>
-    <a href="meta-ads-lead-generation-guide.html">Meta Ads Lead Generation</a>
-    <span class="footer-link-divider">|</span>
-    <a href="meta-ads-leads.html">Generate Meta Ads Leads</a>
-    <span class="footer-link-divider">|</span>
-    <a href="meta-ads-mistakes.html">Meta Ads Mistakes</a>
-    <span class="footer-link-divider">|</span>
-    <a href="not-ranking.html">Website Ranking Problems</a>
-    <span class="footer-link-divider">|</span>
-    <a href="off-page-seo-checklist.html">Off-Page SEO Checklist</a>
-    <span class="footer-link-divider">|</span>
-    <a href="off-page-seo.html">Off-Page SEO Guide</a>
-    <span class="footer-link-divider">|</span>
-    <a href="on-page-seo-checklist.html">On-Page SEO Checklist 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="on-page-seo.html">On-Page SEO Guide</a>
-    <span class="footer-link-divider">|</span>
-    <a href="recover-lost-organic-traffic.html">Recover Organic Traffic</a>
-    <span class="footer-link-divider">|</span>
-    <a href="responsive-design.html">Responsive Web Design</a>
-    <span class="footer-link-divider">|</span>
-    <a href="robots-txt-file-seo.html">Robots.txt File Guide 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="schema-markup-strategies.html">Schema Markup Strategies</a>
-    <span class="footer-link-divider">|</span>
-    <a href="seo-audit-checklist.html">25 SEO Audit Checks</a>
-    <span class="footer-link-divider">|</span>
-    <a href="seo-competitor-analysis.html">SEO Competitor Analysis</a>
-    <span class="footer-link-divider">|</span>
-    <a href="seo-content-writing-guide.html">SEO Content Writing</a>
-    <span class="footer-link-divider">|</span>
-    <a href="seo-strategies.html">10 SEO Strategies</a>
-    <span class="footer-link-divider">|</span>
-    <a href="submission-sites.html">High DA Submission Sites</a>
-    <span class="footer-link-divider">|</span>
-    <a href="technical-seo-audit-checklist.html">Technical SEO Audit Checklist 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="technical-seo-audit.html">How to Run a Technical SEO Audit</a>
-    <span class="footer-link-divider">|</span>
-    <a href="technical-seo-checklist.html">25-Step Technical SEO Checklist</a>
-    <span class="footer-link-divider">|</span>
-    <a href="top-blog-submission-sites-in-2024.html">Blog Submission Sites List</a>
-    <span class="footer-link-divider">|</span>
-    <a href="top-image-submission-sites.html">Image Submission Sites</a>
-    <span class="footer-link-divider">|</span>
-    <a href="top-social-bookmarking-sites-in-2024.html">High DA Social Bookmarking Sites</a>
-    <span class="footer-link-divider">|</span>
-    <a href="top-social-bookmarking-sites.html">100+ Social Bookmarking Sites</a>
-    <span class="footer-link-divider">|</span>
-    <a href="video-submission-sites-in-2024.html">Video Submission Sites</a>
-    <span class="footer-link-divider">|</span>
-    <a href="web-2-0-submission-sites.html">Web 2.0 Submission Sites</a>
-    <span class="footer-link-divider">|</span>
-    <a href="web-features.html">Website Features Guide</a>
-    <span class="footer-link-divider">|</span>
-    <a href="web-speed.html">Website Speed Guide</a>
-    <span class="footer-link-divider">|</span>
-    <a href="website-speed-optimization-techniques.html">25 Speed Optimization Techniques</a>
-    <span class="footer-link-divider">|</span>
-    <a href="website-speed-optimization.html">Website Speed Optimization 2027</a>
-    <span class="footer-link-divider">|</span>
-    <a href="what-is-seo.html">What Is SEO</a>
-    <span class="footer-link-divider">|</span>
-    <a href="xml-sitemap-optimization.html">XML Sitemap Optimization 2027</a>
-  </nav>
-  </div>
+      <nav class="footer-seo-links" aria-label="Featured SEO guides">
+        <span class="footer-seo-links-label">Popular Guides:</span>
+        <a href="seo-audit-checklist.html">SEO Audit Checklist</a>
+        <span class="footer-link-divider">|</span>
+        <a href="technical-seo-audit-checklist.html">Technical SEO Checklist</a>
+        <span class="footer-link-divider">|</span>
+        <a href="on-page-seo-checklist.html">On-Page SEO Guide</a>
+        <span class="footer-link-divider">|</span>
+        <a href="local-seo.html">Local SEO Guide</a>
+        <span class="footer-link-divider">|</span>
+        <a href="canonical-tags-seo.html">Canonical Tags Guide</a>
+        <span class="footer-link-divider">|</span>
+        <a href="robots-txt-file-seo.html">Robots.txt Guide</a>
+        <span class="footer-link-divider">|</span>
+        <a href="xml-sitemap-optimization.html">XML Sitemap Guide</a>
+        <span class="footer-link-divider">|</span>
+        <a href="internal-linking-strategy.html">Internal Linking Strategy</a>
+      </nav>
+    </div>
   </footer>
-
-  <!-- ==========================================
-       BACK TO TOP BUTTON
-       ========================================== -->
-  <button class="back-to-top" id="back-to-top" aria-label="Scroll to top">
-    <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
-  </button>
-
-  <!-- ==========================================
-       FLOATING WHATSAPP CHAT BUTTON
-       ========================================== -->
-    <!-- FLOATING CALL BUTTON -->
-  <div class="floating-call">
-    <a href="tel:+916374191927" class="floating-call-btn" aria-label="Call Balamurugan P">
+  
+  <!-- Sticky Mobile Bottom CTA Bar -->
+  <nav class="sticky-mobile-cta" aria-label="Quick contact actions">
+    <a href="tel:+916374191927" class="cta-call">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      <span>Call</span>
     </a>
-  </div>
-  <div class="floating-contact">
-    <a href="https://wa.me/916374191927?text=Hi%20Balamurugan,%20I'd%20like%20to%20enquire%20about%20your%20digital%20marketing%20services." target="_blank" class="floating-contact-btn" aria-label="Chat with Balamurugan P. on WhatsApp">
-      <svg viewBox="0 0 24 24">
-        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.731-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.864.001-2.63-1.023-5.101-2.886-6.968C16.566 1.906 14.093.882 11.457.882 6.023.882 1.597 5.302 1.594 10.74c-.001 1.701.453 3.361 1.311 4.816L1.879 20.13l4.768-1.251zM17.487 14.4c-.299-.149-1.765-.87-2.035-.969-.27-.099-.467-.149-.662.15-.195.298-.757.969-.929 1.168-.171.199-.343.224-.642.075-.299-.15-1.265-.467-2.41-1.487-.89-.793-1.49-1.773-1.664-2.07-.174-.299-.019-.461.13-.61.134-.133.299-.349.448-.523.149-.174.199-.299.299-.498.099-.199.05-.373-.025-.522-.075-.149-.662-1.596-.907-2.193-.238-.574-.48-.496-.662-.505-.171-.007-.367-.008-.563-.008-.196 0-.514.074-.783.373-.269.299-1.029 1.007-1.029 2.457 0 1.45 1.053 2.848 1.201 3.048.149.198 2.074 3.167 5.024 4.44.702.302 1.25.483 1.677.619.705.224 1.346.193 1.853.118.565-.084 1.765-.72 2.015-1.417.25-.697.25-1.294.175-1.417-.075-.125-.27-.199-.57-.348z"/>
-      </svg>
+    <a href="https://wa.me/916374191927?text=Hi%20Balamurugan,%20I'd%20like%20to%20enquire%20about%20your%20SEO%20services." target="_blank" rel="noopener noreferrer" class="cta-wa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.731-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.863-9.864.001-2.63-1.023-5.101-2.886-6.968C16.566 1.906 14.093.882 11.457.882 6.023.882 1.597 5.302 1.594 10.74c-.001 1.701.453 3.361 1.311 4.816L1.879 20.13l4.768-1.251zM17.487 14.4c-.299-.149-1.765-.87-2.035-.969-.27-.099-.467-.149-.662.15-.195.298-.757.969-.929 1.168-.171.199-.343.224-.642.075-.299-.15-1.265-.467-2.41-1.487-.89-.793-1.49-1.773-1.664-2.07-.174-.299-.019-.461.13-.61.134-.133.299-.349.448-.523.149-.174.199-.299.299-.498.099-.199.05-.373-.025-.522-.075-.149-.662-1.596-.907-2.193-.238-.574-.48-.496-.662-.505-.171-.007-.367-.008-.563-.008-.196 0-.514.074-.783.373-.269.299-1.029 1.007-1.029 2.457 0 1.45 1.053 2.848 1.201 3.048.149.198 2.074 3.167 5.024 4.44.702.302 1.25.483 1.677.619.705.224 1.346.193 1.853.118.565-.084 1.765-.72 2.015-1.417.25-.697.25-1.294.175-1.417-.075-.125-.27-.199-.57-.348z"/></svg>
+      <span>WhatsApp</span>
     </a>
-  </div>
-
-  <script src="main.min.js?v=3.4" defer></script>
+    <a href="free-seo-audit.html" class="cta-audit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      <span>Free Audit</span>
+    </a>
+  </nav>
+  <script src="main.min.js?v=3.6" defer></script>
 </body>
 </html>

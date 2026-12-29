@@ -36,6 +36,8 @@ $exclude = @(
     'google5e19f42fae31a89a.html',
     'google8d32901e60c424f0.html',
     'html-sitemap.html',
+    'menu.html',
+    'sitemap.html',
     'thank-you.html',
     'index.html'          # Handled as root /
 )
@@ -149,8 +151,9 @@ if ($addedToXml -gt 0) {
 # Sync HTML sitemaps so every public canonical URL appears in both XML and HTML sitemaps
 $coreAndServicePages = @(
     'index.html', 'about.html', 'services.html', 'blog.html',
-    'contact.html', 'reviews.html', 'menu.html', 'sitemap.html',
-    'seo-services.html', 'seo-freelancer-chennai.html',
+    'contact.html', 'reviews.html', 'menu.html',
+    'sitemap.html',
+    'free-seo-audit.html', 'hire-freelance-seo-consultant.html', 'local-seo-services-chennai.html', 'technical-seo-audit-service.html', 'white-label-seo-services.html', 'ecommerce-seo-services.html', 'aeo-geo-services.html', 'seo-services.html', 'seo-freelancer-chennai.html',
     'google-ads-services.html', 'meta-ads-services.html', 'web-design-services.html'
 )
 $htmlSitemaps = @($sitemapHtmlPath, $htmlSitemapPath)
@@ -169,7 +172,7 @@ foreach ($sp in $htmlSitemaps) {
             $fText = [System.IO.File]::ReadAllText($filePath, [System.Text.Encoding]::UTF8)
             if ($fText -match '<meta[^>]+name=["'']robots["''][^>]*noindex') { continue }
 
-            if ($mainSlice -notmatch [regex]::Escape("href=""$file""")) {
+            if ($mainSlice -notmatch [regex]::Escape("href=""$file""") -and -not ($file -eq "index.html" -and $mainSlice -match 'href="/"')) {
                 $title = $file
                 if ($fText -match '<title>(.*?)(?:\|.*)?</title>') {
                     $title = $matches[1].Trim()
@@ -178,7 +181,7 @@ foreach ($sp in $htmlSitemaps) {
                 }
 
                 $newLi = "            <li><a href=""$file"">$title</a></li>`r`n"
-                $sectionHeading = if ($file -in @('seo-services.html','seo-freelancer-chennai.html','google-ads-services.html','meta-ads-services.html','web-design-services.html')) {
+                $sectionHeading = if ($file -in @('free-seo-audit.html','hire-freelance-seo-consultant.html','local-seo-services-chennai.html','technical-seo-audit-service.html','white-label-seo-services.html','ecommerce-seo-services.html','aeo-geo-services.html','seo-services.html','seo-freelancer-chennai.html','google-ads-services.html','meta-ads-services.html','web-design-services.html')) {
                     'Services'
                 } elseif ($file -in $coreAndServicePages) {
                     'Main Pages'

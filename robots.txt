@@ -6,8 +6,6 @@
 # 1. Standard Search Engine Crawlers
 User-agent: *
 Allow: /
-Disallow: /404.html
-Disallow: /thank-you.html
 
 # 2. Allow AI Search Engine Crawlers (For Generative Engine Optimization / GEO)
 User-agent: GPTBot
