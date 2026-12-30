@@ -37,7 +37,6 @@ $exclude = @(
     'google8d32901e60c424f0.html',
     'html-sitemap.html',
     'menu.html',
-    'sitemap.html',
     'thank-you.html',
     'index.html'          # Handled as root /
 )
@@ -61,8 +60,8 @@ function Get-ArticleImageXmlLines {
 
     $seen = New-Object 'System.Collections.Generic.HashSet[string]'
     $imgLines = New-Object System.Text.StringBuilder
-    $matches = [regex]::Matches($slice, '<img[^>]+>')
-    foreach ($m in $matches) {
+    $imgTags = [regex]::Matches($slice, '<img[^>]+>')
+    foreach ($m in $imgTags) {
         $tag = $m.Value
         $src = if ($tag -match 'src="([^"]+)"') { $matches[1].Trim() } else { "" }
         if ([string]::IsNullOrEmpty($src) -or $src -match '^(https?:|data:)') { continue }
@@ -151,8 +150,7 @@ if ($addedToXml -gt 0) {
 # Sync HTML sitemaps so every public canonical URL appears in both XML and HTML sitemaps
 $coreAndServicePages = @(
     'index.html', 'about.html', 'services.html', 'blog.html',
-    'contact.html', 'reviews.html', 'menu.html',
-    'sitemap.html',
+    'contact.html', 'reviews.html', 'menu.html', 'sitemap.html',
     'free-seo-audit.html', 'hire-freelance-seo-consultant.html', 'local-seo-services-chennai.html', 'technical-seo-audit-service.html', 'white-label-seo-services.html', 'ecommerce-seo-services.html', 'aeo-geo-services.html', 'seo-services.html', 'seo-freelancer-chennai.html',
     'google-ads-services.html', 'meta-ads-services.html', 'web-design-services.html'
 )

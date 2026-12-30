@@ -1033,4 +1033,10 @@
       <image:loc>https://balamurugan.in/blog_traditional-search-vs-ai-search.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://balamurugan.in/sitemap.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
