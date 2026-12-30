@@ -1039,4 +1039,13 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://balamurugan.in/schema-markup-seo.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/blog_schema-markup-seo.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>
