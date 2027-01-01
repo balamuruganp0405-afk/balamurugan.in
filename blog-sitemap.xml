@@ -880,4 +880,31 @@
       <image:loc>https://balamurugan.in/blog_schema-markup-seo.jpg</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://balamurugan.in/javascript-seo.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/blog_javascript-seo.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/website-migration-seo-checklist.html</loc>
+    <lastmod>2027-01-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/website-migration-seo-checklist-2027.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://balamurugan.in/http-status-codes-seo.html</loc>
+    <lastmod>2027-01-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://balamurugan.in/http-status-codes-seo-2027.jpg</image:loc>
+    </image:image>
+  </url>
 </urlset>
