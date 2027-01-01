@@ -549,7 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         backToTopBtn.classList.remove('show');
       }
-    });
+    }, { passive: true });
 
     backToTopBtn.addEventListener('click', () => {
       window.scrollTo({

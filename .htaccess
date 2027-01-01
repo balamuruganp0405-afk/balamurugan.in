@@ -102,7 +102,6 @@ RewriteRule ^site-map\.html$ /sitemap.html [R=301,NC,L]
   AddOutputFilterByType DEFLATE image/svg+xml
   AddOutputFilterByType DEFLATE image/x-icon
   AddOutputFilterByType DEFLATE application/json
-  AddOutputFilterByType DEFLATE font/woff2
 </IfModule>
 
 # Enable browser caching (Expires Headers)
@@ -127,12 +126,11 @@ RewriteRule ^site-map\.html$ /sitemap.html [R=301,NC,L]
 
 
 
-# Force browsers and CDNs to always serve fresh HTML files
+# Force browsers and CDNs to always serve fresh HTML while keeping bfcache enabled
 <FilesMatch "\.(html|htm)$">
   <IfModule mod_headers.c>
-    Header set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+    Header merge Vary Accept-Encoding
   </IfModule>
 </FilesMatch>
 
@@ -140,5 +138,11 @@ RewriteRule ^site-map\.html$ /sitemap.html [R=301,NC,L]
 <FilesMatch "\.(css|js|jpg|jpeg|png|webp|svg|woff2|woff|ico)$">
   <IfModule mod_headers.c>
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(css|js|svg|xml|json)$">
+  <IfModule mod_headers.c>
+    Header merge Vary Accept-Encoding
   </IfModule>
 </FilesMatch>
